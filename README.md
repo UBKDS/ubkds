@@ -5,7 +5,7 @@ The **UBKDS v1.1** canonical registry as a zero-dependency npm package: taxonomy
 > Canonical standard: [https://www.ubkds.org](https://www.ubkds.org)
 > Package version `1.1.x` maps to UBKDS standard version **v1.1**.
 
-> **Status:** Pre-release. Source code complete and tested (234 tests). The package is licensed under [CC-BY-ND-4.0](#license) and hosted privately while it stabilizes.
+> **Status:** v1.1.0 — initial public release. The package is licensed under [CC-BY-ND-4.0](#license). 234 tests passing. Not yet published to npm; consumers can install directly from this repository in the interim.
 
 ---
 
@@ -243,10 +243,8 @@ These will be released as the standard matures. This package will never gain UI,
 
 ## Open items
 
-The package builds, tests, and is licensed. These items remain before a public 1.1.0 release.
-
+- **npm publication:** the package is not yet published to the npm registry. Consumers can install directly from this repository in the interim (`npm install github:UBKDS/ubkds`). A formal `npm publish` will follow once the package name is finalized.
 - **npm scope:** working name is `ubkds`; final decision (`ubkds` vs `@ubkds/core`) pending.
-- **Repository visibility:** code currently hosted privately at `kawhite81/ubkds`; will move to the public UBKDS organization once the package is confidence-tested.
 
 ---
 

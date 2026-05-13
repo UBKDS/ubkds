@@ -14,10 +14,10 @@
   "author": "Kevin White",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kawhite81/ubkds.git"
+    "url": "git+https://github.com/UBKDS/ubkds.git"
   },
   "bugs": {
-    "url": "https://github.com/kawhite81/ubkds/issues"
+    "url": "https://github.com/UBKDS/ubkds/issues"
   },
   "homepage": "https://www.ubkds.org",
   "type": "module",
