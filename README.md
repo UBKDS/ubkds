@@ -5,7 +5,7 @@ The **UBKDS v1.1** canonical registry as a zero-dependency npm package: taxonomy
 > Canonical standard: [https://www.ubkds.org](https://www.ubkds.org)
 > Package version `1.1.x` maps to UBKDS standard version **v1.1**.
 
-> **Status:** Pre-release. Source code complete and tested (232 tests). The package is licensed under [CC-BY-ND-4.0](#license) and hosted privately while it stabilizes.
+> **Status:** Pre-release. Source code complete and tested (234 tests). The package is licensed under [CC-BY-ND-4.0](#license) and hosted privately while it stabilizes.
 
 ---
 
@@ -140,17 +140,17 @@ All validators accept `unknown`, return `boolean`, and never throw.
 
 ### Types
 
-| Type                       | Shape                                                                                      |
-| -------------------------- | ------------------------------------------------------------------------------------------ |
-| `UBKDSDomain`              | `{ code: number; name: string; definition: string }`                                       |
-| `UBKDSSubdomain`           | `{ code: number; domainCode: number; name: string; definition: string \| null }`           |
-| `UBKDSFunction`            | `{ code: number; name: string; definition: string }`                                       |
-| `SensitivityLabel`         | `{ tier: SensitivityTier; label: string; description: string; requiresScope: boolean }`    |
-| `LifecycleStateDefinition` | `{ state: LifecycleState; mutable: boolean; authoritative: boolean; description: string }` |
-| `UBKDSReference`           | `{ subdomain: number; function: number; rid: string }`                                     |
-| `SensitivityTier`          | `'external' \| 'internal' \| 'controlled'`                                                 |
-| `LifecycleState`           | `'draft' \| 'revision-minor' \| 'revision-major' \| 'published'`                           |
-| `ReviewCadence`            | `6 \| 12 \| 24`                                                                            |
+| Type                       | Shape                                                                                                 |
+| -------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `UBKDSDomain`              | `{ code: number; name: string; definition: string }`                                                  |
+| `UBKDSSubdomain`           | `{ code: number; domainCode: number; name: string; definition: string; examples: readonly string[] }` |
+| `UBKDSFunction`            | `{ code: number; name: string; definition: string }`                                                  |
+| `SensitivityLabel`         | `{ tier: SensitivityTier; label: string; description: string; requiresScope: boolean }`               |
+| `LifecycleStateDefinition` | `{ state: LifecycleState; mutable: boolean; authoritative: boolean; description: string }`            |
+| `UBKDSReference`           | `{ subdomain: number; function: number; rid: string }`                                                |
+| `SensitivityTier`          | `'external' \| 'internal' \| 'controlled'`                                                            |
+| `LifecycleState`           | `'draft' \| 'revision-minor' \| 'revision-major' \| 'published'`                                      |
+| `ReviewCadence`            | `6 \| 12 \| 24`                                                                                       |
 
 ### Constants
 
@@ -199,7 +199,7 @@ Invalid: every transition not shown above, including any state to itself.
 | Script                  | Purpose                                |
 | ----------------------- | -------------------------------------- |
 | `npm run build`         | Produce dual ESM/CJS output in `dist/` |
-| `npm test`              | Run the test suite (232 tests)         |
+| `npm test`              | Run the test suite (234 tests)         |
 | `npm run test:coverage` | Run tests with v8 coverage             |
 | `npm run typecheck`     | Type-check without emitting            |
 | `npm run lint`          | Lint with ESLint                       |
@@ -213,7 +213,7 @@ The package builds, tests, and is licensed. These items remain before a public 1
 
 - **npm scope:** working name is `ubkds`; final decision (`ubkds` vs `@ubkds/core`) pending
 - **Repository visibility:** code currently hosted privately at `kawhite81/ubkds`; will move to the public UBKDS organization once the package is confidence-tested
-- **Sub-domain definitions:** seeded as `null` to match the canonical `ubkds.org/domains.json` endpoint; will populate when upstream publishes per-sub-domain descriptive text
+- **Sub-domain definitions and examples:** populated from the reviewed canonical draft. `getSubdomain(code)?.examples` returns a list of representative document/artifact types that typically reside in that sub-domain — useful as classifier anchors. Examples are illustrative, not exhaustive.
 
 ---
 

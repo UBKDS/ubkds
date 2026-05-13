@@ -25,10 +25,10 @@ export interface UBKDSSubdomain {
   readonly code: number;
   readonly domainCode: number;
   readonly name: string;
-  // Canonical source (ubkds.org/domains.json) currently publishes
-  // subdomain definitions as null; the field is reserved for when
-  // descriptive text is added upstream.
-  readonly definition: string | null;
+  readonly definition: string;
+  // Representative document/artifact types that typically reside in this
+  // sub-domain. Illustrative anchors for classifiers, not exhaustive.
+  readonly examples: readonly string[];
 }
 
 export interface UBKDSFunction {

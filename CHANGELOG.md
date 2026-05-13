@@ -21,12 +21,16 @@ mapped to the UBKDS standard version (1.1.x = UBKDS v1.1).
 - ESLint flat config with strict type-checked rules, Prettier formatting
 - Licensed under CC-BY-ND-4.0 with UBKDS attribution preamble
 
-### Notes
-- `UBKDSSubdomain.definition` is typed as `string | null` and seeded to `null`
-  to match the canonical `ubkds.org/domains.json` endpoint, which publishes
-  sub-domain definitions as null pending upstream descriptive text.
-
 ### Changed
+- **Sub-domain definitions populated.** All 100 sub-domains now ship with
+  canonical 1–2 sentence definitions sourced from the reviewed UBKDS v1.1
+  draft. `UBKDSSubdomain.definition` is therefore typed as `string` (not
+  `string | null`); this is a breaking type change relative to the
+  previous pre-release shape.
+- **New field: `UBKDSSubdomain.examples: readonly string[]`.** Each
+  sub-domain now carries five representative document/artifact types
+  (e.g., "SOP Template", "Press Release Template") as illustrative
+  classification anchors. Examples are not exhaustive.
 - `generateRID()` now reserves `DEFAULT_RID` (`'0000'`) and will never return
   it. The default RID semantically means "no explicit named knowledge set —
   artifacts share a natural relationship within their sub-domain by default";

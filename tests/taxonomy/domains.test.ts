@@ -52,6 +52,21 @@ describe('subdomains', () => {
     }
   });
 
+  it('every sub-domain has a non-empty definition', () => {
+    for (const s of subdomains) {
+      expect(s.definition.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('every sub-domain has 5 illustrative example artifact types', () => {
+    for (const s of subdomains) {
+      expect(s.examples).toHaveLength(5);
+      for (const example of s.examples) {
+        expect(example.length).toBeGreaterThan(0);
+      }
+    }
+  });
+
   it('every sub-domain code is in range 0..999 and a multiple of 10', () => {
     for (const s of subdomains) {
       expect(s.code).toBeGreaterThanOrEqual(0);
