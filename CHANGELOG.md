@@ -26,6 +26,13 @@ mapped to the UBKDS standard version (1.1.x = UBKDS v1.1).
   to match the canonical `ubkds.org/domains.json` endpoint, which publishes
   sub-domain definitions as null pending upstream descriptive text.
 
+### Changed
+- `generateRID()` now reserves `DEFAULT_RID` (`'0000'`) and will never return
+  it. The default RID semantically means "no explicit named knowledge set —
+  artifacts share a natural relationship within their sub-domain by default";
+  randomly returning it would conflict with that convention. Unchanged for
+  callers that want the default — they continue to use `DEFAULT_RID` directly.
+
 ### Pending
 - npm scope (`ubkds` vs `@ubkds/core`)
 - Repository visibility (currently private under `kawhite81/ubkds`; will move

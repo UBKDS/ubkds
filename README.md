@@ -5,7 +5,7 @@ The **UBKDS v1.1** canonical registry as a zero-dependency npm package: taxonomy
 > Canonical standard: [https://www.ubkds.org](https://www.ubkds.org)
 > Package version `1.1.x` maps to UBKDS standard version **v1.1**.
 
-> **Status:** Pre-release. Source code complete and tested (230 tests). The package is licensed under [CC-BY-ND-4.0](#license) and hosted privately while it stabilizes.
+> **Status:** Pre-release. Source code complete and tested (232 tests). The package is licensed under [CC-BY-ND-4.0](#license) and hosted privately while it stabilizes.
 
 ---
 
@@ -115,11 +115,13 @@ All arrays are frozen at runtime and typed as `readonly`.
 
 ### RID engine
 
-| Function                                          | Description                                                                                          |
-| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `generateRID(existingRIDs?: ReadonlySet<string>)` | Random 4-char alphanumeric RID. Pass an exclusion set to avoid collisions with RIDs you already use. |
-| `parseReference(ref: string)`                     | Parses `"520.2.0A01"` → `{ subdomain, function, rid }`. Throws on malformed input.                   |
-| `composeReference({ subdomain, function, rid })`  | Composes parts → reference string. Throws on structurally invalid parts.                             |
+| Function                                          | Description                                                                                                                               |
+| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `generateRID(existingRIDs?: ReadonlySet<string>)` | Random 4-char alphanumeric RID, never the reserved default `'0000'`. Pass an exclusion set to avoid collisions with RIDs you already use. |
+| `parseReference(ref: string)`                     | Parses `"520.2.0A01"` → `{ subdomain, function, rid }`. Throws on malformed input.                                                        |
+| `composeReference({ subdomain, function, rid })`  | Composes parts → reference string. Throws on structurally invalid parts.                                                                  |
+
+**About `DEFAULT_RID` (`'0000'`):** the canonical default RID means _"no explicit named knowledge set — these artifacts share a natural relationship within their sub-domain by default."_ Any artifact in `500.2.0000` is implicitly grouped with every other `500.*.0000` artifact in the same sub-domain. A unique RID is only needed when you want to formally name a knowledge set or when a set spans sub-domains. `generateRID()` never returns `'0000'` — it's reserved.
 
 ### Validators
 
@@ -152,14 +154,14 @@ All validators accept `unknown`, return `boolean`, and never throw.
 
 ### Constants
 
-| Constant                | Value                                    |
-| ----------------------- | ---------------------------------------- |
-| `UBKDS_VERSION`         | `'1.1'`                                  |
-| `DEFAULT_RID`           | `'0000'`                                 |
-| `RID_CHARSET`           | `'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'` |
-| `RID_LENGTH`            | `4`                                      |
-| `MAX_SCOPE_DIMENSIONS`  | `3`                                      |
-| `VALID_REVIEW_CADENCES` | `[6, 12, 24]` (months)                   |
+| Constant                | Value                                         |
+| ----------------------- | --------------------------------------------- |
+| `UBKDS_VERSION`         | `'1.1'`                                       |
+| `DEFAULT_RID`           | `'0000'` (reserved; never randomly generated) |
+| `RID_CHARSET`           | `'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'`      |
+| `RID_LENGTH`            | `4`                                           |
+| `MAX_SCOPE_DIMENSIONS`  | `3`                                           |
+| `VALID_REVIEW_CADENCES` | `[6, 12, 24]` (months)                        |
 
 ---
 
@@ -197,7 +199,7 @@ Invalid: every transition not shown above, including any state to itself.
 | Script                  | Purpose                                |
 | ----------------------- | -------------------------------------- |
 | `npm run build`         | Produce dual ESM/CJS output in `dist/` |
-| `npm test`              | Run the test suite (230 tests)         |
+| `npm test`              | Run the test suite (232 tests)         |
 | `npm run test:coverage` | Run tests with v8 coverage             |
 | `npm run typecheck`     | Type-check without emitting            |
 | `npm run lint`          | Lint with ESLint                       |

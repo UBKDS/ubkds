@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { generateRID } from '../../src/rid/generator.js';
-import { RID_CHARSET, RID_LENGTH } from '../../src/types/index.js';
+import { DEFAULT_RID, RID_CHARSET, RID_LENGTH } from '../../src/types/index.js';
 
 const RID_PATTERN = new RegExp(`^[${RID_CHARSET}]{${String(RID_LENGTH)}}$`);
 
@@ -58,5 +58,28 @@ describe('generateRID', () => {
 
   it('accepts an empty exclusion set', () => {
     expect(() => generateRID(new Set())).not.toThrow();
+  });
+
+  it('never returns the reserved default RID across many calls', () => {
+    for (let i = 0; i < 2000; i++) {
+      expect(generateRID()).not.toBe(DEFAULT_RID);
+    }
+  });
+
+  it('throws when every generatable RID is excluded (DEFAULT_RID is the only "free" value)', () => {
+    // Build an exclusion set of every RID except DEFAULT_RID. The generator
+    // must NOT fall back to DEFAULT_RID and must throw exhaustion instead.
+    const exclusion = new Set<string>();
+    for (const a of RID_CHARSET) {
+      for (const b of RID_CHARSET) {
+        for (const c of RID_CHARSET) {
+          for (const d of RID_CHARSET) {
+            const rid = a + b + c + d;
+            if (rid !== DEFAULT_RID) exclusion.add(rid);
+          }
+        }
+      }
+    }
+    expect(() => generateRID(exclusion)).toThrow(/exhausted/);
   });
 });
