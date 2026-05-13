@@ -78,6 +78,39 @@ The **RID engine** (generation, parsing, composition) and **validators** for eve
 
 ---
 
+## The mental model
+
+Think of UBKDS the way you think of country codes (ISO 3166), language codes (ISO 639), or currency codes (ISO 4217) — but for **business knowledge**. This package is the official, machine-readable copy of that standard, so anyone building software can install it and have the canonical taxonomy at their fingertips with full type safety.
+
+The value isn't in the code being clever — it's mostly lookups and regexes. The value is in **one place** carrying the canonical data, **one** way to validate it, and **one** version that ships through `npm` so every consumer stays current automatically as the standard evolves (v1.1 → v1.2 → v2.0).
+
+---
+
+## What this package does NOT do
+
+By design, this is a _data + validation library_, not a runtime governance system:
+
+- **Does not track artifact inventory** — RID assignment, primary/secondary RID coordination across artifacts. That's the application layer.
+- **Does not implement role-based access control** — it defines sensitivity rules; the application enforces them.
+- **Does not resolve scope dimensions** against organization metadata (departments, roles, locations) — it validates structure; the application resolves identities.
+- **Does not drive lifecycle transitions automatically** — review cadence surfaces artifacts for review; it does not mutate state.
+
+These belong in a UBKDS-compliant application built on top of this package. See the [Future packages](#future-packages-planned) section for adjacent capabilities planned as separate packages.
+
+---
+
+## Use cases
+
+**Internal knowledge management app.** A wiki or SOP repository where knowledge managers create artifacts, classify them with a UBKDS sub-domain + function, get a RID via `generateRID()`, and stamp the artifact's metadata with `composeReference(...)`. Lifecycle transitions are gated by `isValidLifecycleTransition()`. Without this package, the team would hand-build the 100 sub-domains in TypeScript and drift away from the canonical source over time.
+
+**Document permissions automation.** An IT team auto-provisions access to documents based on UBKDS sensitivity labels and scope dimensions. The package validates that the metadata is well-formed (`isValidSensitivityLabel`, `isValidScopeDimensions`); the team's own code resolves scopes against an HRIS feed and writes the access list to SharePoint, Google Drive, or wherever permissions live.
+
+**AI assistant grounding (RAG).** Documents in a vector store are tagged with UBKDS references. When a user asks about incident response, the retrieval layer filters chunks to `subdomain: 960` (Crisis Management) before semantic search, and the chatbot displays `getSubdomain(960)?.name` in citations. Sensitivity filtering keeps `Controlled – Confidential` chunks out of unauthorized responses.
+
+**CMS / DAM plugin.** A vendor selling a "UBKDS Classifier" plugin for Sanity, Strapi, or Contentful imports `domains`, `subdomains`, `functions` and renders cascading dropdowns. Validates on save with `isValidReference()`. The vendor's marketing page reads _"Compatible with UBKDS v1.1 (UBKDS.org)"_ — the exact attribution string the [LICENSE](./LICENSE) requires.
+
+---
+
 ## API reference
 
 ### Reference format
@@ -165,19 +198,6 @@ All validators accept `unknown`, return `boolean`, and never throw.
 
 ---
 
-## What this package does NOT do
-
-It is a **data + validation library**, not a runtime governance system. By design it does NOT:
-
-- Track artifact inventory (RID assignment, primary/secondary RID coordination) — that's the application layer
-- Implement role-based access control or stewardship enforcement — only defines the rules
-- Resolve scope dimensions against organization metadata (department, role, location) — only validates structure
-- Drive lifecycle transitions automatically (review cadence triggers surface artifacts for review; they don't mutate state)
-
-These belong in a UBKDS-compliant application built on top of this package.
-
----
-
 ## Lifecycle transitions
 
 ```
@@ -207,13 +227,26 @@ Invalid: every transition not shown above, including any state to itself.
 
 ---
 
+## Future packages (planned)
+
+This package is intentionally narrow — canonical data and validation, nothing else. Adjacent capabilities are planned as separate packages so each can have appropriate scope, licensing, and contribution model:
+
+| Planned package           | Purpose                                                                                                                                                                                                         |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ubkds-seal`              | Official UBKDS seal visual assets (SVG, PNG, brand kit). Trademark-licensed separately from the data.                                                                                                           |
+| `ubkds-templates`         | Notation block templates and artifact header generators (HTML, Markdown, PDF metadata, slide footers). Takes a `UBKDSReference` + sensitivity + lifecycle and produces formatted output. Permissively licensed. |
+| `ubkds-templates-contrib` | Community-contributed templates curated against a quality bar. Templates are classified by their own UBKDS reference (a template for the `.5` function in a given sub-domain — eating its own dog food).        |
+
+These will be released as the standard matures. This package will never gain UI, rendering, or visual-asset concerns — install one or more adjacent packages when you need those.
+
+---
+
 ## Open items
 
 The package builds, tests, and is licensed. These items remain before a public 1.1.0 release.
 
-- **npm scope:** working name is `ubkds`; final decision (`ubkds` vs `@ubkds/core`) pending
-- **Repository visibility:** code currently hosted privately at `kawhite81/ubkds`; will move to the public UBKDS organization once the package is confidence-tested
-- **Sub-domain definitions and examples:** populated from the reviewed canonical draft. `getSubdomain(code)?.examples` returns a list of representative document/artifact types that typically reside in that sub-domain — useful as classifier anchors. Examples are illustrative, not exhaustive.
+- **npm scope:** working name is `ubkds`; final decision (`ubkds` vs `@ubkds/core`) pending.
+- **Repository visibility:** code currently hosted privately at `kawhite81/ubkds`; will move to the public UBKDS organization once the package is confidence-tested.
 
 ---
 
