@@ -1,0 +1,74 @@
+import { describe, expect, it } from 'vitest';
+import { lifecycleStates, lifecycleTransitions } from '../../src/taxonomy/lifecycle.js';
+import type { LifecycleState } from '../../src/types/index.js';
+
+describe('lifecycleStates', () => {
+  it('contains exactly 4 states', () => {
+    expect(lifecycleStates).toHaveLength(4);
+  });
+
+  it('covers draft, revision-minor, revision-major, published', () => {
+    const states = lifecycleStates.map((s) => s.state).sort();
+    expect(states).toEqual(['draft', 'published', 'revision-major', 'revision-minor']);
+  });
+
+  it('published is the only authoritative + immutable state', () => {
+    const authoritative = lifecycleStates.filter((s) => s.authoritative);
+    expect(authoritative).toHaveLength(1);
+    expect(authoritative[0]?.state).toBe('published');
+    expect(authoritative[0]?.mutable).toBe(false);
+  });
+
+  it('draft and both revision states are mutable and non-authoritative', () => {
+    for (const state of ['draft', 'revision-minor', 'revision-major'] as const) {
+      const def = lifecycleStates.find((s) => s.state === state);
+      expect(def?.mutable).toBe(true);
+      expect(def?.authoritative).toBe(false);
+    }
+  });
+
+  it('every state has a non-empty description', () => {
+    for (const s of lifecycleStates) {
+      expect(s.description.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('is frozen at runtime', () => {
+    expect(Object.isFrozen(lifecycleStates)).toBe(true);
+  });
+});
+
+describe('lifecycleTransitions', () => {
+  it('draft transitions only to published', () => {
+    expect(lifecycleTransitions.draft).toEqual(['published']);
+  });
+
+  it('revision-minor transitions only to published', () => {
+    expect(lifecycleTransitions['revision-minor']).toEqual(['published']);
+  });
+
+  it('revision-major transitions only to published', () => {
+    expect(lifecycleTransitions['revision-major']).toEqual(['published']);
+  });
+
+  it('published transitions to revision-minor or revision-major (and nothing else)', () => {
+    const next = [...lifecycleTransitions.published].sort();
+    expect(next).toEqual(['revision-major', 'revision-minor']);
+  });
+
+  it('no state transitions to itself', () => {
+    for (const [from, targets] of Object.entries(lifecycleTransitions)) {
+      expect(targets).not.toContain(from as LifecycleState);
+    }
+  });
+
+  it('no state transitions back to draft (draft is initial-only)', () => {
+    for (const targets of Object.values(lifecycleTransitions)) {
+      expect(targets).not.toContain('draft');
+    }
+  });
+
+  it('is frozen at runtime', () => {
+    expect(Object.isFrozen(lifecycleTransitions)).toBe(true);
+  });
+});

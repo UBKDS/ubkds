@@ -1,0 +1,45 @@
+UBKDS npm Package — License
+
+Copyright (c) 2026 Kevin White and the UBKDS Stewardship Body.
+
+This package is licensed under the Creative Commons
+Attribution-NoDerivatives 4.0 International License (CC-BY-ND-4.0).
+
+You may share and use this package — including in commercial software —
+provided you meet the following conditions, in addition to the full terms
+of the CC-BY-ND-4.0 license:
+
+  1. ATTRIBUTION
+     Any application, tool, or system that uses this package must
+     acknowledge UBKDS.org as the canonical source. The recommended
+     attribution string is:
+
+         "Compatible with UBKDS v1.1 (UBKDS.org)"
+
+  2. NO DERIVATIVES
+     You may not distribute modified versions of this package. In
+     particular, you may not:
+
+       - Alter the canonical taxonomy data (domains, sub-domains,
+         functions, sensitivity labels, lifecycle states or
+         transitions) and continue to claim UBKDS compatibility or
+         canonical status.
+       - Publish a forked or modified version under the "ubkds" name
+         or any variant that creates ambiguity about what
+         constitutes the canonical UBKDS standard.
+
+  3. TRADEMARK
+     "UBKDS" is a trademark of the UBKDS Stewardship Body. This
+     license does not grant any right to use the UBKDS name, logo, or
+     trademarks beyond the attribution permitted above.
+
+The full legal text of the Creative Commons Attribution-NoDerivatives
+4.0 International License is available at:
+
+    https://creativecommons.org/licenses/by-nd/4.0/legalcode
+
+SPDX-License-Identifier: CC-BY-ND-4.0
+
+For licensing questions beyond the terms above (including any request
+to create derivative works for legitimate technical reasons such as
+language ports), contact the UBKDS Stewardship Body at info@ubkds.org.

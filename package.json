@@ -1,0 +1,75 @@
+{
+  "name": "ubkds",
+  "version": "1.1.0",
+  "description": "UBKDS v1.1 canonical registry — taxonomy data, RID generation/parsing, validation, and TypeScript types for the Universal Business Knowledge Data Standard.",
+  "keywords": [
+    "ubkds",
+    "taxonomy",
+    "classification",
+    "data-standard",
+    "rid",
+    "validation"
+  ],
+  "license": "CC-BY-ND-4.0",
+  "author": "Kevin White",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kawhite81/ubkds.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kawhite81/ubkds/issues"
+  },
+  "homepage": "https://www.ubkds.org",
+  "type": "module",
+  "main": "./dist/cjs/index.cjs",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.cts",
+        "default": "./dist/cjs/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "npm run build:clean && npm run build:esm && npm run build:cjs && npm run build:cjs:fixup",
+    "build:clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build:esm": "tsc -p tsconfig.build.json",
+    "build:cjs": "tsc -p tsconfig.build.cjs.json",
+    "build:cjs:fixup": "node scripts/fixup-cjs.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@types/node": "^20.11.0",
+    "@vitest/coverage-v8": "^2.0.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.2.0",
+    "typescript": "^5.4.0",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^2.0.0"
+  }
+}

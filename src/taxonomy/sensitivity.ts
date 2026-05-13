@@ -1,0 +1,50 @@
+import type { SensitivityLabel } from '../types/index.js';
+
+const _sensitivityLabels = [
+  {
+    tier: 'external',
+    label: 'External – General',
+    description: 'Publicly accessible to any external audience without restriction.',
+    requiresScope: false,
+  },
+  {
+    tier: 'external',
+    label: 'External – Scoped',
+    description:
+      'Accessible to specific external audiences defined by scope (e.g., registered partners, clients, approved vendors).',
+    requiresScope: true,
+  },
+  {
+    tier: 'internal',
+    label: 'Internal – General',
+    description: 'Accessible to all members of the organization by default.',
+    requiresScope: false,
+  },
+  {
+    tier: 'internal',
+    label: 'Internal – Scoped',
+    description:
+      'Accessible to specific internal audiences defined by scope (e.g., department, role, location, segment).',
+    requiresScope: true,
+  },
+  {
+    tier: 'controlled',
+    label: 'Controlled – Restricted',
+    description:
+      'Accessible only to explicitly designated individuals or groups. Requires deliberate access grant.',
+    requiresScope: false,
+  },
+  {
+    tier: 'controlled',
+    label: 'Controlled – Confidential',
+    description:
+      'Highest access restriction. Accessible only to named stewards or designated principals. Not distributed by default.',
+    requiresScope: false,
+  },
+] as const satisfies readonly SensitivityLabel[];
+
+export const sensitivityLabels: readonly SensitivityLabel[] = Object.freeze(_sensitivityLabels);
+
+export function getSensitivityLabel(label: string): SensitivityLabel | undefined {
+  return sensitivityLabels.find((s) => s.label === label);
+}

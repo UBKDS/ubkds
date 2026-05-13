@@ -1,0 +1,17 @@
+src/
+tests/
+.context/
+scripts/
+coverage/
+node_modules/
+*.test.ts
+tsconfig*.json
+vitest.config.ts
+eslint.config.js
+.eslintrc*
+.prettierrc
+.prettierignore
+.gitignore
+.editorconfig
+CLAUDE.md
+UBKDS_NPM_PACKAGE_PROJECT_BRIEF.md

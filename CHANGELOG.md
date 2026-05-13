@@ -1,0 +1,32 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html),
+mapped to the UBKDS standard version (1.1.x = UBKDS v1.1).
+
+## [Unreleased]
+
+### Added
+- Initial implementation of the UBKDS v1.1 canonical registry
+- Taxonomy data: 10 primary domains, 100 sub-domains, 10 functional subcodes
+- Sensitivity layer: 6 canonical labels across 3 tiers, scope dimension rules
+- Lifecycle layer: 4 states + valid transition map
+- RID engine: random generation with collision avoidance, parsing, composition
+- Validators for classification, sensitivity, lifecycle, and RID format
+- TypeScript types, interfaces, and constants for the full standard
+- Dual ESM/CJS build pipeline via two tsc configs + post-build CJS fixup
+- 230 unit + integration tests (Vitest)
+- ESLint flat config with strict type-checked rules, Prettier formatting
+- Licensed under CC-BY-ND-4.0 with UBKDS attribution preamble
+
+### Notes
+- `UBKDSSubdomain.definition` is typed as `string | null` and seeded to `null`
+  to match the canonical `ubkds.org/domains.json` endpoint, which publishes
+  sub-domain definitions as null pending upstream descriptive text.
+
+### Pending
+- npm scope (`ubkds` vs `@ubkds/core`)
+- Repository visibility (currently private under `kawhite81/ubkds`; will move
+  to the public UBKDS organization once stabilized)
