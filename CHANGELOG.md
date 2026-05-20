@@ -10,6 +10,27 @@ mapped to the UBKDS standard version (1.1.x = UBKDS v1.1).
 
 _No unreleased changes._
 
+## [1.1.1] - 2026-05-20
+
+Documentation and metadata corrections. No code, API, or behavior changes —
+the RID engine, types, taxonomy data, and validators are all unchanged.
+
+### Fixed
+- `package.json` `description` mis-expanded the standard's name as "Universal
+  Business Knowledge **Data Standard**" — corrected to the canonical
+  "Universal Business Knowledge **Decimal System**". The `data-standard`
+  keyword was likewise changed to `decimal-system`. (The README and project
+  brief already carried the correct name.)
+
+### Changed (documentation)
+- Clarified RID scope in the README and the project brief: a named
+  (non-default) RID is a **global** identifier across the entire taxonomy —
+  the same named RID under different sub-domains denotes one knowledge set
+  spanning them. The earlier wording left this ambiguous, and the project
+  brief's "1,679,616 unique values per sub-domain" phrasing wrongly implied a
+  per-sub-domain RID namespace. `DEFAULT_RID` (`'0000'`) is documented as the
+  sole exception (implicit within-sub-domain grouping only).
+
 ## [1.1.0] - 2026-05-13
 
 Initial public release of the UBKDS canonical npm package.

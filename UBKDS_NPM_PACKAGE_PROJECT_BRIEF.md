@@ -61,7 +61,7 @@ The classification layer has **four components** that together form a UBKDS refe
 Example: `520.2.0A01` means:
 - `520` = Sub-domain "Process Design, Workflow Standards and Execution Frameworks" (under domain 500)
 - `.2` = Functional subcode "Procedures and SOPs"
-- `.0A01` = Relational Identifier linking this to a named knowledge set
+- `.0A01` = Relational Identifier (RID) — links this artifact to a named, taxonomy-wide knowledge set (see 3.1.4; named RIDs are global, not per-sub-domain)
 
 #### 3.1.1 Primary Domains (10)
 
@@ -222,7 +222,8 @@ Example: `520.2.0A01` means:
 **Full reference format:** `###.#.XXXX` (e.g., `520.2.0A01`)
 
 **Key rules:**
-- Default RID is `0000` — used when artifacts share a natural relationship within the same sub-domain without needing an explicit named set
+- A named (non-default) RID is a **global identifier across the entire taxonomy** — it is NOT scoped per sub-domain. The same named RID appearing under different sub-domains or functional subcodes denotes a single knowledge set that spans them (e.g. `520.2.A1B2` and `730.4.A1B2` both belong to knowledge set `A1B2`). This is what allows a knowledge set to cross-cut the classification hierarchy.
+- Default RID is `0000` — the ungrouped baseline, used when an artifact is in no explicit named knowledge set. It is the one exception to the global rule above: `0000` artifacts are NOT joined into a single global set; they have only an implicit natural relationship with other `0000` artifacts in the **same** sub-domain.
 - RIDs carry NO semantic meaning — they are identifiers, not labels
 - RIDs must NEVER encode version, priority, sequence, or time
 - RIDs must NEVER be sequential
@@ -230,7 +231,7 @@ Example: `520.2.0A01` means:
 - An artifact may belong to multiple RIDs (multiple knowledge sets)
 - When multiple RIDs are assigned, one must be designated the **Primary RID**
 - The Primary RID determines which knowledge set governs the artifact's lifecycle
-- Valid character space: A-Z and 0-9 per character = 36^4 = 1,679,616 unique values per sub-domain
+- Valid character space: A-Z and 0-9 per character = 36^4 = 1,679,616 unique values — a single **global** namespace shared across the whole taxonomy, not a separate space per sub-domain
 
 **RID engine responsibilities (in this package):**
 - Generate valid random RIDs

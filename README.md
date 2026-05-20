@@ -5,7 +5,7 @@ The **UBKDS v1.1** canonical registry as a zero-dependency npm package: taxonomy
 > Canonical standard: [https://www.ubkds.org](https://www.ubkds.org)
 > Package version `1.1.x` maps to UBKDS standard version **v1.1**.
 
-> **Status:** v1.1.0 — initial public release. The package is licensed under [CC-BY-ND-4.0](#license). 234 tests passing. Not yet published to npm; consumers can install directly from this repository in the interim.
+> **Status:** v1.1.1 — documentation/metadata patch over the v1.1.0 initial public release (no code or API changes). The package is licensed under [CC-BY-ND-4.0](#license). 234 tests passing.
 
 ---
 
@@ -154,7 +154,9 @@ All arrays are frozen at runtime and typed as `readonly`.
 | `parseReference(ref: string)`                     | Parses `"520.2.0A01"` → `{ subdomain, function, rid }`. Throws on malformed input.                                                        |
 | `composeReference({ subdomain, function, rid })`  | Composes parts → reference string. Throws on structurally invalid parts.                                                                  |
 
-**About `DEFAULT_RID` (`'0000'`):** the canonical default RID means _"no explicit named knowledge set — these artifacts share a natural relationship within their sub-domain by default."_ Any artifact in `500.2.0000` is implicitly grouped with every other `500.*.0000` artifact in the same sub-domain. A unique RID is only needed when you want to formally name a knowledge set or when a set spans sub-domains. `generateRID()` never returns `'0000'` — it's reserved.
+**RID scope — a named RID is global.** A named (non-default) RID is a **global identifier across the entire taxonomy**, not a per-sub-domain one. The same named RID appearing under different sub-domains or functional subcodes denotes a **single knowledge set that spans them** — for example `520.2.A1B2` and `730.4.A1B2` both belong to knowledge set `A1B2`. The RID's 36⁴ = 1,679,616-value space is therefore one global namespace, not a separate space per sub-domain.
+
+**About `DEFAULT_RID` (`'0000'`):** the default RID is the single exception to the rule above. It means _"no explicit named knowledge set"_ — the ungrouped baseline. Default-RID artifacts are **not** joined into one global set; instead, artifacts that carry `0000` _and_ share a sub-domain have only an implicit natural relationship within that sub-domain (`500.2.0000` relates to other `500.*.0000` artifacts in sub-domain 500, but not to `700.*.0000`). A unique named RID is assigned only when you want to formally name a knowledge set — especially one that crosses sub-domains. `generateRID()` never returns `'0000'` — it's reserved.
 
 ### Validators
 
