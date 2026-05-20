@@ -30,6 +30,13 @@ the RID engine, types, taxonomy data, and validators are all unchanged.
   brief's "1,679,616 unique values per sub-domain" phrasing wrongly implied a
   per-sub-domain RID namespace. `DEFAULT_RID` (`'0000'`) is documented as the
   sole exception (implicit within-sub-domain grouping only).
+- Removed the stale pre-publication wording. The README "Open items" section
+  and the v1.1.0 "Pending" notes claimed the package was "not yet published
+  to npm" and that the npm name was undecided — both are now resolved.
+
+### Release status
+- The package is published on the public npm registry as `ubkds`
+  (`npm install ubkds`). The npm name is finalized as the unscoped `ubkds`.
 
 ## [1.1.0] - 2026-05-13
 
@@ -62,9 +69,7 @@ Initial public release of the UBKDS canonical npm package.
   document/artifact types per sub-domain. Examples are illustrative anchors
   for classifiers, not an exhaustive catalogue.
 
-### Pending
-- npm publication: package not yet published to the npm registry. Consumers
-  may install directly from this repository via
-  `npm install github:UBKDS/ubkds` in the interim.
-- npm scope decision: working name is `ubkds`; final form (`ubkds` vs
-  `@ubkds/core`) pending.
+### Pending (resolved in 1.1.1)
+- npm publication: now published to the public npm registry as `ubkds`
+  (`npm install ubkds`).
+- npm scope decision: finalized as the unscoped name `ubkds`.

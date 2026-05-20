@@ -5,7 +5,7 @@ The **UBKDS v1.1** canonical registry as a zero-dependency npm package: taxonomy
 > Canonical standard: [https://www.ubkds.org](https://www.ubkds.org)
 > Package version `1.1.x` maps to UBKDS standard version **v1.1**.
 
-> **Status:** v1.1.1 — documentation/metadata patch over the v1.1.0 initial public release (no code or API changes). The package is licensed under [CC-BY-ND-4.0](#license). 234 tests passing.
+> **Status:** v1.1.1 — published on npm as [`ubkds`](https://www.npmjs.com/package/ubkds). A documentation/metadata patch over the v1.1.0 initial public release (no code or API changes). Licensed under [CC-BY-ND-4.0](#license). 234 tests passing.
 
 ---
 
@@ -240,13 +240,6 @@ This package is intentionally narrow — canonical data and validation, nothing 
 | `ubkds-templates-contrib` | Community-contributed templates curated against a quality bar. Templates are classified by their own UBKDS reference (a template for the `.5` function in a given sub-domain — eating its own dog food).        |
 
 These will be released as the standard matures. This package will never gain UI, rendering, or visual-asset concerns — install one or more adjacent packages when you need those.
-
----
-
-## Open items
-
-- **npm publication:** the package is not yet published to the npm registry. Consumers can install directly from this repository in the interim (`npm install github:UBKDS/ubkds`). A formal `npm publish` will follow once the package name is finalized.
-- **npm scope:** working name is `ubkds`; final decision (`ubkds` vs `@ubkds/core`) pending.
 
 ---
 
