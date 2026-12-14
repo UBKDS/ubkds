@@ -173,6 +173,8 @@ All validators accept `unknown`, return `boolean`, and never throw.
 | `isValidScopeDimensions(dims)`         | Valid scope structure: 1–3 dimensions, each non-empty, all string values |
 | `isValidLifecycleTransition(from, to)` | `from → to` is in the canonical transition map                           |
 
+**Scope rule (Scoped labels).** A scope is 1–3 dimensions, and each dimension holds one or more values (for example `[['HR', 'Finance'], ['Orlando']]`). The standard applies **OR logic within a scope dimension, AND logic across dimensions**: a person must match at least one value in every dimension. The example above reads "HR or Finance, and Orlando." `isValidScopeDimensions` checks this structure; resolving people against it is the application's job.
+
 ### Types
 
 | Type                       | Shape                                                                                                 |

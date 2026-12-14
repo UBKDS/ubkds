@@ -8,7 +8,10 @@ mapped to the UBKDS standard version (1.1.x = UBKDS v1.1).
 
 ## [Unreleased]
 
-_No unreleased changes._
+### Documentation
+- README: states the canonical scope rule for Scoped labels (OR logic within a
+  scope dimension, AND logic across dimensions) next to `isValidScopeDimensions`,
+  with an example. No code, API, or behavior changes.
 
 ## [1.1.1] - 2026-05-20
 
