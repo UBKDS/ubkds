@@ -5,7 +5,7 @@ The **UBKDS v1.1** canonical registry as a zero-dependency npm package: taxonomy
 > Canonical standard: [https://www.ubkds.org](https://www.ubkds.org)
 > Package version `1.1.x` maps to UBKDS standard version **v1.1**.
 
-> **Status:** v1.1.1 — published on npm as [`ubkds`](https://www.npmjs.com/package/ubkds). A documentation/metadata patch over the v1.1.0 initial public release (no code or API changes). Licensed under [CC-BY-ND-4.0](#license). 234 tests passing.
+> **Status:** v1.1.2 — published on npm as [`ubkds`](https://www.npmjs.com/package/ubkds). Documentation patches over the v1.1.0 initial public release (no code or API changes). Licensed under [CC-BY-ND-4.0](#license). 234 tests passing.
 
 ---
 
