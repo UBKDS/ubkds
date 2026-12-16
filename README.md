@@ -5,7 +5,7 @@ The **UBKDS v1.1** canonical registry as a zero-dependency npm package: taxonomy
 > Canonical standard: [https://www.ubkds.org](https://www.ubkds.org)
 > Package version `1.1.x` maps to UBKDS standard version **v1.1**.
 
-> **Status:** v1.1.4 — published on npm as [`ubkds`](https://www.npmjs.com/package/ubkds). Adds the full v1.1 model as data (planes, lifecycle labels and versioning, rules, review outcomes, stewardship roles) over the v1.1.0 initial public release; existing APIs unchanged. Licensed under [CC-BY-ND-4.0](#license). 249 tests passing.
+> **Status:** v1.1.5, published on npm as [`ubkds`](https://www.npmjs.com/package/ubkds). Adds the full v1.1 model as data (planes, lifecycle labels and versioning, rules, review outcomes, stewardship roles) over the v1.1.0 initial public release; existing APIs unchanged. Licensed under [CC-BY-ND-4.0](#license). 249 tests passing.
 
 ---
 
@@ -107,7 +107,7 @@ These belong in a UBKDS-compliant application built on top of this package. See 
 
 **Document permissions automation.** An IT team auto-provisions access to documents based on UBKDS sensitivity labels and scope dimensions. The package validates that the metadata is well-formed (`isValidSensitivityLabel`, `isValidScopeDimensions`); the team's own code resolves scopes against an HRIS feed and writes the access list to SharePoint, Google Drive, or wherever permissions live.
 
-**AI assistant grounding (RAG).** Documents in a vector store are tagged with UBKDS references. When a user asks about incident response, the retrieval layer filters chunks to `subdomain: 960` (Crisis Management) before semantic search, and the chatbot displays `getSubdomain(960)?.name` in citations. Sensitivity filtering keeps `Controlled – Confidential` chunks out of unauthorized responses.
+**AI assistant grounding (RAG).** Documents in a vector store are tagged with UBKDS references. When a user asks about incident response, the retrieval layer filters chunks to `subdomain: 960` (Crisis Management) before semantic search, and the chatbot displays `getSubdomain(960)?.name` in citations. Sensitivity filtering keeps `Controlled - Confidential` chunks out of unauthorized responses.
 
 **CMS / DAM plugin.** A vendor selling a "UBKDS Classifier" plugin for Sanity, Strapi, or Contentful imports `domains`, `subdomains`, `functions` and renders cascading dropdowns. Validates on save with `isValidReference()`. The vendor's marketing page reads _"Compatible with UBKDS v1.1 (UBKDS.org)"_ — the exact attribution string the [LICENSE](./LICENSE) requires.
 
@@ -129,9 +129,9 @@ NNN.N.XXXX
 
 | Export                 | Type                                                | Description                                                                 |
 | ---------------------- | --------------------------------------------------- | --------------------------------------------------------------------------- |
-| `domains`              | `readonly UBKDSDomain[]`                            | 10 primary domains (`000`–`900`)                                            |
+| `domains`              | `readonly UBKDSDomain[]`                            | 10 primary domains (`000` to `900`)                                         |
 | `subdomains`           | `readonly UBKDSSubdomain[]`                         | 100 sub-domains, 10 per primary                                             |
-| `functions`            | `readonly UBKDSFunction[]`                          | 10 functional subcodes (`.0`–`.9`)                                          |
+| `functions`            | `readonly UBKDSFunction[]`                          | 10 functional subcodes (`.0` to `.9`)                                       |
 | `sensitivityLabels`    | `readonly SensitivityLabel[]`                       | 6 labels across 3 tiers                                                     |
 | `lifecycleStates`      | `readonly LifecycleStateDefinition[]`               | 4 states                                                                    |
 | `lifecycleTransitions` | `Record<LifecycleState, readonly LifecycleState[]>` | Map of valid transitions                                                    |
@@ -171,14 +171,14 @@ All validators accept `unknown`, return `boolean`, and never throw.
 | -------------------------------------- | ------------------------------------------------------------------------ |
 | `isValidDomain(code)`                  | `code` matches a canonical domain                                        |
 | `isValidSubdomain(code)`               | `code` matches a canonical sub-domain                                    |
-| `isValidFunction(code)`                | `code` is a canonical functional subcode (0–9)                           |
+| `isValidFunction(code)`                | `code` is a canonical functional subcode (0-9)                           |
 | `isValidRID(rid)`                      | 4-char string from `[A-Z 0-9]`                                           |
 | `isValidReference(ref)`                | Structurally valid AND the subdomain + function exist in the taxonomy    |
 | `isValidSensitivityLabel(label)`       | `label` matches one of the 6 canonical labels                            |
-| `isValidScopeDimensions(dims)`         | Valid scope structure: 1–3 dimensions, each non-empty, all string values |
+| `isValidScopeDimensions(dims)`         | Valid scope structure: 1-3 dimensions, each non-empty, all string values |
 | `isValidLifecycleTransition(from, to)` | `from → to` is in the canonical transition map                           |
 
-**Scope rule (Scoped labels).** A scope is 1–3 dimensions, and each dimension holds one or more values (for example `[['HR', 'Finance'], ['Orlando']]`). The standard applies **OR logic within a scope dimension, AND logic across dimensions**: a person must match at least one value in every dimension. The example above reads "HR or Finance, and Orlando." `isValidScopeDimensions` checks this structure; resolving people against it is the application's job.
+**Scope rule (Scoped labels).** A scope is 1-3 dimensions, and each dimension holds one or more values (for example `[['HR', 'Finance'], ['Orlando']]`). The standard applies **OR logic within a scope dimension, AND logic across dimensions**: a person must match at least one value in every dimension. The example above reads "HR or Finance, and Orlando." `isValidScopeDimensions` checks this structure; resolving people against it is the application's job.
 
 ### Types
 
@@ -215,7 +215,7 @@ All validators accept `unknown`, return `boolean`, and never throw.
 | `SCOPE_LOGIC`           | `{ withinDimension: 'OR', acrossDimensions: 'AND' }`                                                             |
 | `SENSITIVITY_RULES`     | The 5 core rules of the Sensitivity plane                                                                        |
 | `LIFECYCLE_RULES`       | The 5 core rules of the Lifecycle plane                                                                          |
-| `REVIEW_OUTCOMES`       | `'Renew at current version'`, `'Transition to Revision – Minor'`, `'Transition to Revision – Major'`, `'Retire'` |
+| `REVIEW_OUTCOMES`       | `'Renew at current version'`, `'Transition to Revision - Minor'`, `'Transition to Revision - Major'`, `'Retire'` |
 
 ---
 
@@ -233,7 +233,7 @@ All validators accept `unknown`, return `boolean`, and never throw.
 Valid: `draft → published`, `published ↔ revision-minor`, `published ↔ revision-major`
 Invalid: every transition not shown above, including any state to itself.
 
-Each state carries its display `label` (`Draft`, `Revision – Minor`, `Revision – Major`, `Published`). `lifecycleVersioning` gives the result of each publish: Draft → Published makes v1.0 and starts the review cycle; a minor revision makes v1.x → v1.(x+1) and leaves the cycle unchanged; a major revision makes v1.x → v2.0 and resets it. A review (every 6, 12 or 24 months) surfaces an artifact for deliberate evaluation and never changes its state by itself; it ends in one of `REVIEW_OUTCOMES`.
+Each state carries its display `label` (`Draft`, `Revision - Minor`, `Revision - Major`, `Published`). `lifecycleVersioning` gives the result of each publish: Draft → Published makes v1.0 and starts the review cycle; a minor revision makes v1.x → v1.(x+1) and leaves the cycle unchanged; a major revision makes v1.x → v2.0 and resets it. A review (every 6, 12 or 24 months) surfaces an artifact for deliberate evaluation and never changes its state by itself; it ends in one of `REVIEW_OUTCOMES`.
 
 ---
 

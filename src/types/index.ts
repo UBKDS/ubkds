@@ -62,7 +62,7 @@ export interface SensitivityLabel {
 
 export interface LifecycleStateDefinition {
   readonly state: LifecycleState;
-  // Display label as written in the standard (e.g. 'Revision – Minor').
+  // Display label as written in the standard (e.g. 'Revision - Minor').
   readonly label: string;
   readonly mutable: boolean;
   readonly authoritative: boolean;

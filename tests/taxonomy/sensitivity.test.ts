@@ -15,12 +15,12 @@ describe('sensitivityLabels', () => {
   });
 
   it('Scoped labels require scope; General/Restricted/Confidential do not', () => {
-    expect(getSensitivityLabel('External – General')?.requiresScope).toBe(false);
-    expect(getSensitivityLabel('External – Scoped')?.requiresScope).toBe(true);
-    expect(getSensitivityLabel('Internal – General')?.requiresScope).toBe(false);
-    expect(getSensitivityLabel('Internal – Scoped')?.requiresScope).toBe(true);
-    expect(getSensitivityLabel('Controlled – Restricted')?.requiresScope).toBe(false);
-    expect(getSensitivityLabel('Controlled – Confidential')?.requiresScope).toBe(false);
+    expect(getSensitivityLabel('External - General')?.requiresScope).toBe(false);
+    expect(getSensitivityLabel('External - Scoped')?.requiresScope).toBe(true);
+    expect(getSensitivityLabel('Internal - General')?.requiresScope).toBe(false);
+    expect(getSensitivityLabel('Internal - Scoped')?.requiresScope).toBe(true);
+    expect(getSensitivityLabel('Controlled - Restricted')?.requiresScope).toBe(false);
+    expect(getSensitivityLabel('Controlled - Confidential')?.requiresScope).toBe(false);
   });
 
   it('every label has a non-empty description', () => {
@@ -41,7 +41,7 @@ describe('sensitivityLabels', () => {
 
 describe('getSensitivityLabel', () => {
   it('returns the label for a valid name', () => {
-    expect(getSensitivityLabel('Internal – General')?.tier).toBe('internal');
+    expect(getSensitivityLabel('Internal - General')?.tier).toBe('internal');
   });
 
   it('returns undefined for unknown / malformed names', () => {
@@ -55,7 +55,7 @@ describe('SENSITIVITY_RULES and SCOPE_LOGIC', () => {
   it('has the five access rules', async () => {
     const { SENSITIVITY_RULES } = await import('../../src/taxonomy/sensitivity.js');
     expect(SENSITIVITY_RULES).toHaveLength(5);
-    expect(SENSITIVITY_RULES[0]).toBe('Sensitivity defines eligibility — not timing.');
+    expect(SENSITIVITY_RULES[0]).toBe('Sensitivity defines eligibility, not timing.');
     expect(Object.isFrozen(SENSITIVITY_RULES)).toBe(true);
   });
 
@@ -63,5 +63,16 @@ describe('SENSITIVITY_RULES and SCOPE_LOGIC', () => {
     const { SCOPE_LOGIC } = await import('../../src/types/index.js');
     expect(SCOPE_LOGIC).toEqual({ withinDimension: 'OR', acrossDimensions: 'AND' });
     expect(Object.isFrozen(SCOPE_LOGIC)).toBe(true);
+  });
+});
+
+describe('label form', () => {
+  it('labels use a plain hyphen', async () => {
+    const { sensitivityLabels, getSensitivityLabel } =
+      await import('../../src/taxonomy/sensitivity.js');
+    expect(
+      sensitivityLabels.every((l) => l.label.includes(' - ') && !/[\u2013\u2014]/.test(l.label)),
+    ).toBe(true);
+    expect(getSensitivityLabel('External \u2013 Scoped')?.label).toBe('External - Scoped');
   });
 });

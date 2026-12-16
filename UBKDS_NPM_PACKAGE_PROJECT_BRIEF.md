@@ -200,7 +200,7 @@ Example: `520.2.0A01` means:
 - 980 Global Operations, Jurisdictions and Expansion
 - 990 Strategic Intelligence, Futures and Scenario Planning
 
-#### 3.1.3 Functional Subcodes (.0–.9)
+#### 3.1.3 Functional Subcodes (.0-.9)
 
 | Subcode | Function | Meaning |
 |---------|----------|---------|
@@ -248,12 +248,12 @@ Example: `520.2.0A01` means:
 
 | Tier | Label | Description |
 |------|-------|-------------|
-| External | External – General | Publicly accessible to any external audience without restriction. |
-| External | External – Scoped | Accessible to specific external audiences defined by scope (e.g., registered partners, clients, approved vendors). |
-| Internal | Internal – General | Accessible to all members of the organization by default. |
-| Internal | Internal – Scoped | Accessible to specific internal audiences defined by scope (e.g., department, role, location, segment). |
-| Controlled | Controlled – Restricted | Accessible only to explicitly designated individuals or groups. Requires deliberate access grant. |
-| Controlled | Controlled – Confidential | Highest access restriction. Accessible only to named stewards or designated principals. Not distributed by default. |
+| External | External - General | Publicly accessible to any external audience without restriction. |
+| External | External - Scoped | Accessible to specific external audiences defined by scope (e.g., registered partners, clients, approved vendors). |
+| Internal | Internal - General | Accessible to all members of the organization by default. |
+| Internal | Internal - Scoped | Accessible to specific internal audiences defined by scope (e.g., department, role, location, segment). |
+| Controlled | Controlled - Restricted | Accessible only to explicitly designated individuals or groups. Requires deliberate access grant. |
+| Controlled | Controlled - Confidential | Highest access restriction. Accessible only to named stewards or designated principals. Not distributed by default. |
 
 **Scope rules for Scoped labels:**
 - Up to 3 scope dimensions per artifact
@@ -275,8 +275,8 @@ Example: `520.2.0A01` means:
 | State | Mutable | Who Can Edit | Authoritative |
 |-------|---------|-------------|---------------|
 | Draft | Yes | Authors and Contributors | No |
-| Revision – Minor | Yes | Authors and Contributors | No (previous Published version remains active) |
-| Revision – Major | Yes | Authors and Contributors | No (previous Published version remains active) |
+| Revision - Minor | Yes | Authors and Contributors | No (previous Published version remains active) |
+| Revision - Major | Yes | Authors and Contributors | No (previous Published version remains active) |
 | Published | No (immutable by default) | System stewards retain override | Yes |
 
 **Valid transitions:**

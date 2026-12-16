@@ -24,7 +24,7 @@ describe('public API barrel', () => {
     expect(ubkds.getDomain(500)?.code).toBe(500);
     expect(ubkds.getSubdomain(520)?.code).toBe(520);
     expect(ubkds.getFunction(2)?.code).toBe(2);
-    expect(ubkds.getSensitivityLabel('Internal – General')?.tier).toBe('internal');
+    expect(ubkds.getSensitivityLabel('Internal - General')?.tier).toBe('internal');
     expect(ubkds.getSubdomainsForDomain(500)).toHaveLength(10);
   });
 
@@ -45,7 +45,7 @@ describe('public API barrel', () => {
     expect(ubkds.isValidFunction(2)).toBe(true);
     expect(ubkds.isValidRID('0A01')).toBe(true);
     expect(ubkds.isValidReference('520.2.0A01')).toBe(true);
-    expect(ubkds.isValidSensitivityLabel('External – General')).toBe(true);
+    expect(ubkds.isValidSensitivityLabel('External - General')).toBe(true);
     expect(ubkds.isValidScopeDimensions([['eng']])).toBe(true);
     expect(ubkds.isValidLifecycleTransition('draft', 'published')).toBe(true);
   });

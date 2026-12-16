@@ -1,8 +1,10 @@
 import { MAX_SCOPE_DIMENSIONS } from '../types/index.js';
-import { sensitivityLabels } from '../taxonomy/sensitivity.js';
+import { normalizeSensitivityLabel, sensitivityLabels } from '../taxonomy/sensitivity.js';
 
 export function isValidSensitivityLabel(label: unknown): boolean {
-  return typeof label === 'string' && sensitivityLabels.some((s) => s.label === label);
+  if (typeof label !== 'string') return false;
+  const wanted = normalizeSensitivityLabel(label);
+  return sensitivityLabels.some((s) => s.label === wanted);
 }
 
 // A scope dimension set is an array of dimensions; each dimension is an array

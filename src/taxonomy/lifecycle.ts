@@ -15,7 +15,7 @@ const _lifecycleStates = [
   },
   {
     state: 'revision-minor',
-    label: 'Revision – Minor',
+    label: 'Revision - Minor',
     mutable: true,
     authoritative: false,
     description:
@@ -23,7 +23,7 @@ const _lifecycleStates = [
   },
   {
     state: 'revision-major',
-    label: 'Revision – Major',
+    label: 'Revision - Major',
     mutable: true,
     authoritative: false,
     description:
@@ -81,7 +81,7 @@ export const LIFECYCLE_RULES = Object.freeze([
 // lifecycle state by itself. These are the outcomes a review may end in.
 export const REVIEW_OUTCOMES = Object.freeze([
   'Renew at current version',
-  'Transition to Revision – Minor',
-  'Transition to Revision – Major',
+  'Transition to Revision - Minor',
+  'Transition to Revision - Major',
   'Retire',
 ] as const);

@@ -45,6 +45,7 @@ export {
 export { functions, getFunction } from './taxonomy/functions.js';
 export {
   getSensitivityLabel,
+  normalizeSensitivityLabel,
   SENSITIVITY_RULES,
   sensitivityLabels,
 } from './taxonomy/sensitivity.js';

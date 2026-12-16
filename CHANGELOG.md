@@ -10,6 +10,21 @@ mapped to the UBKDS standard version (1.1.x = UBKDS v1.1).
 
 _No unreleased changes._
 
+## [1.1.5] - 2026-12-15
+
+### Changed
+- **Plain hyphens, no en dashes.** The six sensitivity labels now read
+  `External - General`, `External - Scoped`, `Internal - General`,
+  `Internal - Scoped`, `Controlled - Restricted` and `Controlled - Confidential`.
+  Lifecycle labels and review outcomes read `Revision - Minor` and
+  `Revision - Major`. The sub-domain example "3-5 Year Planning Framework" uses a
+  hyphen. The first Sensitivity rule reads "Sensitivity defines eligibility, not
+  timing."
+
+### Added
+- `normalizeSensitivityLabel`. `getSensitivityLabel` and `isValidSensitivityLabel`
+  treat an en or em dash as a hyphen, so labels stored before 1.1.5 still match.
+
 ## [1.1.4] - 2026-12-15
 
 ### Fixed
@@ -35,8 +50,8 @@ validators or the RID engine; everything already exported works as before.
   and how it is used). Types `UBKDSPlane`, `PlaneName`.
 - `UBKDS_MODEL`: "Meaning should be stable. Access should be intentional.
   Change should be visible."
-- `label` on every `lifecycleStates` entry: `Draft`, `Revision – Minor`,
-  `Revision – Major`, `Published`.
+- `label` on every `lifecycleStates` entry: `Draft`, `Revision - Minor`,
+  `Revision - Major`, `Published`.
 - `lifecycleVersioning`: the version and review-cycle result of each publish
   (v1.0 and cycle starts; minor leaves the cycle; major resets it). Types
   `LifecycleVersioningRule`, `ReviewCycleEffect`.

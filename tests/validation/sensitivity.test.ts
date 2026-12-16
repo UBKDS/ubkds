@@ -6,19 +6,19 @@ import {
 
 describe('isValidSensitivityLabel', () => {
   it.each([
-    'External – General',
-    'External – Scoped',
-    'Internal – General',
-    'Internal – Scoped',
-    'Controlled – Restricted',
-    'Controlled – Confidential',
+    'External - General',
+    'External - Scoped',
+    'Internal - General',
+    'Internal - Scoped',
+    'Controlled - Restricted',
+    'Controlled - Confidential',
   ])('accepts canonical label: %s', (label) => {
     expect(isValidSensitivityLabel(label)).toBe(true);
   });
 
   it.each([
-    'external - general', // ASCII hyphen, lowercase
-    'External - General', // ASCII hyphen, correct case
+    'external - general', // lowercase
+    'External-General', // no spaces around the hyphen
     'Public',
     'Internal',
     '',
@@ -69,5 +69,13 @@ describe('isValidScopeDimensions', () => {
 
   it('rejects an element that is not itself an array', () => {
     expect(isValidScopeDimensions(['eng'])).toBe(false);
+  });
+});
+
+describe('legacy dash forms', () => {
+  it('still accepts labels written with an en dash or em dash', async () => {
+    const { isValidSensitivityLabel } = await import('../../src/validation/sensitivity.js');
+    expect(isValidSensitivityLabel('Internal \u2013 General')).toBe(true);
+    expect(isValidSensitivityLabel('Controlled \u2014 Confidential')).toBe(true);
   });
 });

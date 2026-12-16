@@ -78,8 +78,8 @@ describe('lifecycle labels, versioning, rules and review outcomes', () => {
     const { lifecycleStates: s } = await import('../../src/taxonomy/lifecycle.js');
     expect(s.map((x) => x.label)).toEqual([
       'Draft',
-      'Revision – Minor',
-      'Revision – Major',
+      'Revision - Minor',
+      'Revision - Major',
       'Published',
     ]);
   });
@@ -106,8 +106,8 @@ describe('lifecycle labels, versioning, rules and review outcomes', () => {
     const { REVIEW_OUTCOMES } = await import('../../src/taxonomy/lifecycle.js');
     expect(REVIEW_OUTCOMES).toEqual([
       'Renew at current version',
-      'Transition to Revision – Minor',
-      'Transition to Revision – Major',
+      'Transition to Revision - Minor',
+      'Transition to Revision - Major',
       'Retire',
     ]);
   });

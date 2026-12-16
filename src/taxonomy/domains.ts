@@ -1356,7 +1356,7 @@ const _subdomains = [
       'Long-Range Plan',
       'Strategic Pillars Document',
       'Institutional Positioning Statement',
-      '3–5 Year Planning Framework',
+      '3-5 Year Planning Framework',
     ],
   },
   {
