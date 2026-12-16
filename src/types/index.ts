@@ -11,7 +11,9 @@ export type LifecycleState = 'draft' | 'revision-minor' | 'revision-major' | 'pu
 
 export type ReviewCadence = 6 | 12 | 24;
 
-export type PlaneName = 'Domain' | 'Access' | 'Lifecycle';
+export type PlaneName = 'Domain' | 'Sensitivity' | 'Lifecycle';
+
+export type PlaneConcern = 'meaning' | 'access' | 'change';
 
 export type StewardshipRoleName = 'Author' | 'Contributor' | 'View Audience';
 
@@ -90,6 +92,9 @@ export interface StewardshipRole {
 export interface UBKDSPlane {
   readonly order: 1 | 2 | 3;
   readonly name: PlaneName;
+  // What the plane governs: Domain anchors meaning, Sensitivity controls access,
+  // Lifecycle manages change.
+  readonly governs: PlaneConcern;
   readonly question: string;
   readonly covers: readonly string[];
   readonly description: string;

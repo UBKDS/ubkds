@@ -49,7 +49,7 @@ export function getSensitivityLabel(label: string): SensitivityLabel | undefined
   return sensitivityLabels.find((s) => s.label === label);
 }
 
-// Core rules of the access plane.
+// Core rules of the Sensitivity plane (which controls access).
 export const SENSITIVITY_RULES = Object.freeze([
   'Sensitivity defines eligibility — not timing.',
   'Sensitivity is implemented via groups by default; individuals when necessary or appropriate.',

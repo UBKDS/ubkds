@@ -5,7 +5,7 @@ The **UBKDS v1.1** canonical registry as a zero-dependency npm package: taxonomy
 > Canonical standard: [https://www.ubkds.org](https://www.ubkds.org)
 > Package version `1.1.x` maps to UBKDS standard version **v1.1**.
 
-> **Status:** v1.1.3 — published on npm as [`ubkds`](https://www.npmjs.com/package/ubkds). Adds the full v1.1 model as data (planes, lifecycle labels and versioning, rules, review outcomes, stewardship roles) over the v1.1.0 initial public release; existing APIs unchanged. Licensed under [CC-BY-ND-4.0](#license). 249 tests passing.
+> **Status:** v1.1.4 — published on npm as [`ubkds`](https://www.npmjs.com/package/ubkds). Adds the full v1.1 model as data (planes, lifecycle labels and versioning, rules, review outcomes, stewardship roles) over the v1.1.0 initial public release; existing APIs unchanged. Licensed under [CC-BY-ND-4.0](#license). 249 tests passing.
 
 ---
 
@@ -66,13 +66,13 @@ getSubdomain(520)?.name;
 
 ## What's in the package
 
-UBKDS separates three independent planes: **Domain > Access > Lifecycle**. No plane controls another. This package provides the canonical data and rules for all three (`planes`), plus the model statement (`UBKDS_MODEL`): _"Meaning should be stable. Access should be intentional. Change should be visible."_
+UBKDS separates three independent planes, **Domain, Sensitivity and Lifecycle**, so that meaning, access and change can be governed independently. No plane controls another. This package provides the canonical data and rules for all three (`planes`), plus the model statement (`UBKDS_MODEL`): _"Meaning should be stable. Access should be intentional. Change should be visible."_
 
-| Plane         | Question                              | Exports                                                                                                                    |
-| ------------- | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| **Domain**    | What is it about, and how is it used? | `domains`, `subdomains`, `functions` + lookups                                                                             |
-| **Access**    | Who can access it?                    | `sensitivityLabels`, `SENSITIVITY_RULES`, `SCOPE_LOGIC`                                                                    |
-| **Lifecycle** | What stage is it in?                  | `lifecycleStates`, `lifecycleTransitions`, `lifecycleVersioning`, `LIFECYCLE_RULES`, `REVIEW_OUTCOMES`, `stewardshipRoles` |
+| Plane           | Governs | Question                              | Exports                                                                                                                    |
+| --------------- | ------- | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| **Domain**      | Meaning | What is it about, and how is it used? | `domains`, `subdomains`, `functions` + lookups                                                                             |
+| **Sensitivity** | Access  | Who can access it?                    | `sensitivityLabels`, `SENSITIVITY_RULES`, `SCOPE_LOGIC`                                                                    |
+| **Lifecycle**   | Change  | What stage is it in?                  | `lifecycleStates`, `lifecycleTransitions`, `lifecycleVersioning`, `LIFECYCLE_RULES`, `REVIEW_OUTCOMES`, `stewardshipRoles` |
 
 The Domain plane includes the function: the sub-domain says what an artifact is about, and the function says how it is used.
 
@@ -137,7 +137,7 @@ NNN.N.XXXX
 | `lifecycleTransitions` | `Record<LifecycleState, readonly LifecycleState[]>` | Map of valid transitions                                                    |
 | `lifecycleVersioning`  | `readonly LifecycleVersioningRule[]`                | What each publish does to the version and review cycle                      |
 | `stewardshipRoles`     | `readonly StewardshipRole[]`                        | Author, Contributor, View Audience (reference only; the app enforces roles) |
-| `planes`               | `readonly UBKDSPlane[]`                             | Domain, Access, Lifecycle, in order                                         |
+| `planes`               | `readonly UBKDSPlane[]`                             | Domain, Sensitivity, Lifecycle, in order                                    |
 
 All arrays are frozen at runtime and typed as `readonly`.
 
@@ -182,23 +182,24 @@ All validators accept `unknown`, return `boolean`, and never throw.
 
 ### Types
 
-| Type                       | Shape                                                                                                       |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `UBKDSDomain`              | `{ code: number; name: string; definition: string }`                                                        |
-| `UBKDSSubdomain`           | `{ code: number; domainCode: number; name: string; definition: string; examples: readonly string[] }`       |
-| `UBKDSFunction`            | `{ code: number; name: string; definition: string }`                                                        |
-| `SensitivityLabel`         | `{ tier: SensitivityTier; label: string; description: string; requiresScope: boolean }`                     |
-| `LifecycleStateDefinition` | `{ state: LifecycleState; label: string; mutable: boolean; authoritative: boolean; description: string }`   |
-| `LifecycleVersioningRule`  | `{ from: LifecycleState; to: 'published'; versionResult: string; reviewCycle: ReviewCycleEffect }`          |
-| `StewardshipRole`          | `{ role: StewardshipRoleName; publishRights: boolean; editRights: boolean; description: string }`           |
-| `UBKDSPlane`               | `{ order: 1 \| 2 \| 3; name: PlaneName; question: string; covers: readonly string[]; description: string }` |
-| `PlaneName`                | `'Domain' \| 'Access' \| 'Lifecycle'`                                                                       |
-| `StewardshipRoleName`      | `'Author' \| 'Contributor' \| 'View Audience'`                                                              |
-| `ReviewCycleEffect`        | `'starts' \| 'unchanged' \| 'resets'`                                                                       |
-| `UBKDSReference`           | `{ subdomain: number; function: number; rid: string }`                                                      |
-| `SensitivityTier`          | `'external' \| 'internal' \| 'controlled'`                                                                  |
-| `LifecycleState`           | `'draft' \| 'revision-minor' \| 'revision-major' \| 'published'`                                            |
-| `ReviewCadence`            | `6 \| 12 \| 24`                                                                                             |
+| Type                       | Shape                                                                                                                              |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `UBKDSDomain`              | `{ code: number; name: string; definition: string }`                                                                               |
+| `UBKDSSubdomain`           | `{ code: number; domainCode: number; name: string; definition: string; examples: readonly string[] }`                              |
+| `UBKDSFunction`            | `{ code: number; name: string; definition: string }`                                                                               |
+| `SensitivityLabel`         | `{ tier: SensitivityTier; label: string; description: string; requiresScope: boolean }`                                            |
+| `LifecycleStateDefinition` | `{ state: LifecycleState; label: string; mutable: boolean; authoritative: boolean; description: string }`                          |
+| `LifecycleVersioningRule`  | `{ from: LifecycleState; to: 'published'; versionResult: string; reviewCycle: ReviewCycleEffect }`                                 |
+| `StewardshipRole`          | `{ role: StewardshipRoleName; publishRights: boolean; editRights: boolean; description: string }`                                  |
+| `UBKDSPlane`               | `{ order: 1 \| 2 \| 3; name: PlaneName; governs: PlaneConcern; question: string; covers: readonly string[]; description: string }` |
+| `PlaneConcern`             | `'meaning' \| 'access' \| 'change'`                                                                                                |
+| `PlaneName`                | `'Domain' \| 'Sensitivity' \| 'Lifecycle'`                                                                                         |
+| `StewardshipRoleName`      | `'Author' \| 'Contributor' \| 'View Audience'`                                                                                     |
+| `ReviewCycleEffect`        | `'starts' \| 'unchanged' \| 'resets'`                                                                                              |
+| `UBKDSReference`           | `{ subdomain: number; function: number; rid: string }`                                                                             |
+| `SensitivityTier`          | `'external' \| 'internal' \| 'controlled'`                                                                                         |
+| `LifecycleState`           | `'draft' \| 'revision-minor' \| 'revision-major' \| 'published'`                                                                   |
+| `ReviewCadence`            | `6 \| 12 \| 24`                                                                                                                    |
 
 ### Constants
 
@@ -212,7 +213,7 @@ All validators accept `unknown`, return `boolean`, and never throw.
 | `VALID_REVIEW_CADENCES` | `[6, 12, 24]` (months)                                                                                           |
 | `UBKDS_MODEL`           | `'Meaning should be stable. Access should be intentional. Change should be visible.'`                            |
 | `SCOPE_LOGIC`           | `{ withinDimension: 'OR', acrossDimensions: 'AND' }`                                                             |
-| `SENSITIVITY_RULES`     | The 5 core rules of the Access plane                                                                             |
+| `SENSITIVITY_RULES`     | The 5 core rules of the Sensitivity plane                                                                        |
 | `LIFECYCLE_RULES`       | The 5 core rules of the Lifecycle plane                                                                          |
 | `REVIEW_OUTCOMES`       | `'Renew at current version'`, `'Transition to Revision – Minor'`, `'Transition to Revision – Major'`, `'Retire'` |
 

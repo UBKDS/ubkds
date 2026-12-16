@@ -26,13 +26,13 @@
 - `LIFECYCLE_RULES`, `REVIEW_OUTCOMES`
 
 ### sensitivity.ts (also)
-- `SENSITIVITY_RULES`: the 5 core rules of the Access plane
+- `SENSITIVITY_RULES`: the 5 core rules of the Sensitivity plane
 
 ### stewardship.ts
 - `stewardshipRoles`: Author, Contributor, View Audience (reference definitions; no enforcement)
 
 ### model.ts
-- `planes`: Domain > Access > Lifecycle, in order (the Domain plane includes the function)
+- `planes`: Domain, Sensitivity, Lifecycle, in order; they govern meaning, access and change (the Domain plane includes the function)
 
 ## Data Accuracy
 

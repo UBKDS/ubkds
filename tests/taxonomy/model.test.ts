@@ -3,9 +3,13 @@ import { planes } from '../../src/taxonomy/model.js';
 import { UBKDS_MODEL } from '../../src/types/index.js';
 
 describe('planes', () => {
-  it('has three planes in order: Domain, Access, Lifecycle', () => {
-    expect(planes.map((p) => p.name)).toEqual(['Domain', 'Access', 'Lifecycle']);
+  it('has three planes in order: Domain, Sensitivity, Lifecycle', () => {
+    expect(planes.map((p) => p.name)).toEqual(['Domain', 'Sensitivity', 'Lifecycle']);
     expect(planes.map((p) => p.order)).toEqual([1, 2, 3]);
+  });
+
+  it('they govern meaning, access and change', () => {
+    expect(planes.map((p) => p.governs)).toEqual(['meaning', 'access', 'change']);
   });
 
   it('the Domain plane includes the function', () => {

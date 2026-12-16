@@ -7,6 +7,7 @@ export type {
   LifecycleState,
   LifecycleStateDefinition,
   LifecycleVersioningRule,
+  PlaneConcern,
   PlaneName,
   ReviewCadence,
   ReviewCycleEffect,

@@ -10,14 +10,28 @@ mapped to the UBKDS standard version (1.1.x = UBKDS v1.1).
 
 _No unreleased changes._
 
+## [1.1.4] - 2026-12-15
+
+### Fixed
+- `planes`: the second plane is **Sensitivity**, not "Access". The standard
+  separates Domain, Sensitivity and Lifecycle so that meaning, access and change
+  can be governed independently; access is what the Sensitivity plane controls.
+  `PlaneName` is now `'Domain' | 'Sensitivity' | 'Lifecycle'`.
+
+### Added
+- `governs` on each plane (`'meaning'`, `'access'`, `'change'`) and the
+  `PlaneConcern` type. Plane descriptions now follow the standard's wording
+  ("Meaning is anchored in Domain", "Access is controlled through Sensitivity",
+  "Change is managed through Lifecycle").
+
 ## [1.1.3] - 2026-12-15
 
 Adds the rest of the UBKDS v1.1 model as data. No change to existing data,
 validators or the RID engine; everything already exported works as before.
 
 ### Added
-- `planes`: the three independent planes in order, **Domain > Access >
-  Lifecycle**. The Domain plane includes the function (what an artifact is about,
+- `planes`: the three independent planes in order (named Domain, Access,
+  Lifecycle in this release; corrected in 1.1.4). The Domain plane includes the function (what an artifact is about,
   and how it is used). Types `UBKDSPlane`, `PlaneName`.
 - `UBKDS_MODEL`: "Meaning should be stable. Access should be intentional.
   Change should be visible."
