@@ -20,8 +20,19 @@
 - `getSensitivityLabel(label: string): SensitivityLabel | undefined`
 
 ### lifecycle.ts
-- `lifecycleStates`: Frozen array of all 4 `LifecycleStateDefinition` objects
+- `lifecycleStates`: Frozen array of all 4 `LifecycleStateDefinition` objects (each with its display `label`)
 - `lifecycleTransitions`: Map of valid transitions (`Record<LifecycleState, readonly LifecycleState[]>`)
+- `lifecycleVersioning`: version and review-cycle result of each publish
+- `LIFECYCLE_RULES`, `REVIEW_OUTCOMES`
+
+### sensitivity.ts (also)
+- `SENSITIVITY_RULES`: the 5 core rules of the Access plane
+
+### stewardship.ts
+- `stewardshipRoles`: Author, Contributor, View Audience (reference definitions; no enforcement)
+
+### model.ts
+- `planes`: Domain > Access > Lifecycle, in order (the Domain plane includes the function)
 
 ## Data Accuracy
 

@@ -12,6 +12,12 @@ describe('public API barrel', () => {
     expect(ubkds.sensitivityLabels).toHaveLength(6);
     expect(ubkds.lifecycleStates).toHaveLength(4);
     expect(ubkds.lifecycleTransitions).toBeDefined();
+    expect(ubkds.planes).toHaveLength(3);
+    expect(ubkds.stewardshipRoles).toHaveLength(3);
+    expect(ubkds.lifecycleVersioning).toHaveLength(3);
+    expect(ubkds.LIFECYCLE_RULES).toHaveLength(5);
+    expect(ubkds.REVIEW_OUTCOMES).toHaveLength(4);
+    expect(ubkds.SENSITIVITY_RULES).toHaveLength(5);
   });
 
   it('exports all lookup functions', () => {
@@ -51,6 +57,8 @@ describe('public API barrel', () => {
     expect(ubkds.RID_LENGTH).toBe(4);
     expect(ubkds.MAX_SCOPE_DIMENSIONS).toBe(3);
     expect(ubkds.VALID_REVIEW_CADENCES).toEqual([6, 12, 24]);
+    expect(ubkds.SCOPE_LOGIC).toEqual({ withinDimension: 'OR', acrossDimensions: 'AND' });
+    expect(ubkds.UBKDS_MODEL).toMatch(/^Meaning should be stable\./);
   });
 
   it('end-to-end: generate a RID, compose a reference, validate it', () => {

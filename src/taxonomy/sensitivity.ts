@@ -48,3 +48,12 @@ export const sensitivityLabels: readonly SensitivityLabel[] = Object.freeze(_sen
 export function getSensitivityLabel(label: string): SensitivityLabel | undefined {
   return sensitivityLabels.find((s) => s.label === label);
 }
+
+// Core rules of the access plane.
+export const SENSITIVITY_RULES = Object.freeze([
+  'Sensitivity defines eligibility — not timing.',
+  'Sensitivity is implemented via groups by default; individuals when necessary or appropriate.',
+  'Sensitivity intent is stable. Labels are not swapped constantly.',
+  'Sensitivity must never control lifecycle or classification.',
+  'Scoped labels require at least one scope dimension to be meaningful.',
+] as const);

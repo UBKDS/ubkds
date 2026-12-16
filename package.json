@@ -1,6 +1,6 @@
 {
   "name": "ubkds",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "description": "UBKDS v1.1 canonical registry — taxonomy data, RID generation/parsing, validation, and TypeScript types for the Universal Business Knowledge Decimal System.",
   "keywords": [
     "ubkds",

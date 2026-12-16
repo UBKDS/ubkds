@@ -5,7 +5,7 @@ The **UBKDS v1.1** canonical registry as a zero-dependency npm package: taxonomy
 > Canonical standard: [https://www.ubkds.org](https://www.ubkds.org)
 > Package version `1.1.x` maps to UBKDS standard version **v1.1**.
 
-> **Status:** v1.1.2 — published on npm as [`ubkds`](https://www.npmjs.com/package/ubkds). Documentation patches over the v1.1.0 initial public release (no code or API changes). Licensed under [CC-BY-ND-4.0](#license). 234 tests passing.
+> **Status:** v1.1.3 — published on npm as [`ubkds`](https://www.npmjs.com/package/ubkds). Adds the full v1.1 model as data (planes, lifecycle labels and versioning, rules, review outcomes, stewardship roles) over the v1.1.0 initial public release; existing APIs unchanged. Licensed under [CC-BY-ND-4.0](#license). 249 tests passing.
 
 ---
 
@@ -66,13 +66,15 @@ getSubdomain(520)?.name;
 
 ## What's in the package
 
-UBKDS separates three independent concerns. This package provides the canonical data and rules for all three.
+UBKDS separates three independent planes: **Domain > Access > Lifecycle**. No plane controls another. This package provides the canonical data and rules for all three (`planes`), plus the model statement (`UBKDS_MODEL`): _"Meaning should be stable. Access should be intentional. Change should be visible."_
 
-| Layer              | Concern                     | Exports                                        |
-| ------------------ | --------------------------- | ---------------------------------------------- |
-| **Classification** | What the knowledge is about | `domains`, `subdomains`, `functions` + lookups |
-| **Sensitivity**    | Who can access it           | `sensitivityLabels` + scope rules              |
-| **Lifecycle**      | What stage it's in          | `lifecycleStates`, `lifecycleTransitions`      |
+| Plane         | Question                              | Exports                                                                                                                    |
+| ------------- | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| **Domain**    | What is it about, and how is it used? | `domains`, `subdomains`, `functions` + lookups                                                                             |
+| **Access**    | Who can access it?                    | `sensitivityLabels`, `SENSITIVITY_RULES`, `SCOPE_LOGIC`                                                                    |
+| **Lifecycle** | What stage is it in?                  | `lifecycleStates`, `lifecycleTransitions`, `lifecycleVersioning`, `LIFECYCLE_RULES`, `REVIEW_OUTCOMES`, `stewardshipRoles` |
+
+The Domain plane includes the function: the sub-domain says what an artifact is about, and the function says how it is used.
 
 The **RID engine** (generation, parsing, composition) and **validators** for every layer are also exported.
 
@@ -125,14 +127,17 @@ NNN.N.XXXX
 
 ### Taxonomy data
 
-| Export                 | Type                                                | Description                        |
-| ---------------------- | --------------------------------------------------- | ---------------------------------- |
-| `domains`              | `readonly UBKDSDomain[]`                            | 10 primary domains (`000`–`900`)   |
-| `subdomains`           | `readonly UBKDSSubdomain[]`                         | 100 sub-domains, 10 per primary    |
-| `functions`            | `readonly UBKDSFunction[]`                          | 10 functional subcodes (`.0`–`.9`) |
-| `sensitivityLabels`    | `readonly SensitivityLabel[]`                       | 6 labels across 3 tiers            |
-| `lifecycleStates`      | `readonly LifecycleStateDefinition[]`               | 4 states                           |
-| `lifecycleTransitions` | `Record<LifecycleState, readonly LifecycleState[]>` | Map of valid transitions           |
+| Export                 | Type                                                | Description                                                                 |
+| ---------------------- | --------------------------------------------------- | --------------------------------------------------------------------------- |
+| `domains`              | `readonly UBKDSDomain[]`                            | 10 primary domains (`000`–`900`)                                            |
+| `subdomains`           | `readonly UBKDSSubdomain[]`                         | 100 sub-domains, 10 per primary                                             |
+| `functions`            | `readonly UBKDSFunction[]`                          | 10 functional subcodes (`.0`–`.9`)                                          |
+| `sensitivityLabels`    | `readonly SensitivityLabel[]`                       | 6 labels across 3 tiers                                                     |
+| `lifecycleStates`      | `readonly LifecycleStateDefinition[]`               | 4 states                                                                    |
+| `lifecycleTransitions` | `Record<LifecycleState, readonly LifecycleState[]>` | Map of valid transitions                                                    |
+| `lifecycleVersioning`  | `readonly LifecycleVersioningRule[]`                | What each publish does to the version and review cycle                      |
+| `stewardshipRoles`     | `readonly StewardshipRole[]`                        | Author, Contributor, View Audience (reference only; the app enforces roles) |
+| `planes`               | `readonly UBKDSPlane[]`                             | Domain, Access, Lifecycle, in order                                         |
 
 All arrays are frozen at runtime and typed as `readonly`.
 
@@ -177,28 +182,39 @@ All validators accept `unknown`, return `boolean`, and never throw.
 
 ### Types
 
-| Type                       | Shape                                                                                                 |
-| -------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `UBKDSDomain`              | `{ code: number; name: string; definition: string }`                                                  |
-| `UBKDSSubdomain`           | `{ code: number; domainCode: number; name: string; definition: string; examples: readonly string[] }` |
-| `UBKDSFunction`            | `{ code: number; name: string; definition: string }`                                                  |
-| `SensitivityLabel`         | `{ tier: SensitivityTier; label: string; description: string; requiresScope: boolean }`               |
-| `LifecycleStateDefinition` | `{ state: LifecycleState; mutable: boolean; authoritative: boolean; description: string }`            |
-| `UBKDSReference`           | `{ subdomain: number; function: number; rid: string }`                                                |
-| `SensitivityTier`          | `'external' \| 'internal' \| 'controlled'`                                                            |
-| `LifecycleState`           | `'draft' \| 'revision-minor' \| 'revision-major' \| 'published'`                                      |
-| `ReviewCadence`            | `6 \| 12 \| 24`                                                                                       |
+| Type                       | Shape                                                                                                       |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `UBKDSDomain`              | `{ code: number; name: string; definition: string }`                                                        |
+| `UBKDSSubdomain`           | `{ code: number; domainCode: number; name: string; definition: string; examples: readonly string[] }`       |
+| `UBKDSFunction`            | `{ code: number; name: string; definition: string }`                                                        |
+| `SensitivityLabel`         | `{ tier: SensitivityTier; label: string; description: string; requiresScope: boolean }`                     |
+| `LifecycleStateDefinition` | `{ state: LifecycleState; label: string; mutable: boolean; authoritative: boolean; description: string }`   |
+| `LifecycleVersioningRule`  | `{ from: LifecycleState; to: 'published'; versionResult: string; reviewCycle: ReviewCycleEffect }`          |
+| `StewardshipRole`          | `{ role: StewardshipRoleName; publishRights: boolean; editRights: boolean; description: string }`           |
+| `UBKDSPlane`               | `{ order: 1 \| 2 \| 3; name: PlaneName; question: string; covers: readonly string[]; description: string }` |
+| `PlaneName`                | `'Domain' \| 'Access' \| 'Lifecycle'`                                                                       |
+| `StewardshipRoleName`      | `'Author' \| 'Contributor' \| 'View Audience'`                                                              |
+| `ReviewCycleEffect`        | `'starts' \| 'unchanged' \| 'resets'`                                                                       |
+| `UBKDSReference`           | `{ subdomain: number; function: number; rid: string }`                                                      |
+| `SensitivityTier`          | `'external' \| 'internal' \| 'controlled'`                                                                  |
+| `LifecycleState`           | `'draft' \| 'revision-minor' \| 'revision-major' \| 'published'`                                            |
+| `ReviewCadence`            | `6 \| 12 \| 24`                                                                                             |
 
 ### Constants
 
-| Constant                | Value                                         |
-| ----------------------- | --------------------------------------------- |
-| `UBKDS_VERSION`         | `'1.1'`                                       |
-| `DEFAULT_RID`           | `'0000'` (reserved; never randomly generated) |
-| `RID_CHARSET`           | `'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'`      |
-| `RID_LENGTH`            | `4`                                           |
-| `MAX_SCOPE_DIMENSIONS`  | `3`                                           |
-| `VALID_REVIEW_CADENCES` | `[6, 12, 24]` (months)                        |
+| Constant                | Value                                                                                                            |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `UBKDS_VERSION`         | `'1.1'`                                                                                                          |
+| `DEFAULT_RID`           | `'0000'` (reserved; never randomly generated)                                                                    |
+| `RID_CHARSET`           | `'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'`                                                                         |
+| `RID_LENGTH`            | `4`                                                                                                              |
+| `MAX_SCOPE_DIMENSIONS`  | `3`                                                                                                              |
+| `VALID_REVIEW_CADENCES` | `[6, 12, 24]` (months)                                                                                           |
+| `UBKDS_MODEL`           | `'Meaning should be stable. Access should be intentional. Change should be visible.'`                            |
+| `SCOPE_LOGIC`           | `{ withinDimension: 'OR', acrossDimensions: 'AND' }`                                                             |
+| `SENSITIVITY_RULES`     | The 5 core rules of the Access plane                                                                             |
+| `LIFECYCLE_RULES`       | The 5 core rules of the Lifecycle plane                                                                          |
+| `REVIEW_OUTCOMES`       | `'Renew at current version'`, `'Transition to Revision – Minor'`, `'Transition to Revision – Major'`, `'Retire'` |
 
 ---
 
@@ -215,6 +231,8 @@ All validators accept `unknown`, return `boolean`, and never throw.
 
 Valid: `draft → published`, `published ↔ revision-minor`, `published ↔ revision-major`
 Invalid: every transition not shown above, including any state to itself.
+
+Each state carries its display `label` (`Draft`, `Revision – Minor`, `Revision – Major`, `Published`). `lifecycleVersioning` gives the result of each publish: Draft → Published makes v1.0 and starts the review cycle; a minor revision makes v1.x → v1.(x+1) and leaves the cycle unchanged; a major revision makes v1.x → v2.0 and resets it. A review (every 6, 12 or 24 months) surfaces an artifact for deliberate evaluation and never changes its state by itself; it ends in one of `REVIEW_OUTCOMES`.
 
 ---
 

@@ -72,3 +72,43 @@ describe('lifecycleTransitions', () => {
     expect(Object.isFrozen(lifecycleTransitions)).toBe(true);
   });
 });
+
+describe('lifecycle labels, versioning, rules and review outcomes', () => {
+  it('labels every state as the standard writes it', async () => {
+    const { lifecycleStates: s } = await import('../../src/taxonomy/lifecycle.js');
+    expect(s.map((x) => x.label)).toEqual([
+      'Draft',
+      'Revision – Minor',
+      'Revision – Major',
+      'Published',
+    ]);
+  });
+
+  it('versioning: draft starts the cycle, minor leaves it, major resets it', async () => {
+    const { lifecycleVersioning: v } = await import('../../src/taxonomy/lifecycle.js');
+    expect(v.map((x) => [x.from, x.reviewCycle])).toEqual([
+      ['draft', 'starts'],
+      ['revision-minor', 'unchanged'],
+      ['revision-major', 'resets'],
+    ]);
+    expect(new Set(v.map((x) => x.to))).toEqual(new Set(['published']));
+    expect(Object.isFrozen(v)).toBe(true);
+  });
+
+  it('has the five lifecycle rules', async () => {
+    const { LIFECYCLE_RULES } = await import('../../src/taxonomy/lifecycle.js');
+    expect(LIFECYCLE_RULES).toHaveLength(5);
+    expect(LIFECYCLE_RULES).toContain('Published knowledge is immutable by default.');
+    expect(Object.isFrozen(LIFECYCLE_RULES)).toBe(true);
+  });
+
+  it('has the four review outcomes', async () => {
+    const { REVIEW_OUTCOMES } = await import('../../src/taxonomy/lifecycle.js');
+    expect(REVIEW_OUTCOMES).toEqual([
+      'Renew at current version',
+      'Transition to Revision – Minor',
+      'Transition to Revision – Major',
+      'Retire',
+    ]);
+  });
+});

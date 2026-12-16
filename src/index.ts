@@ -6,7 +6,13 @@
 export type {
   LifecycleState,
   LifecycleStateDefinition,
+  LifecycleVersioningRule,
+  PlaneName,
   ReviewCadence,
+  ReviewCycleEffect,
+  StewardshipRole,
+  StewardshipRoleName,
+  UBKDSPlane,
   SensitivityLabel,
   SensitivityTier,
   UBKDSDomain,
@@ -19,6 +25,8 @@ export {
   MAX_SCOPE_DIMENSIONS,
   RID_CHARSET,
   RID_LENGTH,
+  SCOPE_LOGIC,
+  UBKDS_MODEL,
   UBKDS_VERSION,
   VALID_REVIEW_CADENCES,
 } from './types/index.js';
@@ -34,8 +42,20 @@ export {
   subdomains,
 } from './taxonomy/domains.js';
 export { functions, getFunction } from './taxonomy/functions.js';
-export { getSensitivityLabel, sensitivityLabels } from './taxonomy/sensitivity.js';
-export { lifecycleStates, lifecycleTransitions } from './taxonomy/lifecycle.js';
+export {
+  getSensitivityLabel,
+  SENSITIVITY_RULES,
+  sensitivityLabels,
+} from './taxonomy/sensitivity.js';
+export {
+  LIFECYCLE_RULES,
+  lifecycleStates,
+  lifecycleTransitions,
+  lifecycleVersioning,
+  REVIEW_OUTCOMES,
+} from './taxonomy/lifecycle.js';
+export { stewardshipRoles } from './taxonomy/stewardship.js';
+export { planes } from './taxonomy/model.js';
 
 // ----------------------------------------------------------------------------
 // RID engine

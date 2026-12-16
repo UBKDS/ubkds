@@ -1,8 +1,13 @@
-import type { LifecycleState, LifecycleStateDefinition } from '../types/index.js';
+import type {
+  LifecycleVersioningRule,
+  LifecycleState,
+  LifecycleStateDefinition,
+} from '../types/index.js';
 
 const _lifecycleStates = [
   {
     state: 'draft',
+    label: 'Draft',
     mutable: true,
     authoritative: false,
     description:
@@ -10,6 +15,7 @@ const _lifecycleStates = [
   },
   {
     state: 'revision-minor',
+    label: 'Revision – Minor',
     mutable: true,
     authoritative: false,
     description:
@@ -17,6 +23,7 @@ const _lifecycleStates = [
   },
   {
     state: 'revision-major',
+    label: 'Revision – Major',
     mutable: true,
     authoritative: false,
     description:
@@ -24,6 +31,7 @@ const _lifecycleStates = [
   },
   {
     state: 'published',
+    label: 'Published',
     mutable: false,
     authoritative: true,
     description:
@@ -44,3 +52,36 @@ const _transitions = {
 
 export const lifecycleTransitions: Readonly<Record<LifecycleState, readonly LifecycleState[]>> =
   Object.freeze(_transitions);
+
+// What each publish does to the version and the review cycle.
+const _lifecycleVersioning = [
+  { from: 'draft', to: 'published', versionResult: 'v1.0', reviewCycle: 'starts' },
+  {
+    from: 'revision-minor',
+    to: 'published',
+    versionResult: 'v1.x → v1.(x+1)',
+    reviewCycle: 'unchanged',
+  },
+  { from: 'revision-major', to: 'published', versionResult: 'v1.x → v2.0', reviewCycle: 'resets' },
+] as const satisfies readonly LifecycleVersioningRule[];
+
+export const lifecycleVersioning: readonly LifecycleVersioningRule[] =
+  Object.freeze(_lifecycleVersioning);
+
+// Core rules of the lifecycle plane.
+export const LIFECYCLE_RULES = Object.freeze([
+  'Edit rights are never permanent.',
+  'Published knowledge is immutable by default.',
+  'All edits require explicit action.',
+  'System stewards always retain override rights.',
+  'Lifecycle must never control classification or sensitivity.',
+] as const);
+
+// A review surfaces an artifact for deliberate evaluation. It does not change the
+// lifecycle state by itself. These are the outcomes a review may end in.
+export const REVIEW_OUTCOMES = Object.freeze([
+  'Renew at current version',
+  'Transition to Revision – Minor',
+  'Transition to Revision – Major',
+  'Retire',
+] as const);

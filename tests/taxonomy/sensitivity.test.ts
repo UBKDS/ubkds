@@ -50,3 +50,18 @@ describe('getSensitivityLabel', () => {
     expect(getSensitivityLabel('')).toBeUndefined();
   });
 });
+
+describe('SENSITIVITY_RULES and SCOPE_LOGIC', () => {
+  it('has the five access rules', async () => {
+    const { SENSITIVITY_RULES } = await import('../../src/taxonomy/sensitivity.js');
+    expect(SENSITIVITY_RULES).toHaveLength(5);
+    expect(SENSITIVITY_RULES[0]).toBe('Sensitivity defines eligibility — not timing.');
+    expect(Object.isFrozen(SENSITIVITY_RULES)).toBe(true);
+  });
+
+  it('scope values combine with OR inside a dimension and AND across dimensions', async () => {
+    const { SCOPE_LOGIC } = await import('../../src/types/index.js');
+    expect(SCOPE_LOGIC).toEqual({ withinDimension: 'OR', acrossDimensions: 'AND' });
+    expect(Object.isFrozen(SCOPE_LOGIC)).toBe(true);
+  });
+});

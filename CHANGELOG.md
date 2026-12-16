@@ -10,6 +10,29 @@ mapped to the UBKDS standard version (1.1.x = UBKDS v1.1).
 
 _No unreleased changes._
 
+## [1.1.3] - 2026-12-15
+
+Adds the rest of the UBKDS v1.1 model as data. No change to existing data,
+validators or the RID engine; everything already exported works as before.
+
+### Added
+- `planes`: the three independent planes in order, **Domain > Access >
+  Lifecycle**. The Domain plane includes the function (what an artifact is about,
+  and how it is used). Types `UBKDSPlane`, `PlaneName`.
+- `UBKDS_MODEL`: "Meaning should be stable. Access should be intentional.
+  Change should be visible."
+- `label` on every `lifecycleStates` entry: `Draft`, `Revision – Minor`,
+  `Revision – Major`, `Published`.
+- `lifecycleVersioning`: the version and review-cycle result of each publish
+  (v1.0 and cycle starts; minor leaves the cycle; major resets it). Types
+  `LifecycleVersioningRule`, `ReviewCycleEffect`.
+- `LIFECYCLE_RULES` (5 core rules) and `REVIEW_OUTCOMES` (4 outcomes).
+- `stewardshipRoles`: Author, Contributor, View Audience, as reference
+  definitions (the package still does not enforce roles). Types
+  `StewardshipRole`, `StewardshipRoleName`.
+- `SENSITIVITY_RULES` (5 core rules) and `SCOPE_LOGIC` (`OR` within a scope
+  dimension, `AND` across dimensions).
+
 ## [1.1.2] - 2026-12-14
 
 Documentation only. No code, API, or behavior changes.

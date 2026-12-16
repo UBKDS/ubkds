@@ -11,6 +11,12 @@ export type LifecycleState = 'draft' | 'revision-minor' | 'revision-major' | 'pu
 
 export type ReviewCadence = 6 | 12 | 24;
 
+export type PlaneName = 'Domain' | 'Access' | 'Lifecycle';
+
+export type StewardshipRoleName = 'Author' | 'Contributor' | 'View Audience';
+
+export type ReviewCycleEffect = 'starts' | 'unchanged' | 'resets';
+
 // ----------------------------------------------------------------------------
 // Classification layer interfaces
 // ----------------------------------------------------------------------------
@@ -54,8 +60,38 @@ export interface SensitivityLabel {
 
 export interface LifecycleStateDefinition {
   readonly state: LifecycleState;
+  // Display label as written in the standard (e.g. 'Revision – Minor').
+  readonly label: string;
   readonly mutable: boolean;
   readonly authoritative: boolean;
+  readonly description: string;
+}
+
+// What publishing from a state does to the version and the review cycle.
+export interface LifecycleVersioningRule {
+  readonly from: LifecycleState;
+  readonly to: 'published';
+  readonly versionResult: string;
+  readonly reviewCycle: ReviewCycleEffect;
+}
+
+// Reference definitions only. Access control is the app layer's job.
+export interface StewardshipRole {
+  readonly role: StewardshipRoleName;
+  readonly publishRights: boolean;
+  readonly editRights: boolean;
+  readonly description: string;
+}
+
+// ----------------------------------------------------------------------------
+// The model: three independent planes
+// ----------------------------------------------------------------------------
+
+export interface UBKDSPlane {
+  readonly order: 1 | 2 | 3;
+  readonly name: PlaneName;
+  readonly question: string;
+  readonly covers: readonly string[];
   readonly description: string;
 }
 
@@ -84,3 +120,13 @@ export const RID_LENGTH = 4 as const;
 export const MAX_SCOPE_DIMENSIONS = 3 as const;
 
 export const VALID_REVIEW_CADENCES = [6, 12, 24] as const;
+
+// The UBKDS model statement.
+export const UBKDS_MODEL =
+  'Meaning should be stable. Access should be intentional. Change should be visible.' as const;
+
+// How the values of a Scoped label's scope dimensions combine.
+export const SCOPE_LOGIC = Object.freeze({
+  withinDimension: 'OR',
+  acrossDimensions: 'AND',
+} as const);
