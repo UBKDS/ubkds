@@ -7,8 +7,8 @@
 - **Package name:** `ubkds`
 - **Purpose:** Publish the UBKDS v1.1 canonical registry as a zero-dependency TypeScript/JavaScript npm package
 - **Canonical source:** https://www.ubkds.org
-- **Standard version:** v1.1
-- **Package version:** 1.1.x (semver mapped to standard version)
+- **Standard version:** v1.2
+- **Package version:** 1.2.x (semver mapped to standard version)
 
 ## What This Package Does
 

@@ -1,14 +1,15 @@
 {
   "name": "ubkds",
-  "version": "1.1.5",
-  "description": "UBKDS v1.1 canonical registry — taxonomy data, RID generation/parsing, validation, and TypeScript types for the Universal Business Knowledge Decimal System.",
+  "version": "1.2.0",
+  "description": "UBKDS v1.2 canonical registry: taxonomy data, RID generation/parsing, validation, and TypeScript types for the Universal Business Knowledge Design System.",
   "keywords": [
     "ubkds",
     "taxonomy",
     "classification",
-    "decimal-system",
     "rid",
-    "validation"
+    "validation",
+    "knowledge-design-system",
+    "knowledge-standard"
   ],
   "license": "CC-BY-ND-4.0",
   "author": "Kevin White",

@@ -4,11 +4,29 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html),
-mapped to the UBKDS standard version (1.1.x = UBKDS v1.1).
+mapped to the UBKDS standard version (1.1.x = UBKDS v1.1, 1.2.x = UBKDS v1.2).
 
 ## [Unreleased]
 
 _No unreleased changes._
+
+## [1.2.0] - 2026-12-16
+
+Tracks UBKDS v1.2. No data changed: every domain, function, label, state and RID
+is the same as 1.1.5.
+
+### Changed
+- **The name.** UBKDS is the Universal Business Knowledge **Design** System. The
+  package description and README say so, and the `decimal-system` keyword is
+  replaced by `knowledge-design-system` and `knowledge-standard`. The Dewey
+  Decimal nod stays as the origin story (UBKDS.org, About).
+- `UBKDS_VERSION` is `'1.2'`.
+
+### Notes
+- UBKDS v1.2 also defines adoption and conformance (UBKDS.org, The Standard):
+  an organization uses UBKDS once the Domain layer is in place, and is
+  UBKDS-conformant when all three layers are in place, each with its full
+  canonical set.
 
 ## [1.1.5] - 2026-12-15
 

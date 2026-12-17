@@ -114,7 +114,7 @@ export interface UBKDSReference {
 // Constants
 // ----------------------------------------------------------------------------
 
-export const UBKDS_VERSION = '1.1' as const;
+export const UBKDS_VERSION = '1.2' as const;
 
 export const DEFAULT_RID = '0000' as const;
 

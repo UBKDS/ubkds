@@ -51,7 +51,7 @@ describe('public API barrel', () => {
   });
 
   it('exports all constants', () => {
-    expect(ubkds.UBKDS_VERSION).toBe('1.1');
+    expect(ubkds.UBKDS_VERSION).toBe('1.2');
     expect(ubkds.DEFAULT_RID).toBe('0000');
     expect(ubkds.RID_CHARSET).toBe('ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789');
     expect(ubkds.RID_LENGTH).toBe(4);

@@ -34,7 +34,7 @@ Think of it like how `zod` provides schema validation, or how `iso-3166-1` provi
 
 ## 2. Why This Package Exists
 
-UBKDS (Universal Business Knowledge Decimal System) is a public standard for organizing business knowledge. It separates three independent concerns:
+UBKDS (Universal Business Knowledge Design System) is a public standard for organizing business knowledge. It separates three independent concerns:
 
 1. **Domain (Meaning):** What the knowledge is about — classified into 10 primary domains and 100 sub-domains
 2. **Sensitivity (Access):** Who can access it — 6 canonical labels across 3 tiers

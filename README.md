@@ -1,11 +1,11 @@
 # ubkds
 
-The **UBKDS v1.1** canonical registry as a zero-dependency npm package: taxonomy data, lookup helpers, RID generation/parsing, validation functions, and TypeScript types for the **Universal Business Knowledge Decimal System**.
+The **UBKDS v1.2** canonical registry as a zero-dependency npm package: taxonomy data, lookup helpers, RID generation/parsing, validation functions, and TypeScript types for the **Universal Business Knowledge Design System**.
 
 > Canonical standard: [https://www.ubkds.org](https://www.ubkds.org)
-> Package version `1.1.x` maps to UBKDS standard version **v1.1**.
+> Package version `1.2.x` maps to UBKDS standard version **v1.2**.
 
-> **Status:** v1.1.5, published on npm as [`ubkds`](https://www.npmjs.com/package/ubkds). Adds the full v1.1 model as data (planes, lifecycle labels and versioning, rules, review outcomes, stewardship roles) over the v1.1.0 initial public release; existing APIs unchanged. Licensed under [CC-BY-ND-4.0](#license). 249 tests passing.
+> **Status:** v1.2.0. UBKDS v1.2 settles the name (the Universal Business Knowledge Design System) and adds adoption and conformance; no codes, labels, states or RIDs changed. Published on npm as [`ubkds`](https://www.npmjs.com/package/ubkds). Licensed under [CC-BY-ND-4.0](#license). 252 tests passing.
 
 ---
 

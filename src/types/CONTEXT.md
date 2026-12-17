@@ -20,7 +20,7 @@ A single `index.ts` file containing:
 - `ReviewCadence` — `6 | 12 | 24`
 
 ### Constants
-- `UBKDS_VERSION = '1.1'`
+- `UBKDS_VERSION = '1.2'`
 - `DEFAULT_RID = '0000'`
 - `RID_CHARSET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'`
 - `RID_LENGTH = 4`
