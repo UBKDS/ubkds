@@ -11,7 +11,7 @@ const _lifecycleStates = [
     mutable: true,
     authoritative: false,
     description:
-      'Editable by Authors and Contributors. Not authoritative — no published version exists yet.',
+      'Editable by Authors and Contributors. Not authoritative: no published version exists yet.',
   },
   {
     state: 'revision-minor',
