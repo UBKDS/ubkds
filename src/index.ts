@@ -4,6 +4,8 @@
 // Types & Constants
 // ----------------------------------------------------------------------------
 export type {
+  FilingExample,
+  FilingRule,
   LifecycleState,
   LifecycleStateDefinition,
   LifecycleVersioningRule,
@@ -16,6 +18,7 @@ export type {
   UBKDSPlane,
   SensitivityLabel,
   SensitivityTier,
+  SharedReferenceCheck,
   UBKDSDomain,
   UBKDSFunction,
   UBKDSReference,
@@ -58,6 +61,14 @@ export {
 } from './taxonomy/lifecycle.js';
 export { stewardshipRoles } from './taxonomy/stewardship.js';
 export { planes } from './taxonomy/model.js';
+export {
+  FILING_PRINCIPLE,
+  filingExamples,
+  filingRules,
+  SHARED_REFERENCE_RULE,
+  sharedReferenceChecks,
+  UNIQUE_TITLE_RULE,
+} from './taxonomy/filing.js';
 
 // ----------------------------------------------------------------------------
 // RID engine

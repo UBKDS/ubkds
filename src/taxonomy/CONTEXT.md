@@ -31,6 +31,12 @@
 ### stewardship.ts
 - `stewardshipRoles`: Author, Contributor, View Audience (reference definitions; no enforcement)
 
+### filing.ts
+- `filingRules`: the five filing questions (step, question, rule), in order
+- `FILING_PRINCIPLE`: anything secondary goes into a knowledge set, never a second code
+- `filingExamples`: worked examples (the site carries the rules only; the package carries these)
+- `SHARED_REFERENCE_RULE`, `UNIQUE_TITLE_RULE`, `sharedReferenceChecks`: a reference classifies and does not identify; titles are unique within a reference; the steward check when a new item lands on a reference that already holds items
+
 ### model.ts
 - `planes`: Domain, Sensitivity, Lifecycle, in order; they govern meaning, access and change (the Domain plane includes the function)
 

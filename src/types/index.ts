@@ -101,6 +101,38 @@ export interface UBKDSPlane {
 }
 
 // ----------------------------------------------------------------------------
+// Filing rules: how to choose one reference for an item
+// ----------------------------------------------------------------------------
+
+export interface FilingRule {
+  readonly step: 1 | 2 | 3 | 4 | 5;
+  // The plain-language question a knowledge manager asks.
+  readonly question: string;
+  // How to answer it.
+  readonly rule: string;
+}
+
+export interface FilingExample {
+  readonly item: string;
+  // The sub-domain the rules give, or null when the example settles only the
+  // function or ends in a split.
+  readonly subdomain: number | null;
+  // The function the rules give, or null when the example settles only the
+  // sub-domain or ends in a split.
+  readonly function: number | null;
+  // The result as written in the standard, such as '220', '200.1', '.5' or a split.
+  readonly result: string;
+  readonly why: string;
+  // The filing rules (by step) the example shows.
+  readonly steps: readonly FilingRule['step'][];
+}
+
+export interface SharedReferenceCheck {
+  readonly finding: 'duplicate' | 'related' | 'independent';
+  readonly action: string;
+}
+
+// ----------------------------------------------------------------------------
 // Reference shape (parsed UBKDS reference string)
 // ----------------------------------------------------------------------------
 

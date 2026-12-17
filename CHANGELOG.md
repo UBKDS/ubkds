@@ -10,10 +10,21 @@ mapped to the UBKDS standard version (1.1.x = UBKDS v1.1, 1.2.x = UBKDS v1.2).
 
 _No unreleased changes._
 
-## [1.2.0] - 2026-12-16
+## [1.2.0] - 2026-12-18
 
-Tracks UBKDS v1.2. No data changed: every domain, function, label, state and RID
-is the same as 1.1.5.
+Tracks UBKDS v1.2. No codes changed: every domain, sub-domain, function, label,
+state and RID code is the same as 1.1.5. Definitions gained wording (below).
+
+### Added
+- **Filing rules** (`filingRules`, `FILING_PRINCIPLE`, `filingExamples`): five
+  plain-language questions that give an item one reference, with worked
+  examples. Anything secondary goes into a knowledge set, never a second code.
+- **Shared references** (`SHARED_REFERENCE_RULE`, `UNIQUE_TITLE_RULE`,
+  `sharedReferenceChecks`): a reference classifies and does not identify; items
+  that share one are told apart by title or system ID; titles are unique within
+  a reference; the steward check when a new item lands on a reference already in
+  use.
+- Types `FilingRule`, `FilingExample`, `SharedReferenceCheck`.
 
 ### Changed
 - **The name.** UBKDS is the Universal Business Knowledge **Design** System. The
@@ -21,6 +32,13 @@ is the same as 1.1.5.
   replaced by `knowledge-design-system` and `knowledge-standard`. The Dewey
   Decimal nod stays as the origin story (UBKDS.org, About).
 - `UBKDS_VERSION` is `'1.2'`.
+- **The Domain plane** asks "What is it, and what is it for?" The sub-domain
+  says what the knowledge is about; the function says what it's for.
+- **Each x00 sub-domain is its domain's general home**: its definition gains one
+  sentence, and its examples gain one domain-wide title. 000 is also the home
+  for knowledge that spans several domains.
+- **No en or em dashes** in any definition. Each one is reworded with commas,
+  parentheses or a colon; the meaning is unchanged.
 
 ### Notes
 - UBKDS v1.2 also defines adoption and conformance (UBKDS.org, The Standard):

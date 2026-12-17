@@ -18,6 +18,12 @@ describe('public API barrel', () => {
     expect(ubkds.LIFECYCLE_RULES).toHaveLength(5);
     expect(ubkds.REVIEW_OUTCOMES).toHaveLength(4);
     expect(ubkds.SENSITIVITY_RULES).toHaveLength(5);
+    expect(ubkds.filingRules).toHaveLength(5);
+    expect(ubkds.filingExamples.length).toBeGreaterThan(0);
+    expect(ubkds.sharedReferenceChecks).toHaveLength(3);
+    expect(ubkds.FILING_PRINCIPLE).toBeTruthy();
+    expect(ubkds.SHARED_REFERENCE_RULE).toBeTruthy();
+    expect(ubkds.UNIQUE_TITLE_RULE).toBeTruthy();
   });
 
   it('exports all lookup functions', () => {

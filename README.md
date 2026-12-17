@@ -68,13 +68,42 @@ getSubdomain(520)?.name;
 
 UBKDS separates three independent planes, **Domain, Sensitivity and Lifecycle**, so that meaning, access and change can be governed independently. No plane controls another. This package provides the canonical data and rules for all three (`planes`), plus the model statement (`UBKDS_MODEL`): _"Meaning should be stable. Access should be intentional. Change should be visible."_
 
-| Plane           | Governs | Question                              | Exports                                                                                                                    |
-| --------------- | ------- | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| **Domain**      | Meaning | What is it about, and how is it used? | `domains`, `subdomains`, `functions` + lookups                                                                             |
-| **Sensitivity** | Access  | Who can access it?                    | `sensitivityLabels`, `SENSITIVITY_RULES`, `SCOPE_LOGIC`                                                                    |
-| **Lifecycle**   | Change  | What stage is it in?                  | `lifecycleStates`, `lifecycleTransitions`, `lifecycleVersioning`, `LIFECYCLE_RULES`, `REVIEW_OUTCOMES`, `stewardshipRoles` |
+| Plane           | Governs | Question                        | Exports                                                                                                                    |
+| --------------- | ------- | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| **Domain**      | Meaning | What is it, and what is it for? | `domains`, `subdomains`, `functions` + lookups, `filingRules`                                                              |
+| **Sensitivity** | Access  | Who can access it?              | `sensitivityLabels`, `SENSITIVITY_RULES`, `SCOPE_LOGIC`                                                                    |
+| **Lifecycle**   | Change  | What stage is it in?            | `lifecycleStates`, `lifecycleTransitions`, `lifecycleVersioning`, `LIFECYCLE_RULES`, `REVIEW_OUTCOMES`, `stewardshipRoles` |
 
-The Domain plane includes the function: the sub-domain says what an artifact is about, and the function says how it is used.
+The Domain plane says what it is and what it's for. The sub-domain says what the knowledge is about; the function says what it's for.
+
+## Filing an item
+
+UBKDS v1.2 carries the filing rules: five plain-language questions that give an item one reference. A knowledge manager can apply them without AI, and tools follow the same rules (`filingRules`).
+
+1. **Does it change as one piece?** If one part can be updated without re-approving the rest, split it. Each part is its own item, and the container becomes a knowledge set. When in doubt, split.
+2. **What is it for?** Say its purpose in one sentence, from the point of view of the organization that issued it. A collection is about its purpose, not its contents.
+3. **What is most of it about?** That's the sub-domain.
+4. **Can't pick one?** Two subjects: the one it exists for; if that doesn't settle it, the lower number. Three or more with none leading: go up. One domain goes to its first sub-domain (x00); several domains go to 000.
+5. **What does most of it do?** That's the function. Its format or name doesn't count. On a tie, the lowest number from .1 to .9 wins; .0 only when the whole item is an overview.
+
+Anything secondary goes into a knowledge set, never a second code (`FILING_PRINCIPLE`).
+
+Each domain's first sub-domain (x00) is also that domain's general home: knowledge that spans several of its sub-domains with none leading. 000 is also the home for knowledge that spans several domains with none leading. No codes were added for this.
+
+Worked examples are in `filingExamples`:
+
+```ts
+import { filingExamples } from 'ubkds';
+
+filingExamples.find((e) => e.item === 'New Hire Binder')?.result;
+// → "220" (its purpose is onboarding)
+```
+
+### Items that share a reference
+
+A UBKDS reference says what an item is and what it's for. It is not an identifier. Many standalone items can share a reference, each with its own lifecycle. They are told apart by their title or by their unique ID in the system that holds them (`SHARED_REFERENCE_RULE`).
+
+Titles are unique within a reference (`UNIQUE_TITLE_RULE`). When a new item lands on a reference that already holds items, the steward checks whether it is a duplicate (merge or retire one), related (form a knowledge set) or independent (both stay on 0000) (`sharedReferenceChecks`).
 
 The **RID engine** (generation, parsing, composition) and **validators** for every layer are also exported.
 
@@ -127,17 +156,20 @@ NNN.N.XXXX
 
 ### Taxonomy data
 
-| Export                 | Type                                                | Description                                                                 |
-| ---------------------- | --------------------------------------------------- | --------------------------------------------------------------------------- |
-| `domains`              | `readonly UBKDSDomain[]`                            | 10 primary domains (`000` to `900`)                                         |
-| `subdomains`           | `readonly UBKDSSubdomain[]`                         | 100 sub-domains, 10 per primary                                             |
-| `functions`            | `readonly UBKDSFunction[]`                          | 10 functional subcodes (`.0` to `.9`)                                       |
-| `sensitivityLabels`    | `readonly SensitivityLabel[]`                       | 6 labels across 3 tiers                                                     |
-| `lifecycleStates`      | `readonly LifecycleStateDefinition[]`               | 4 states                                                                    |
-| `lifecycleTransitions` | `Record<LifecycleState, readonly LifecycleState[]>` | Map of valid transitions                                                    |
-| `lifecycleVersioning`  | `readonly LifecycleVersioningRule[]`                | What each publish does to the version and review cycle                      |
-| `stewardshipRoles`     | `readonly StewardshipRole[]`                        | Author, Contributor, View Audience (reference only; the app enforces roles) |
-| `planes`               | `readonly UBKDSPlane[]`                             | Domain, Sensitivity, Lifecycle, in order                                    |
+| Export                  | Type                                                | Description                                                                 |
+| ----------------------- | --------------------------------------------------- | --------------------------------------------------------------------------- |
+| `domains`               | `readonly UBKDSDomain[]`                            | 10 primary domains (`000` to `900`)                                         |
+| `subdomains`            | `readonly UBKDSSubdomain[]`                         | 100 sub-domains, 10 per primary                                             |
+| `functions`             | `readonly UBKDSFunction[]`                          | 10 functional subcodes (`.0` to `.9`)                                       |
+| `sensitivityLabels`     | `readonly SensitivityLabel[]`                       | 6 labels across 3 tiers                                                     |
+| `lifecycleStates`       | `readonly LifecycleStateDefinition[]`               | 4 states                                                                    |
+| `lifecycleTransitions`  | `Record<LifecycleState, readonly LifecycleState[]>` | Map of valid transitions                                                    |
+| `lifecycleVersioning`   | `readonly LifecycleVersioningRule[]`                | What each publish does to the version and review cycle                      |
+| `stewardshipRoles`      | `readonly StewardshipRole[]`                        | Author, Contributor, View Audience (reference only; the app enforces roles) |
+| `planes`                | `readonly UBKDSPlane[]`                             | Domain, Sensitivity, Lifecycle, in order                                    |
+| `filingRules`           | `readonly FilingRule[]`                             | The five filing questions, in order                                         |
+| `filingExamples`        | `readonly FilingExample[]`                          | Worked examples of the filing rules                                         |
+| `sharedReferenceChecks` | `readonly SharedReferenceCheck[]`                   | The steward check when a new item lands on a reference already in use       |
 
 All arrays are frozen at runtime and typed as `readonly`.
 
@@ -200,12 +232,15 @@ All validators accept `unknown`, return `boolean`, and never throw.
 | `SensitivityTier`          | `'external' \| 'internal' \| 'controlled'`                                                                                         |
 | `LifecycleState`           | `'draft' \| 'revision-minor' \| 'revision-major' \| 'published'`                                                                   |
 | `ReviewCadence`            | `6 \| 12 \| 24`                                                                                                                    |
+| `FilingRule`               | `{ step: 1 \| 2 \| 3 \| 4 \| 5; question: string; rule: string }`                                                                  |
+| `FilingExample`            | `{ item: string; subdomain: number \| null; function: number \| null; result: string; why: string; steps: readonly number[] }`     |
+| `SharedReferenceCheck`     | `{ finding: 'duplicate' \| 'related' \| 'independent'; action: string }`                                                           |
 
 ### Constants
 
 | Constant                | Value                                                                                                            |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `UBKDS_VERSION`         | `'1.1'`                                                                                                          |
+| `UBKDS_VERSION`         | `'1.2'`                                                                                                          |
 | `DEFAULT_RID`           | `'0000'` (reserved; never randomly generated)                                                                    |
 | `RID_CHARSET`           | `'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'`                                                                         |
 | `RID_LENGTH`            | `4`                                                                                                              |
@@ -216,6 +251,9 @@ All validators accept `unknown`, return `boolean`, and never throw.
 | `SENSITIVITY_RULES`     | The 5 core rules of the Sensitivity plane                                                                        |
 | `LIFECYCLE_RULES`       | The 5 core rules of the Lifecycle plane                                                                          |
 | `REVIEW_OUTCOMES`       | `'Renew at current version'`, `'Transition to Revision - Minor'`, `'Transition to Revision - Major'`, `'Retire'` |
+| `FILING_PRINCIPLE`      | Anything secondary goes into a knowledge set, never a second code                                                |
+| `SHARED_REFERENCE_RULE` | A reference classifies; items that share one are told apart by title or system ID                                |
+| `UNIQUE_TITLE_RULE`     | Titles are unique within a reference                                                                             |
 
 ---
 

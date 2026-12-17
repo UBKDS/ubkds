@@ -36,7 +36,7 @@ Think of it like how `zod` provides schema validation, or how `iso-3166-1` provi
 
 UBKDS (Universal Business Knowledge Design System) is a public standard for organizing business knowledge. It separates three independent concerns:
 
-1. **Domain (Meaning):** What the knowledge is about — classified into 10 primary domains and 100 sub-domains
+1. **Domain (Meaning):** What it is and what it's for. The sub-domain says what the knowledge is about (10 primary domains, 100 sub-domains); the function says what it's for (10 functional subcodes)
 2. **Sensitivity (Access):** Who can access it — 6 canonical labels across 3 tiers
 3. **Lifecycle (Change):** What stage it's in — 4 states governing mutability and versioning
 
@@ -242,6 +242,22 @@ Example: `520.2.0A01` means:
 
 **RID relationship management is NOT in this package.** That's the application layer's job — managing which artifacts belong to which knowledge sets, primary vs. secondary RID designation, and lifecycle coordination across sets.
 
+#### 3.1.5 Filing Rules (v1.2)
+
+Five plain-language questions give an item one reference. A knowledge manager can apply them without AI; tools follow the same rules. The package carries them with worked examples (`filingRules`, `filingExamples`); UBKDS.org carries the rules only.
+
+1. **Does it change as one piece?** If one part can be updated without re-approving the rest, split it. Each part is its own item, and the container becomes a knowledge set. When in doubt, split.
+2. **What is it for?** Say its purpose in one sentence, from the point of view of the organization that issued it. A collection is about its purpose, not its contents.
+3. **What is most of it about?** That's the sub-domain.
+4. **Can't pick one?** Two subjects: the one it exists for; if that doesn't settle it, the lower number. Three or more with none leading: go up. One domain goes to its first sub-domain (x00); several domains go to 000.
+5. **What does most of it do?** That's the function. Its format or name doesn't count. On a tie, the lowest number from .1 to .9 wins; .0 only when the whole item is an overview.
+
+Anything secondary goes into a knowledge set, never a second code.
+
+Each x00 sub-domain is also its domain's general home: knowledge that spans several of its sub-domains with none leading. 000 is also the home for knowledge that spans several domains with none leading. No codes were added.
+
+**Shared references.** A UBKDS reference says what an item is and what it's for. It is not an identifier. Many standalone items can share a reference, each with its own lifecycle. They are told apart by their title or by their unique ID in the system that holds them. Titles are unique within a reference. When a new item lands on a reference that already holds items, the steward checks whether it is a duplicate (merge or retire one), related (form a knowledge set) or independent (both stay on 0000).
+
 ### 3.2 Sensitivity Layer (Layer 2)
 
 **6 canonical labels across 3 tiers:**
@@ -328,7 +344,8 @@ ubkds/
 │   │   ├── domains.ts              ← 10 primary domains + 100 sub-domains (data + lookup functions)
 │   │   ├── functions.ts            ← 10 functional subcodes (data + lookup functions)
 │   │   ├── sensitivity.ts          ← 6 sensitivity labels, 3 tiers, scope rules (data + lookup)
-│   │   └── lifecycle.ts            ← 4 lifecycle states, transition map, versioning rules
+│   │   ├── lifecycle.ts            ← 4 lifecycle states, transition map, versioning rules
+│   │   └── filing.ts               ← The five filing rules, worked examples, shared-reference rules (v1.2)
 │   ├── rid/
 │   │   ├── generator.ts            ← Generate random valid RIDs, collision-aware
 │   │   ├── parser.ts               ← Parse "520.2.0A01" → { domain: 500, subdomain: 520, function: 2, rid: "0A01" }
@@ -360,6 +377,7 @@ ubkds/
 - `sensitivityLabels` — array of all 6 sensitivity labels
 - `lifecycleStates` — array of all 4 lifecycle states
 - `lifecycleTransitions` — map of valid state transitions
+- `filingRules`, `filingExamples`, `sharedReferenceChecks` — the filing rules, their worked examples, and the steward check (v1.2)
 
 **Lookup Functions:**
 - `getDomain(code)` — get domain by code (e.g., `getDomain(500)`)
@@ -394,12 +412,13 @@ ubkds/
 - `ReviewCadence` — `6 | 12 | 24` (months)
 
 **Constants:**
-- `UBKDS_VERSION` — `'1.1'`
+- `UBKDS_VERSION` — `'1.2'`
 - `DEFAULT_RID` — `'0000'`
 - `RID_CHARSET` — `'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'`
 - `RID_LENGTH` — `4`
 - `MAX_SCOPE_DIMENSIONS` — `3`
 - `VALID_REVIEW_CADENCES` — `[6, 12, 24]`
+- `FILING_PRINCIPLE`, `SHARED_REFERENCE_RULE`, `UNIQUE_TITLE_RULE` (v1.2)
 
 ---
 

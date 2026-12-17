@@ -8,10 +8,10 @@ const _planes = [
     order: 1,
     name: 'Domain',
     governs: 'meaning',
-    question: 'What is it about, and how is it used?',
+    question: 'What is it, and what is it for?',
     covers: ['domain', 'sub-domain', 'function'],
     description:
-      'Meaning is anchored in Domain. The domain, sub-domain and function classify what an artifact is about and how it is used.',
+      "Meaning is anchored in Domain: what it is and what it's for. The sub-domain says what the knowledge is about; the function says what it's for.",
   },
   {
     order: 2,

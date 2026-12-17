@@ -66,19 +66,20 @@ const _domains = [
 export const domains: readonly UBKDSDomain[] = Object.freeze(_domains);
 
 const _subdomains = [
-  // 000 — Core Business Foundations and Governance
+  // 000 - Core Business Foundations and Governance
   {
     code: 0,
     domainCode: 0,
     name: 'Organizational Identity, Chartering and Authority',
     definition:
-      "Defines the foundational instruments — incorporation papers, charters, bylaws, and constitutional documents — that establish the organization's legal existence, name, and authority to operate.",
+      "Defines the foundational instruments (incorporation papers, charters, bylaws, and constitutional documents) that establish the organization's legal existence, name, and authority to operate. It is also the general home for the Core Business Foundations and Governance domain: knowledge that spans several of its sub-domains with none leading, and knowledge that spans several domains with none leading.",
     examples: [
       'Articles of Incorporation',
       'Corporate Charter',
       'Bylaws',
       'Founding Operating Agreement',
       'Constitutional Documents',
+      'Company Policies and Procedures Manual',
     ],
   },
   {
@@ -156,7 +157,7 @@ const _subdomains = [
     domainCode: 0,
     name: 'Internal Control Frameworks and Governance Models',
     definition:
-      'Specifies the internal control structures — segregation of duties, authorization matrices, delegation of authority — that ensure operational integrity and reduce the risk of error, fraud, or non-compliance across functions.',
+      'Specifies the internal control structures (segregation of duties, authorization matrices, delegation of authority) that ensure operational integrity and reduce the risk of error, fraud, or non-compliance across functions.',
     examples: [
       'Internal Control Framework (COSO-aligned)',
       'Authorization Matrix',
@@ -184,7 +185,7 @@ const _subdomains = [
     domainCode: 0,
     name: 'Records Management and Corporate Archives',
     definition:
-      'Governs the lifecycle of corporate records — creation, retention, retrieval, archival, and disposition — to meet legal, regulatory, and historical preservation requirements.',
+      'Governs the lifecycle of corporate records (creation, retention, retrieval, archival, and disposition) to meet legal, regulatory, and historical preservation requirements.',
     examples: [
       'Records Retention Schedule',
       'Records Management Policy',
@@ -198,7 +199,7 @@ const _subdomains = [
     domainCode: 0,
     name: 'Enterprise Policy Architecture and Standards',
     definition:
-      'Defines how policies themselves are structured, named, authored, approved, and maintained — the meta-policy that governs the policy library and ensures consistency, discoverability, and quality across every functional policy.',
+      'Defines how policies themselves are structured, named, authored, approved, and maintained. It is the meta-policy that governs the policy library and ensures consistency, discoverability, and quality across every functional policy.',
     examples: [
       'Policy on Policies',
       'Standard Policy Template',
@@ -208,19 +209,20 @@ const _subdomains = [
     ],
   },
 
-  // 100 — Leadership, Management and Decision Systems
+  // 100 - Leadership, Management and Decision Systems
   {
     code: 100,
     domainCode: 100,
     name: 'Leadership Systems, Authority and Accountability Models',
     definition:
-      'Defines how leadership roles, authority levels, and accountability chains are designed and assigned across the organization, including span-of-control and reporting relationships.',
+      'Defines how leadership roles, authority levels, and accountability chains are designed and assigned across the organization, including span-of-control and reporting relationships. It is also the general home for the Leadership, Management and Decision Systems domain: knowledge that spans several of its sub-domains with none leading.',
     examples: [
       'Leadership Operating Model',
       'Span-of-Control Standards',
       'Authority Matrix',
       'Accountability Map',
       'Reporting Relationship Guidelines',
+      'Leadership and Management Handbook',
     ],
   },
   {
@@ -228,7 +230,7 @@ const _subdomains = [
     domainCode: 100,
     name: 'Management Systems and Operating Cadence',
     definition:
-      'Establishes the recurring management rhythms — staff meetings, business reviews, planning cycles — that keep the organization aligned and operating in sync.',
+      'Establishes the recurring management rhythms (staff meetings, business reviews, planning cycles) that keep the organization aligned and operating in sync.',
     examples: [
       'Weekly Business Review Template',
       'Monthly Operating Review Agenda',
@@ -256,7 +258,7 @@ const _subdomains = [
     domainCode: 100,
     name: 'Organizational Design and Structural Models',
     definition:
-      "Covers the design of the organization's structure — hierarchical, matrix, networked, or hybrid — and how teams, functions, and units relate to one another.",
+      "Covers the design of the organization's structure (hierarchical, matrix, networked, or hybrid) and how teams, functions, and units relate to one another.",
     examples: [
       'Organizational Chart',
       'Org Design Principles',
@@ -312,7 +314,7 @@ const _subdomains = [
     domainCode: 100,
     name: 'Governance Rituals, Meetings and Forums',
     definition:
-      'Specifies the standing governance forums — leadership offsites, governance councils, town halls, executive committees — through which formal organizational decisions are made and ratified. Distinct from the regular operating cadence in 110: 110 is the rhythm of recurring management meetings; 170 is the formal bodies where governance authority is exercised.',
+      'Specifies the standing governance forums (leadership offsites, governance councils, town halls, executive committees) through which formal organizational decisions are made and ratified. Distinct from the regular operating cadence in 110: 110 is the rhythm of recurring management meetings; 170 is the formal bodies where governance authority is exercised.',
     examples: [
       'Executive Committee Charter',
       'Leadership Offsite Agenda Template',
@@ -340,7 +342,7 @@ const _subdomains = [
     domainCode: 100,
     name: 'Leadership Development and Executive Enablement',
     definition:
-      'Covers the systems for developing leaders at every level — executive coaching, leadership programs, and the enablement infrastructure that supports senior decision-makers.',
+      'Covers the systems for developing leaders at every level: executive coaching, leadership programs, and the enablement infrastructure that supports senior decision-makers.',
     examples: [
       'Leadership Development Program Curriculum',
       'Executive Coaching Guidelines',
@@ -350,19 +352,20 @@ const _subdomains = [
     ],
   },
 
-  // 200 — People, Talent and Culture Systems
+  // 200 - People, Talent and Culture Systems
   {
     code: 200,
     domainCode: 200,
     name: 'Workforce Strategy, Workforce Models and Headcount Planning',
     definition:
-      'Defines the long-range workforce strategy — what skills, roles, and headcount the organization needs to deliver on its plans — and the operating model for workforce composition.',
+      'Defines the long-range workforce strategy (what skills, roles, and headcount the organization needs to deliver on its plans) and the operating model for workforce composition. It is also the general home for the People, Talent and Culture Systems domain: knowledge that spans several of its sub-domains with none leading.',
     examples: [
       'Workforce Plan',
       'Headcount Plan',
       'Skills Inventory',
       'Strategic Workforce Planning Model',
       'Contingent Workforce Strategy',
+      'People Policy Manual',
     ],
   },
   {
@@ -426,7 +429,7 @@ const _subdomains = [
     domainCode: 200,
     name: 'Learning, Development and Capability Building',
     definition:
-      'Covers the systems for developing employee skills and competencies — training programs, learning platforms, certifications, and capability-building initiatives.',
+      'Covers the systems for developing employee skills and competencies: training programs, learning platforms, certifications, and capability-building initiatives.',
     examples: [
       'Learning Catalog',
       'Individual Development Plan Template',
@@ -492,19 +495,20 @@ const _subdomains = [
     ],
   },
 
-  // 300 — Finance, Accounting and Capital Strategy
+  // 300 - Finance, Accounting and Capital Strategy
   {
     code: 300,
     domainCode: 300,
     name: 'Financial Architecture, Controls and Core Finance Models',
     definition:
-      'Defines the foundational design of the finance function — chart of accounts, financial systems architecture, control environment, and operating model for finance.',
+      'Defines the foundational design of the finance function: chart of accounts, financial systems architecture, control environment, and operating model for finance. It is also the general home for the Finance, Accounting and Capital Strategy domain: knowledge that spans several of its sub-domains with none leading.',
     examples: [
       'Chart of Accounts',
       'Finance Operating Model',
       'Financial Systems Architecture',
       'Cost Center Structure',
       'Finance Function Charter',
+      'Finance Policies and Procedures Manual',
     ],
   },
   {
@@ -512,7 +516,7 @@ const _subdomains = [
     domainCode: 300,
     name: 'Budgeting, Forecasting and Planning',
     definition:
-      'Governs the cycles by which the organization plans its financial future — annual budgets, rolling forecasts, scenario plans, and capital allocation decisions.',
+      'Governs the cycles by which the organization plans its financial future: annual budgets, rolling forecasts, scenario plans, and capital allocation decisions.',
     examples: [
       'Annual Budget Template',
       'Rolling Forecast Methodology',
@@ -554,7 +558,7 @@ const _subdomains = [
     domainCode: 300,
     name: 'Taxation and Financial Compliance',
     definition:
-      "Governs the organization's tax obligations — income, sales/VAT, payroll, property — and the broader financial regulatory compliance that affects accounting and reporting.",
+      "Governs the organization's tax obligations (income, sales/VAT, payroll, property) and the broader financial regulatory compliance that affects accounting and reporting.",
     examples: [
       'Tax Compliance Calendar',
       'Sales Tax Procedure',
@@ -568,7 +572,7 @@ const _subdomains = [
     domainCode: 300,
     name: 'Procurement Controls, Expenses and Spend Management',
     definition:
-      'Defines how the organization controls spending — purchase orders, expense policies, vendor onboarding, T&E rules, and the broader procure-to-pay process. Distinct from operational vendor management in 570: 350 governs the spend control side; 570 governs post-contract execution and performance.',
+      'Defines how the organization controls spending: purchase orders, expense policies, vendor onboarding, T&E rules, and the broader procure-to-pay process. Distinct from operational vendor management in 570: 350 governs the spend control side; 570 governs post-contract execution and performance.',
     examples: [
       'Procurement Policy',
       'Travel & Expense (T&E) Policy',
@@ -624,7 +628,7 @@ const _subdomains = [
     domainCode: 300,
     name: 'Financial Reporting, Metrics and Performance Insights',
     definition:
-      'Defines how the organization produces and consumes financial reports — statutory filings, management reporting, dashboards, and the financial KPIs that drive decisions.',
+      'Defines how the organization produces and consumes financial reports: statutory filings, management reporting, dashboards, and the financial KPIs that drive decisions.',
     examples: [
       'Financial Statements (Quarterly/Annual)',
       'Management Reporting Package',
@@ -634,19 +638,20 @@ const _subdomains = [
     ],
   },
 
-  // 400 — Sales, Marketing and Growth Strategy
+  // 400 - Sales, Marketing and Growth Strategy
   {
     code: 400,
     domainCode: 400,
     name: 'Market Strategy, Growth Models and Go-to-Market Architecture',
     definition:
-      'Defines the high-level approach to markets, customers, and growth — segmentation, positioning, target markets, and the overall go-to-market model.',
+      'Defines the high-level approach to markets, customers, and growth: segmentation, positioning, target markets, and the overall go-to-market model. It is also the general home for the Sales, Marketing and Growth Strategy domain: knowledge that spans several of its sub-domains with none leading.',
     examples: [
       'Go-to-Market Plan',
       'Market Segmentation Model',
       'Growth Strategy',
       'Target Market Definitions',
       'Ideal Customer Profile (ICP)',
+      'Sales and Marketing Playbook',
     ],
   },
   {
@@ -654,7 +659,7 @@ const _subdomains = [
     domainCode: 400,
     name: 'Brand Strategy, Identity and Brand Governance',
     definition:
-      "Governs the organization's brand — visual identity, voice, messaging architecture, brand standards, and how the brand is consistently expressed and protected.",
+      "Governs the organization's brand: visual identity, voice, messaging architecture, brand standards, and how the brand is consistently expressed and protected.",
     examples: [
       'Brand Style Guide',
       'Brand Voice Standards',
@@ -668,7 +673,7 @@ const _subdomains = [
     domainCode: 400,
     name: 'Demand Generation, Campaigns and Outreach',
     definition:
-      'Covers the marketing programs that generate awareness, interest, and qualified demand — campaigns, content marketing, events, advertising, and outbound outreach.',
+      'Covers the marketing programs that generate awareness, interest, and qualified demand: campaigns, content marketing, events, advertising, and outbound outreach.',
     examples: [
       'Campaign Plan Template',
       'Content Calendar',
@@ -682,7 +687,7 @@ const _subdomains = [
     domainCode: 400,
     name: 'Sales Operations, Enablement and Pipeline Systems',
     definition:
-      'Manages the systems that run the sales function — CRM, pipeline management, sales enablement content, sales process design, and operational support for sellers.',
+      'Manages the systems that run the sales function: CRM, pipeline management, sales enablement content, sales process design, and operational support for sellers.',
     examples: [
       'Sales Playbook',
       'CRM Hygiene Standards',
@@ -710,7 +715,7 @@ const _subdomains = [
     domainCode: 400,
     name: 'Partnerships, Alliances and Channel Strategy',
     definition:
-      "Governs the organization's external partner ecosystem — strategic alliances, referral partners, resellers, and distribution channels that extend reach beyond direct sales. Distinct from M&A/structural partnerships in 970: 450 is operational, go-to-market partnerships; 970 is structural transactions (joint ventures, acquisitions, divestitures).",
+      "Governs the organization's external partner ecosystem: strategic alliances, referral partners, resellers, and distribution channels that extend reach beyond direct sales. Distinct from M&A/structural partnerships in 970: 450 is operational, go-to-market partnerships; 970 is structural transactions (joint ventures, acquisitions, divestitures).",
     examples: [
       'Partner Program Tier Structure',
       'Reseller Agreement Template',
@@ -776,19 +781,20 @@ const _subdomains = [
     ],
   },
 
-  // 500 — Operational Design, Execution and Service Architecture
+  // 500 - Operational Design, Execution and Service Architecture
   {
     code: 500,
     domainCode: 500,
     name: 'Core Operational Architecture and Operating Models',
     definition:
-      'Defines the high-level design of how the organization operates — its operating model, end-to-end value streams, and the architecture that underlies day-to-day execution.',
+      'Defines the high-level design of how the organization operates: its operating model, end-to-end value streams, and the architecture that underlies day-to-day execution. It is also the general home for the Operational Design, Execution and Service Architecture domain: knowledge that spans several of its sub-domains with none leading.',
     examples: [
       'Enterprise Operating Model',
       'Value Stream Map',
       'Operations Strategy',
       'Core Process Inventory',
       'Operating Model Design Principles',
+      'Operations Manual',
     ],
   },
   {
@@ -852,7 +858,7 @@ const _subdomains = [
     domainCode: 500,
     name: 'Facilities, Physical Operations and Site Management',
     definition:
-      'Covers physical workplace operations — offices, warehouses, plants, retail sites — including facilities management, real estate, safety, and on-site services.',
+      'Covers physical workplace operations (offices, warehouses, plants, retail sites), including facilities management, real estate, safety, and on-site services.',
     examples: [
       'Facilities Management SOP',
       'Site Safety Plan',
@@ -866,7 +872,7 @@ const _subdomains = [
     domainCode: 500,
     name: 'Supply Chain, Fulfillment and Logistics',
     definition:
-      'Governs the movement of physical and digital goods — sourcing, inventory, warehousing, fulfillment, and logistics — across the supply chain end-to-end.',
+      'Governs the movement of physical and digital goods (sourcing, inventory, warehousing, fulfillment, and logistics) across the supply chain end-to-end.',
     examples: [
       'Supply Chain Strategy',
       'Inventory Management Policy',
@@ -880,7 +886,7 @@ const _subdomains = [
     domainCode: 500,
     name: 'Vendor Operations and Contract Execution',
     definition:
-      'Manages the operational side of vendor relationships — contract performance, SLAs, vendor risk, and the day-to-day execution of third-party services. Distinct from procurement governance in 350.',
+      'Manages the operational side of vendor relationships: contract performance, SLAs, vendor risk, and the day-to-day execution of third-party services. Distinct from procurement governance in 350.',
     examples: [
       'Vendor Performance Scorecard',
       'SLA Tracking Standard',
@@ -894,7 +900,7 @@ const _subdomains = [
     domainCode: 500,
     name: 'Business Continuity, Resilience and Disaster Recovery',
     definition:
-      'Defines the systems that keep the organization running through disruption — business continuity plans, disaster recovery, resilience design, and incident preparedness. Distinct from crisis management in 960: 580 is operational continuity of business processes and systems; 960 is the executive/institutional response to crisis-level events.',
+      'Defines the systems that keep the organization running through disruption: business continuity plans, disaster recovery, resilience design, and incident preparedness. Distinct from crisis management in 960: 580 is operational continuity of business processes and systems; 960 is the executive/institutional response to crisis-level events.',
     examples: [
       'Business Continuity Plan (BCP)',
       'Disaster Recovery Plan (DR)',
@@ -918,19 +924,20 @@ const _subdomains = [
     ],
   },
 
-  // 600 — Technology, Data and Automation
+  // 600 - Technology, Data and Automation
   {
     code: 600,
     domainCode: 600,
     name: 'Technology Strategy, Architecture and Core Platform Models',
     definition:
-      'Defines the enterprise technology strategy, target architecture, technology principles, and the core platform models that underpin all digital capabilities.',
+      'Defines the enterprise technology strategy, target architecture, technology principles, and the core platform models that underpin all digital capabilities. It is also the general home for the Technology, Data and Automation domain: knowledge that spans several of its sub-domains with none leading.',
     examples: [
       'Enterprise Architecture (EA) Standard',
       'Technology Strategy',
       'Technology Principles',
       'Target Architecture Document',
       'IT Operating Model',
+      'IT Policies and Procedures Manual',
     ],
   },
   {
@@ -938,7 +945,7 @@ const _subdomains = [
     domainCode: 600,
     name: 'Infrastructure, Networks and Endpoints',
     definition:
-      "Covers compute, storage, networking, and endpoint device infrastructure — both on-premises and cloud — that hosts and connects the organization's systems.",
+      "Covers compute, storage, networking, and endpoint device infrastructure, both on-premises and cloud, that hosts and connects the organization's systems.",
     examples: [
       'Network Architecture Diagram',
       'Cloud Infrastructure Standard',
@@ -966,7 +973,7 @@ const _subdomains = [
     domainCode: 600,
     name: 'Cybersecurity and Information Security',
     definition:
-      "Governs the organization's defense against cyber threats — security architecture, threat detection, incident response, vulnerability management, and security operations.",
+      "Governs the organization's defense against cyber threats: security architecture, threat detection, incident response, vulnerability management, and security operations.",
     examples: [
       'Information Security Policy',
       'Incident Response Plan',
@@ -1008,7 +1015,7 @@ const _subdomains = [
     domainCode: 600,
     name: 'Automation, RPA and AI Systems',
     definition:
-      'Covers automation programs — workflow automation, robotic process automation (RPA), machine learning, and generative AI systems — that augment or replace manual work.',
+      'Covers automation programs, such as workflow automation, robotic process automation (RPA), machine learning, and generative AI systems, that augment or replace manual work.',
     examples: [
       'Automation Strategy',
       'RPA Bot Inventory',
@@ -1022,7 +1029,7 @@ const _subdomains = [
     domainCode: 600,
     name: 'Systems Integration, APIs and Interoperability',
     definition:
-      'Manages how systems exchange data and trigger actions — APIs, integration platforms (iPaaS), event buses, and the interoperability standards that connect the technology stack.',
+      'Manages how systems exchange data and trigger actions: APIs, integration platforms (iPaaS), event buses, and the interoperability standards that connect the technology stack.',
     examples: [
       'API Standards',
       'Integration Architecture',
@@ -1050,7 +1057,7 @@ const _subdomains = [
     domainCode: 600,
     name: 'IT Governance, Risk and Compliance (IT-GRC)',
     definition:
-      'Defines the governance, risk, and compliance frameworks specific to technology — IT controls, technology risk management, and compliance with IT-related regulations.',
+      'Defines the governance, risk, and compliance frameworks specific to technology: IT controls, technology risk management, and compliance with IT-related regulations.',
     examples: [
       'IT Governance Framework',
       'Technology Risk Register',
@@ -1060,19 +1067,20 @@ const _subdomains = [
     ],
   },
 
-  // 700 — Product, Program and Service Offerings
+  // 700 - Product, Program and Service Offerings
   {
     code: 700,
     domainCode: 700,
     name: 'Offering Strategy, Value Design, and Portfolio Intent',
     definition:
-      'Defines the strategic intent behind what the organization offers — value propositions, target outcomes, and the overall direction of the offering portfolio.',
+      'Defines the strategic intent behind what the organization offers: value propositions, target outcomes, and the overall direction of the offering portfolio. It is also the general home for the Product, Program and Service Offerings domain: knowledge that spans several of its sub-domains with none leading.',
     examples: [
       'Offering Strategy',
       'Value Proposition Canvas',
       'Portfolio Strategy',
       'Customer Value Map',
       'Strategic Bets Document',
+      'Product and Program Handbook',
     ],
   },
   {
@@ -1080,7 +1088,7 @@ const _subdomains = [
     domainCode: 700,
     name: 'Offering (Product, Program, or Service) Design and Development',
     definition:
-      'Covers the end-to-end design and build of a specific offering — concept definition, scope, requirements, build, and launch — bringing research insights and validated prototypes into a deliverable form. Distinct from 720 (upstream research) and 730 (pre-commitment experimentation).',
+      'Covers the end-to-end design and build of a specific offering (concept definition, scope, requirements, build, and launch), bringing research insights and validated prototypes into a deliverable form. Distinct from 720 (upstream research) and 730 (pre-commitment experimentation).',
     examples: [
       'Product Requirements Document (PRD)',
       'Program Design Document',
@@ -1108,7 +1116,7 @@ const _subdomains = [
     domainCode: 700,
     name: 'Prototyping, Pilots, and MVPs',
     definition:
-      'Governs the rapid-experimentation phase of offering development — prototypes, minimum viable products, and pilot programs that test concepts before full investment.',
+      'Governs the rapid-experimentation phase of offering development: prototypes, minimum viable products, and pilot programs that test concepts before full investment.',
     examples: [
       'Prototype Specification',
       'Pilot Program Charter',
@@ -1122,7 +1130,7 @@ const _subdomains = [
     domainCode: 700,
     name: 'Offering Lifecycle Management',
     definition:
-      'Manages each offering through its lifecycle stages — launch, growth, maturity, sunset — including roadmap planning, deprecation, and end-of-life decisions.',
+      'Manages each offering through its lifecycle stages (launch, growth, maturity, sunset), including roadmap planning, deprecation, and end-of-life decisions.',
     examples: [
       'Offering Lifecycle Stages Reference',
       'Sunset/EOL Procedure',
@@ -1150,7 +1158,7 @@ const _subdomains = [
     domainCode: 700,
     name: 'Intellectual Property, Licensing, and Patents',
     definition:
-      "Governs the organization's intellectual property assets — patents, trademarks, copyrights, trade secrets — and licensing arrangements with internal and external parties.",
+      "Governs the organization's intellectual property assets (patents, trademarks, copyrights, trade secrets) and licensing arrangements with internal and external parties.",
     examples: [
       'IP Policy',
       'Patent Filing Procedure',
@@ -1164,7 +1172,7 @@ const _subdomains = [
     domainCode: 700,
     name: 'Innovation Labs, Experimentation, and New Ventures',
     definition:
-      'Covers structured innovation activities — innovation labs, internal incubators, experimental ventures — that operate outside the core portfolio to explore new horizons.',
+      'Covers structured innovation activities (innovation labs, internal incubators, experimental ventures) that operate outside the core portfolio to explore new horizons.',
     examples: [
       'Innovation Lab Charter',
       'Internal Incubator Program Guide',
@@ -1178,7 +1186,7 @@ const _subdomains = [
     domainCode: 700,
     name: 'Continuous Innovation Systems and Product Operations',
     definition:
-      'Defines the operational systems that sustain innovation in core offerings — product operations, feedback loops, release cadence, and continuous discovery.',
+      'Defines the operational systems that sustain innovation in core offerings: product operations, feedback loops, release cadence, and continuous discovery.',
     examples: [
       'Product Operations Manual',
       'Continuous Discovery Standard',
@@ -1202,19 +1210,20 @@ const _subdomains = [
     ],
   },
 
-  // 800 — Customer, Client and Stakeholder Experience
+  // 800 - Customer, Client and Stakeholder Experience
   {
     code: 800,
     domainCode: 800,
     name: 'Experience Strategy and Engagement Models',
     definition:
-      'Defines the overall experience strategy — what the relationship with customers, clients, or stakeholders should feel like — and the engagement models that deliver it.',
+      'Defines the overall experience strategy (what the relationship with customers, clients, or stakeholders should feel like) and the engagement models that deliver it. It is also the general home for the Customer, Client and Stakeholder Experience domain: knowledge that spans several of its sub-domains with none leading.',
     examples: [
       'Experience Strategy',
       'Customer Journey Map',
       'Engagement Model Reference',
       'Service Tier Definitions',
       'Stakeholder Engagement Framework',
+      'Customer Experience Playbook',
     ],
   },
   {
@@ -1236,7 +1245,7 @@ const _subdomains = [
     domainCode: 800,
     name: 'Support Services, Case Management, and Help Desks',
     definition:
-      'Manages reactive support operations — help desks, case management, ticketing, troubleshooting — that resolve issues experienced by customers and stakeholders.',
+      'Manages reactive support operations (help desks, case management, ticketing, troubleshooting) that resolve issues experienced by customers and stakeholders.',
     examples: [
       'Support Tier Definitions',
       'Case Management SOP',
@@ -1250,7 +1259,7 @@ const _subdomains = [
     domainCode: 800,
     name: 'Retention, Loyalty, and Renewal Systems',
     definition:
-      'Defines the systems that retain customers and stakeholders over time — loyalty programs, renewal processes, churn mitigation, and lifecycle marketing.',
+      'Defines the systems that retain customers and stakeholders over time: loyalty programs, renewal processes, churn mitigation, and lifecycle marketing.',
     examples: [
       'Retention Strategy',
       'Renewal Process SOP',
@@ -1264,7 +1273,7 @@ const _subdomains = [
     domainCode: 800,
     name: 'Success Management and Relationship Programs',
     definition:
-      'Covers proactive customer success and account management — the dedicated programs that drive value realization and deepen relationships beyond transactions.',
+      'Covers proactive customer success and account management: the dedicated programs that drive value realization and deepen relationships beyond transactions.',
     examples: [
       'Customer Success Playbook',
       'Account Plan Template',
@@ -1278,7 +1287,7 @@ const _subdomains = [
     domainCode: 800,
     name: 'Feedback Systems, Surveys, and Voice of Stakeholder',
     definition:
-      'Provides the structured listening systems — surveys, voice-of-customer programs, sentiment analysis — that capture and route stakeholder feedback into improvement loops.',
+      'Provides the structured listening systems (surveys, voice-of-customer programs, sentiment analysis) that capture and route stakeholder feedback into improvement loops.',
     examples: [
       'NPS Survey Standard',
       'Voice-of-Customer Program Charter',
@@ -1306,7 +1315,7 @@ const _subdomains = [
     domainCode: 800,
     name: 'Community Building and Engagement Programs',
     definition:
-      'Covers the programs that cultivate community among customers and stakeholders — user groups, forums, events, ambassador programs, and community management.',
+      'Covers the programs that cultivate community among customers and stakeholders: user groups, forums, events, ambassador programs, and community management.',
     examples: [
       'Community Strategy',
       'User Group Operating Manual',
@@ -1334,7 +1343,7 @@ const _subdomains = [
     domainCode: 800,
     name: 'Experience Analytics and Service Insights',
     definition:
-      'Provides the analytics that measure stakeholder experience — NPS, CSAT, journey analytics, service-level performance — and convert insights into action.',
+      'Provides the analytics that measure stakeholder experience (NPS, CSAT, journey analytics, service-level performance) and convert insights into action.',
     examples: [
       'NPS Dashboard',
       'CSAT Reporting Standard',
@@ -1344,19 +1353,20 @@ const _subdomains = [
     ],
   },
 
-  // 900 — Enterprise Strategy, Risk and External Affairs
+  // 900 - Enterprise Strategy, Risk and External Affairs
   {
     code: 900,
     domainCode: 900,
     name: 'Enterprise Strategy, Institutional Positioning and Long-Range Planning',
     definition:
-      'Defines the long-range enterprise strategy — multi-year direction, institutional positioning, and the planning frameworks that align the organization across time horizons.',
+      'Defines the long-range enterprise strategy: multi-year direction, institutional positioning, and the planning frameworks that align the organization across time horizons. It is also the general home for the Enterprise Strategy, Risk and External Affairs domain: knowledge that spans several of its sub-domains with none leading.',
     examples: [
       'Enterprise Strategic Plan',
       'Long-Range Plan',
       'Strategic Pillars Document',
       'Institutional Positioning Statement',
       '3-5 Year Planning Framework',
+      'Strategy and Risk Handbook',
     ],
   },
   {
@@ -1364,7 +1374,7 @@ const _subdomains = [
     domainCode: 900,
     name: 'Enterprise Risk Management (ERM)',
     definition:
-      "Governs the organization's enterprise-wide approach to risk — risk identification, assessment, appetite, mitigation, and reporting at the enterprise level.",
+      "Governs the organization's enterprise-wide approach to risk: risk identification, assessment, appetite, mitigation, and reporting at the enterprise level.",
     examples: [
       'Enterprise Risk Register',
       'Risk Appetite Statement',
@@ -1392,7 +1402,7 @@ const _subdomains = [
     domainCode: 900,
     name: 'Regulatory Affairs and Government Relations',
     definition:
-      'Covers engagement with regulators and government bodies — regulatory submissions, lobbying activity coordination, government relations, and ongoing compliance dialogue.',
+      'Covers engagement with regulators and government bodies: regulatory submissions, lobbying activity coordination, government relations, and ongoing compliance dialogue.',
     examples: [
       'Regulatory Submission Procedure',
       'Government Relations Strategy',
@@ -1420,7 +1430,7 @@ const _subdomains = [
     domainCode: 900,
     name: 'ESG, Sustainability and Social Impact',
     definition:
-      'Governs environmental, social, and governance commitments — sustainability programs, climate strategy, social impact initiatives, and ESG reporting.',
+      'Governs environmental, social, and governance commitments: sustainability programs, climate strategy, social impact initiatives, and ESG reporting.',
     examples: [
       'ESG Report',
       'Sustainability Strategy',
@@ -1434,7 +1444,7 @@ const _subdomains = [
     domainCode: 900,
     name: 'Crisis Management and Incident Response',
     definition:
-      'Manages how the organization prepares for and responds to crises — crisis communications, executive incident response, and post-incident review at the institutional level.',
+      'Manages how the organization prepares for and responds to crises: crisis communications, executive incident response, and post-incident review at the institutional level.',
     examples: [
       'Crisis Management Plan',
       'Crisis Communications Playbook',
@@ -1448,7 +1458,7 @@ const _subdomains = [
     domainCode: 900,
     name: 'Mergers, Acquisitions, Partnerships and Structural Change',
     definition:
-      'Covers structural change activities — M&A, joint ventures, divestitures, major partnerships — and the integration or separation work that follows.',
+      'Covers structural change activities (M&A, joint ventures, divestitures, major partnerships) and the integration or separation work that follows.',
     examples: [
       'M&A Playbook',
       'Due Diligence Checklist',
@@ -1462,7 +1472,7 @@ const _subdomains = [
     domainCode: 900,
     name: 'Global Operations, Jurisdictions and Expansion',
     definition:
-      'Defines how the organization operates across geographic jurisdictions — international expansion, local operating models, cross-border governance, and global standardization.',
+      'Defines how the organization operates across geographic jurisdictions: international expansion, local operating models, cross-border governance, and global standardization.',
     examples: [
       'International Expansion Playbook',
       'Country Operating Model',
@@ -1476,7 +1486,7 @@ const _subdomains = [
     domainCode: 900,
     name: 'Strategic Intelligence, Futures and Scenario Planning',
     definition:
-      'Provides forward-looking intelligence — strategic foresight, scenario planning, futures research, and the trend monitoring that informs long-range strategy.',
+      'Provides forward-looking intelligence: strategic foresight, scenario planning, futures research, and the trend monitoring that informs long-range strategy.',
     examples: [
       'Strategic Foresight Report',
       'Scenario Planning Methodology',

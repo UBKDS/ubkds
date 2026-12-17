@@ -58,9 +58,9 @@ describe('subdomains', () => {
     }
   });
 
-  it('every sub-domain has 5 illustrative example artifact types', () => {
+  it('every sub-domain has 5 illustrative example artifact types, plus a domain-wide one for x00', () => {
     for (const s of subdomains) {
-      expect(s.examples).toHaveLength(5);
+      expect(s.examples).toHaveLength(s.code % 100 === 0 ? 6 : 5);
       for (const example of s.examples) {
         expect(example.length).toBeGreaterThan(0);
       }
@@ -142,5 +142,24 @@ describe('getSubdomainsForDomain', () => {
 
   it('returns an empty array for an unknown domain code', () => {
     expect(getSubdomainsForDomain(123)).toHaveLength(0);
+  });
+
+  it("each x00 sub-domain is its domain's general home (v1.2)", () => {
+    for (const domain of domains) {
+      const home = subdomains.find((s) => s.code === domain.code);
+      expect(home?.definition).toContain(
+        `It is also the general home for the ${domain.name} domain: knowledge that spans several of its sub-domains with none leading`,
+      );
+    }
+    expect(subdomains.filter((s) => s.definition.includes('general home'))).toHaveLength(10);
+    expect(getSubdomain(0)?.definition).toContain(
+      'knowledge that spans several domains with none leading',
+    );
+  });
+
+  it('no definition uses an en or em dash (v1.2)', () => {
+    for (const d of [...domains, ...subdomains]) {
+      expect(d.definition).not.toMatch(/[\u2013\u2014]/);
+    }
   });
 });
