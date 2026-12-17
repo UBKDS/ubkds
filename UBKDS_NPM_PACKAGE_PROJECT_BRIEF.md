@@ -1,4 +1,4 @@
-# UBKDS npm Package — Project Brief
+# UBKDS npm Package: Project Brief
 
 **Document Purpose:** This is a handoff document for Claude Code. It captures the full context, architectural decisions, and implementation plan for building the `ubkds` npm package from conversations between Kevin (UBKDS creator and steward) and Claude. Claude Code should treat this as the authoritative project brief.
 
@@ -12,7 +12,7 @@
 
 An npm package called `ubkds` that publishes the entire UBKDS canonical registry as installable, importable TypeScript/JavaScript code. This is the foundational dependency that any developer building a UBKDS-compliant application will install.
 
-Think of it like how `zod` provides schema validation, or how `iso-3166-1` provides country codes — except this provides the universal classification system for business knowledge.
+Think of it like how `zod` provides schema validation, or how `iso-3166-1` provides country codes, except this provides the universal classification system for business knowledge.
 
 ### What the Package Is
 
@@ -28,7 +28,7 @@ Think of it like how `zod` provides schema validation, or how `iso-3166-1` provi
 - Not an application, UI, or database
 - Not tied to any platform (not Microsoft, not Google, not anything)
 - Not a content library or template collection
-- Not an opinionated framework — it's a standard expressed as code
+- Not an opinionated framework; it's a standard expressed as code
 
 ---
 
@@ -37,8 +37,8 @@ Think of it like how `zod` provides schema validation, or how `iso-3166-1` provi
 UBKDS (Universal Business Knowledge Design System) is a public standard for organizing business knowledge. It separates three independent concerns:
 
 1. **Domain (Meaning):** What it is and what it's for. The sub-domain says what the knowledge is about (10 primary domains, 100 sub-domains); the function says what it's for (10 functional subcodes)
-2. **Sensitivity (Access):** Who can access it — 6 canonical labels across 3 tiers
-3. **Lifecycle (Change):** What stage it's in — 4 states governing mutability and versioning
+2. **Sensitivity (Access):** Who can access it: 6 canonical labels across 3 tiers
+3. **Lifecycle (Change):** What stage it's in: 4 states governing mutability and versioning
 
 The package exists so that developers building knowledge management tools, internal apps, or platforms don't hand-build lookup tables from the website. They install the official package, get type-safe access to the full canonical registry, and can validate UBKDS references programmatically.
 
@@ -46,7 +46,7 @@ When the UBKDS standard versions up (e.g., v1.1 → v1.2), the package versions 
 
 ---
 
-## 3. The UBKDS Standard — Full Reference
+## 3. The UBKDS Standard: Full Reference
 
 Everything below comes directly from https://www.ubkds.org and is canonical.
 
@@ -61,7 +61,7 @@ The classification layer has **four components** that together form a UBKDS refe
 Example: `520.2.0A01` means:
 - `520` = Sub-domain "Process Design, Workflow Standards and Execution Frameworks" (under domain 500)
 - `.2` = Functional subcode "Procedures and SOPs"
-- `.0A01` = Relational Identifier (RID) — links this artifact to a named, taxonomy-wide knowledge set (see 3.1.4; named RIDs are global, not per-sub-domain)
+- `.0A01` = Relational Identifier (RID), which links this artifact to a named, taxonomy-wide knowledge set (see 3.1.4; named RIDs are global, not per-sub-domain)
 
 #### 3.1.1 Primary Domains (10)
 
@@ -78,9 +78,9 @@ Example: `520.2.0A01` means:
 | 800 | Customer, Client and Stakeholder Experience | Defines how external stakeholders interact with, experience, and perceive the organization and its offerings across their full journey. |
 | 900 | Enterprise Strategy, Risk and External Affairs | Governs how the organization positions itself institutionally over long time horizons in response to external forces, risk, and opportunity. |
 
-#### 3.1.2 Sub-Domains (100 total — 10 per primary domain)
+#### 3.1.2 Sub-Domains (100 total, 10 per primary domain)
 
-**000 — Core Business Foundations and Governance**
+**000 Core Business Foundations and Governance**
 - 000 Organizational Identity, Chartering and Authority
 - 010 Mission, Vision and Values
 - 020 Corporate Governance and Board Operations
@@ -92,7 +92,7 @@ Example: `520.2.0A01` means:
 - 080 Records Management and Corporate Archives
 - 090 Enterprise Policy Architecture and Standards
 
-**100 — Leadership, Management and Decision Systems**
+**100 Leadership, Management and Decision Systems**
 - 100 Leadership Systems, Authority and Accountability Models
 - 110 Management Systems and Operating Cadence
 - 120 Decision Frameworks, Delegation and Decision Rights
@@ -104,7 +104,7 @@ Example: `520.2.0A01` means:
 - 180 Succession Planning and Continuity of Leadership
 - 190 Leadership Development and Executive Enablement
 
-**200 — People, Talent and Culture Systems**
+**200 People, Talent and Culture Systems**
 - 200 Workforce Strategy, Workforce Models and Headcount Planning
 - 210 Recruitment and Talent Acquisition
 - 220 Onboarding, Offboarding and Transitions
@@ -116,7 +116,7 @@ Example: `520.2.0A01` means:
 - 280 Labor Relations and Employment Law
 - 290 Workforce Analytics and People Insights
 
-**300 — Finance, Accounting and Capital Strategy**
+**300 Finance, Accounting and Capital Strategy**
 - 300 Financial Architecture, Controls and Core Finance Models
 - 310 Budgeting, Forecasting and Planning
 - 320 Accounting, Close and Bookkeeping
@@ -128,7 +128,7 @@ Example: `520.2.0A01` means:
 - 380 Audits, Assurance and Financial Control Testing
 - 390 Financial Reporting, Metrics and Performance Insights
 
-**400 — Sales, Marketing and Growth Strategy**
+**400 Sales, Marketing and Growth Strategy**
 - 400 Market Strategy, Growth Models and Go-to-Market Architecture
 - 410 Brand Strategy, Identity and Brand Governance
 - 420 Demand Generation, Campaigns and Outreach
@@ -140,7 +140,7 @@ Example: `520.2.0A01` means:
 - 480 Communications, PR and External Messaging
 - 490 Growth Analytics, Attribution and Optimization
 
-**500 — Operational Design, Execution and Service Architecture**
+**500 Operational Design, Execution and Service Architecture**
 - 500 Core Operational Architecture and Operating Models
 - 510 Service Delivery Models and Service Operations Design
 - 520 Process Design, Workflow Standards and Execution Frameworks
@@ -152,7 +152,7 @@ Example: `520.2.0A01` means:
 - 580 Business Continuity, Resilience and Disaster Recovery
 - 590 Operational Analytics, Productivity and Performance
 
-**600 — Technology, Data and Automation**
+**600 Technology, Data and Automation**
 - 600 Technology Strategy, Architecture and Core Platform Models
 - 610 Infrastructure, Networks and Endpoints
 - 620 Application Portfolio and SaaS Stack
@@ -164,7 +164,7 @@ Example: `520.2.0A01` means:
 - 680 Identity, Access, Privileged Controls and Device Management
 - 690 IT Governance, Risk and Compliance (IT-GRC)
 
-**700 — Product, Program and Service Offerings**
+**700 Product, Program and Service Offerings**
 - 700 Offering Strategy, Value Design, and Portfolio Intent
 - 710 Offering (Product, Program, or Service) Design and Development
 - 720 Research, Evaluation, and Development
@@ -176,7 +176,7 @@ Example: `520.2.0A01` means:
 - 780 Continuous Innovation Systems and Product Operations
 - 790 Offering Analytics and Outcome Measurement
 
-**800 — Customer, Client and Stakeholder Experience**
+**800 Customer, Client and Stakeholder Experience**
 - 800 Experience Strategy and Engagement Models
 - 810 Onboarding, Adoption, and Enablement
 - 820 Support Services, Case Management, and Help Desks
@@ -188,7 +188,7 @@ Example: `520.2.0A01` means:
 - 880 Reputation, Trust, and Service Recovery
 - 890 Experience Analytics and Service Insights
 
-**900 — Enterprise Strategy, Risk and External Affairs**
+**900 Enterprise Strategy, Risk and External Affairs**
 - 900 Enterprise Strategy, Institutional Positioning and Long-Range Planning
 - 910 Enterprise Risk Management (ERM)
 - 920 Legal Affairs, Litigation and Dispute Management
@@ -217,21 +217,21 @@ Example: `520.2.0A01` means:
 
 #### 3.1.4 RID (Relational Identifier)
 
-**Format:** `.XXXX` — 4 alphanumeric characters (A-Z, 0-9), appended after the functional subcode.
+**Format:** `.XXXX`, 4 alphanumeric characters (A-Z, 0-9), appended after the functional subcode.
 
 **Full reference format:** `###.#.XXXX` (e.g., `520.2.0A01`)
 
 **Key rules:**
-- A named (non-default) RID is a **global identifier across the entire taxonomy** — it is NOT scoped per sub-domain. The same named RID appearing under different sub-domains or functional subcodes denotes a single knowledge set that spans them (e.g. `520.2.A1B2` and `730.4.A1B2` both belong to knowledge set `A1B2`). This is what allows a knowledge set to cross-cut the classification hierarchy.
-- Default RID is `0000` — the ungrouped baseline, used when an artifact is in no explicit named knowledge set. It is the one exception to the global rule above: `0000` artifacts are NOT joined into a single global set; they have only an implicit natural relationship with other `0000` artifacts in the **same** sub-domain.
-- RIDs carry NO semantic meaning — they are identifiers, not labels
+- A named (non-default) RID is a **global identifier across the entire taxonomy**; it is NOT scoped per sub-domain. The same named RID appearing under different sub-domains or functional subcodes denotes a single knowledge set that spans them (e.g. `520.2.A1B2` and `730.4.A1B2` both belong to knowledge set `A1B2`). This is what allows a knowledge set to cross-cut the classification hierarchy.
+- Default RID is `0000`, the ungrouped baseline, used when an artifact is in no explicit named knowledge set. It is the one exception to the global rule above: `0000` artifacts are NOT joined into a single global set; they have only an implicit natural relationship with other `0000` artifacts in the **same** sub-domain.
+- RIDs carry NO semantic meaning; they are identifiers, not labels
 - RIDs must NEVER encode version, priority, sequence, or time
 - RIDs must NEVER be sequential
 - Generation should be random within the valid character space
 - An artifact may belong to multiple RIDs (multiple knowledge sets)
 - When multiple RIDs are assigned, one must be designated the **Primary RID**
 - The Primary RID determines which knowledge set governs the artifact's lifecycle
-- Valid character space: A-Z and 0-9 per character = 36^4 = 1,679,616 unique values — a single **global** namespace shared across the whole taxonomy, not a separate space per sub-domain
+- Valid character space: A-Z and 0-9 per character = 36^4 = 1,679,616 unique values, forming a single **global** namespace shared across the whole taxonomy, not a separate space per sub-domain
 
 **RID engine responsibilities (in this package):**
 - Generate valid random RIDs
@@ -240,7 +240,7 @@ Example: `520.2.0A01` means:
 - Compose a full UBKDS reference string from component parts
 - Validate RID format (4 chars, each A-Z or 0-9)
 
-**RID relationship management is NOT in this package.** That's the application layer's job — managing which artifacts belong to which knowledge sets, primary vs. secondary RID designation, and lifecycle coordination across sets.
+**RID relationship management is NOT in this package.** That's the application layer's job: managing which artifacts belong to which knowledge sets, primary vs. secondary RID designation, and lifecycle coordination across sets.
 
 #### 3.1.5 Filing Rules (v1.2)
 
@@ -279,7 +279,7 @@ Each x00 sub-domain is also its domain's general home: knowledge that spans seve
 - Scoped labels require at least one scope dimension to be meaningful
 
 **Canonical rules:**
-- Sensitivity labels are immutable in structure — may not be renamed or reordered
+- Sensitivity labels are immutable in structure; they may not be renamed or reordered
 - Implemented via groups by default; individuals when necessary
 - Sensitivity defines eligibility, not timing
 - Sensitivity must never control lifecycle or classification
@@ -319,10 +319,10 @@ Each x00 sub-domain is also its domain's general home: knowledge that spans seve
 **Review cadence:**
 - Every published artifact must define a review cadence
 - Default intervals: 6, 12, or 24 months
-- Review triggers surface artifacts for evaluation — they do NOT automatically change lifecycle state
+- Review triggers surface artifacts for evaluation; they do NOT automatically change lifecycle state
 - Passing review without changes = renewed at current version
 
-**Stewardship roles (for reference — the app implements these, not the package):**
+**Stewardship roles (for reference; the app implements these, not the package):**
 - Authors: hold publish rights, can transition Revision → Published
 - Contributors: hold edit rights in Draft/Revision states, cannot publish
 - View Audience: read Published artifacts only, no lifecycle rights
@@ -330,7 +330,7 @@ Each x00 sub-domain is also its domain's general home: knowledge that spans seve
 **Primary Artifact (optional governance model):**
 - One artifact in a RID set may be designated the Primary Artifact
 - When the Primary Artifact enters Revision or is Published, it signals the same transition for all artifacts sharing its Primary RID
-- This is optional, not default — intended for mature knowledge sets
+- This is optional, not default, and intended for mature knowledge sets
 
 ---
 
@@ -339,7 +339,7 @@ Each x00 sub-domain is also its domain's general home: knowledge that spans seve
 ```
 ubkds/
 ├── src/
-│   ├── index.ts                    ← Public API — re-exports everything
+│   ├── index.ts                    ← Public API: re-exports everything
 │   ├── taxonomy/
 │   │   ├── domains.ts              ← 10 primary domains + 100 sub-domains (data + lookup functions)
 │   │   ├── functions.ts            ← 10 functional subcodes (data + lookup functions)
@@ -371,20 +371,20 @@ ubkds/
 ### Public API Surface (what `import { ... } from 'ubkds'` exposes)
 
 **Taxonomy Data:**
-- `domains` — array of all 10 primary domains
-- `subdomains` — array of all 100 sub-domains
-- `functions` — array of all 10 functional subcodes
-- `sensitivityLabels` — array of all 6 sensitivity labels
-- `lifecycleStates` — array of all 4 lifecycle states
-- `lifecycleTransitions` — map of valid state transitions
-- `filingRules`, `filingExamples`, `sharedReferenceChecks` — the filing rules, their worked examples, and the steward check (v1.2)
+- `domains`: array of all 10 primary domains
+- `subdomains`: array of all 100 sub-domains
+- `functions`: array of all 10 functional subcodes
+- `sensitivityLabels`: array of all 6 sensitivity labels
+- `lifecycleStates`: array of all 4 lifecycle states
+- `lifecycleTransitions`: map of valid state transitions
+- `filingRules`, `filingExamples`, `sharedReferenceChecks`: the filing rules, their worked examples, and the steward check (v1.2)
 
 **Lookup Functions:**
-- `getDomain(code)` — get domain by code (e.g., `getDomain(500)`)
-- `getSubdomain(code)` — get subdomain by code (e.g., `getSubdomain(520)`)
-- `getFunction(code)` — get functional subcode by code (e.g., `getFunction(2)`)
-- `getSensitivityLabel(label)` — get sensitivity label by name
-- `getSubdomainsForDomain(domainCode)` — get all 10 subs for a domain
+- `getDomain(code)`: get domain by code (e.g., `getDomain(500)`)
+- `getSubdomain(code)`: get subdomain by code (e.g., `getSubdomain(520)`)
+- `getFunction(code)`: get functional subcode by code (e.g., `getFunction(2)`)
+- `getSensitivityLabel(label)`: get sensitivity label by name
+- `getSubdomainsForDomain(domainCode)`: get all 10 subs for a domain
 
 **Validation Functions:**
 - `isValidDomain(code)` → boolean
@@ -401,23 +401,23 @@ ubkds/
 - `composeReference({ subdomain, function, rid })` → string
 
 **Types/Interfaces:**
-- `UBKDSDomain` — `{ code: number; name: string; definition: string }`
-- `UBKDSSubdomain` — `{ code: number; domainCode: number; name: string; definition: string }`
-- `UBKDSFunction` — `{ code: number; name: string; definition: string }`
-- `SensitivityTier` — `'external' | 'internal' | 'controlled'`
-- `SensitivityLabel` — `{ tier: SensitivityTier; label: string; description: string; requiresScope: boolean }`
-- `LifecycleState` — `'draft' | 'revision-minor' | 'revision-major' | 'published'`
-- `LifecycleStateDefinition` — `{ state: LifecycleState; mutable: boolean; authoritative: boolean; description: string }`
-- `UBKDSReference` — `{ subdomain: number; function: number; rid: string }`
-- `ReviewCadence` — `6 | 12 | 24` (months)
+- `UBKDSDomain`: `{ code: number; name: string; definition: string }`
+- `UBKDSSubdomain`: `{ code: number; domainCode: number; name: string; definition: string }`
+- `UBKDSFunction`: `{ code: number; name: string; definition: string }`
+- `SensitivityTier`: `'external' | 'internal' | 'controlled'`
+- `SensitivityLabel`: `{ tier: SensitivityTier; label: string; description: string; requiresScope: boolean }`
+- `LifecycleState`: `'draft' | 'revision-minor' | 'revision-major' | 'published'`
+- `LifecycleStateDefinition`: `{ state: LifecycleState; mutable: boolean; authoritative: boolean; description: string }`
+- `UBKDSReference`: `{ subdomain: number; function: number; rid: string }`
+- `ReviewCadence`: `6 | 12 | 24` (months)
 
 **Constants:**
-- `UBKDS_VERSION` — `'1.2'`
-- `DEFAULT_RID` — `'0000'`
-- `RID_CHARSET` — `'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'`
-- `RID_LENGTH` — `4`
-- `MAX_SCOPE_DIMENSIONS` — `3`
-- `VALID_REVIEW_CADENCES` — `[6, 12, 24]`
+- `UBKDS_VERSION`: `'1.2'`
+- `DEFAULT_RID`: `'0000'`
+- `RID_CHARSET`: `'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'`
+- `RID_LENGTH`: `4`
+- `MAX_SCOPE_DIMENSIONS`: `3`
+- `VALID_REVIEW_CADENCES`: `[6, 12, 24]`
 - `FILING_PRINCIPLE`, `SHARED_REFERENCE_RULE`, `UNIQUE_TITLE_RULE` (v1.2)
 
 ---
@@ -429,11 +429,11 @@ ubkds/
 | First package registry | npm (TypeScript) | Largest developer ecosystem, web apps are the primary consumer, TypeScript gives type safety for free |
 | Python package | Second priority, publish to PyPI after npm is stable | Covers data engineering, AI/ML, and backend-heavy use cases |
 | RID generation | Random, not sequential | Canonical rule: RIDs must never imply order, priority, or sequence |
-| RID relationship management | NOT in this package — app layer responsibility | Package has no database, can't track artifact inventory; it provides generation + validation only |
+| RID relationship management | NOT in this package (app layer responsibility) | Package has no database, can't track artifact inventory; it provides generation + validation only |
 | Dependencies | Zero | Package should have no runtime dependencies |
 | Package versioning | Semver, mapped to UBKDS standard version | Package v1.1.x = UBKDS v1.1; minor bumps for bug fixes, patch for docs |
 | Sensitivity scope logic | Package defines the rules (max 3 dims, multi-select, AND/OR logic); app implements against real employee metadata | Package is system-agnostic, has no access to org data |
-| Lifecycle stewardship roles | Package defines the states and transitions; app implements role-based access | Same reason — package has no auth layer |
+| Lifecycle stewardship roles | Package defines the states and transitions; app implements role-based access | Same reason: package has no auth layer |
 | Primary Artifact coordination | Not in package | Optional governance model that requires application-level orchestration |
 
 ---
@@ -444,10 +444,10 @@ This package is the foundation for a **UBKDS knowledge management application** 
 
 - Provide a web-based interface for knowledge managers to author markdown content, classify it with UBKDS, set sensitivity, and manage lifecycle
 - Store knowledge items in a database (Azure SQL or SQLite) with the UBKDS record as the metadata envelope
-- Render markdown content into formatted outputs (branded PDF, Word doc, PowerPoint, etc.) using publishing skills/templates — the UBKDS seal and published date are stamped on every published artifact
+- Render markdown content into formatted outputs (branded PDF, Word doc, PowerPoint, etc.) using publishing skills/templates; the UBKDS seal and published date are stamped on every published artifact
 - Push published artifacts to the organization's chosen platform (SharePoint, Google Drive, etc.) via API with permissions automatically computed from sensitivity labels + scope dimensions + organization employee metadata
-- Handle RID relationship management — helping knowledge managers assign artifacts to knowledge sets, designate primary RIDs, and coordinate lifecycle across related artifacts
-- Drive governance automation — review cadence triggers, permission recomputation when employee metadata changes, audit logging of all lifecycle transitions
+- Handle RID relationship management: helping knowledge managers assign artifacts to knowledge sets, designate primary RIDs, and coordinate lifecycle across related artifacts
+- Drive governance automation: review cadence triggers, permission recomputation when employee metadata changes, audit logging of all lifecycle transitions
 
 **The app is a separate project.** This package is the canonical dependency it will install.
 
@@ -457,12 +457,12 @@ This package is the foundation for a **UBKDS knowledge management application** 
 
 - Use TypeScript strict mode
 - Target ES2020+ (modern Node and browser support)
-- Compile to both ESM and CJS (dual package — `"type": "module"` with CJS fallback)
+- Compile to both ESM and CJS (dual package: `"type": "module"` with CJS fallback)
 - Include source maps and declaration files (`.d.ts`)
-- Use Vitest or Jest for testing — every function should have tests
+- Use Vitest or Jest for testing; every function should have tests
 - Every piece of taxonomy data should be validated against the canonical source (ubkds.org)
 - README should include installation, quick start, full API reference, and a link to ubkds.org
-- Package should be publishable to npm — include proper `package.json` fields (`name`, `version`, `description`, `keywords`, `repository`, `license`, `main`, `module`, `types`, `exports`, `files`)
+- Package should be publishable to npm; include proper `package.json` fields (`name`, `version`, `description`, `keywords`, `repository`, `license`, `main`, `module`, `types`, `exports`, `files`)
 
 ---
 

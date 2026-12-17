@@ -1,15 +1,15 @@
-# src/ — Source Code Root
+# src/: Source Code Root
 
 > All package source code lives here. Each subdirectory is an independent module with strict import boundaries.
 
 ## Module Boundaries
 
 ```
-types/       → LAYER 0 — imports nothing from src/
-taxonomy/    → LAYER 1 — imports only from types/
-rid/         → LAYER 1 — imports only from types/
-validation/  → LAYER 2 — imports from types/, taxonomy/, rid/
-index.ts     → BARREL  — re-exports only, contains no logic
+types/       → LAYER 0: imports nothing from src/
+taxonomy/    → LAYER 1: imports only from types/
+rid/         → LAYER 1: imports only from types/
+validation/  → LAYER 2: imports from types/, taxonomy/, rid/
+index.ts     → BARREL:  re-exports only, contains no logic
 ```
 
 **No circular imports. No upward imports. No same-layer cross-imports.**

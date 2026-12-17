@@ -1,4 +1,4 @@
-# src/rid/ — RID Engine
+# src/rid/: RID Engine
 
 > **Layer 1.** Imports only from `types/`. Does NOT import from `taxonomy/` or `validation/`.
 
@@ -10,21 +10,21 @@
 - Accepts an optional exclusion set to avoid collisions
 - Each character selected independently and randomly from the 36-char space (A-Z, 0-9)
 - Never produces sequential or predictable output
-- Throws only if the entire character space is exhausted (36^4 = 1,679,616 values — effectively impossible)
+- Throws only if the entire character space is exhausted (36^4 = 1,679,616 values, so effectively impossible)
 
 ### parser.ts
 - `parseReference(ref: string): UBKDSReference`
 - Input format: `"520.2.0A01"` (subdomain.function.RID)
 - Output: `{ subdomain: 520, function: 2, rid: '0A01' }`
 - Throws `Error` with descriptive message on invalid input
-- Parsing is structural only — does NOT validate that the subdomain/function codes exist in the taxonomy
+- Parsing is structural only: it does NOT validate that the subdomain/function codes exist in the taxonomy
 
 ### composer.ts
 - `composeReference(ref: UBKDSReference): string`
 - Input: `{ subdomain: 520, function: 2, rid: '0A01' }`
 - Output: `"520.2.0A01"`
 - Throws `Error` on structurally invalid parts (e.g., function code not 0-9, RID wrong length)
-- Composition is structural only — does NOT validate against taxonomy
+- Composition is structural only: it does NOT validate against taxonomy
 
 ## Key Design Decisions
 

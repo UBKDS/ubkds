@@ -109,19 +109,19 @@ Documentation only. No code, API, or behavior changes.
 
 ## [1.1.1] - 2026-05-20
 
-Documentation and metadata corrections. No code, API, or behavior changes —
+Documentation and metadata corrections. No code, API, or behavior changes:
 the RID engine, types, taxonomy data, and validators are all unchanged.
 
 ### Fixed
 - `package.json` `description` mis-expanded the standard's name as "Universal
-  Business Knowledge **Data Standard**" — corrected to the canonical
+  Business Knowledge **Data Standard**", corrected to the canonical
   "Universal Business Knowledge **Decimal System**". The `data-standard`
   keyword was likewise changed to `decimal-system`. (The README and project
   brief already carried the correct name.)
 
 ### Changed (documentation)
 - Clarified RID scope in the README and the project brief: a named
-  (non-default) RID is a **global** identifier across the entire taxonomy —
+  (non-default) RID is a **global** identifier across the entire taxonomy:
   the same named RID under different sub-domains denotes one knowledge set
   spanning them. The earlier wording left this ambiguous, and the project
   brief's "1,679,616 unique values per sub-domain" phrasing wrongly implied a
@@ -129,7 +129,7 @@ the RID engine, types, taxonomy data, and validators are all unchanged.
   sole exception (implicit within-sub-domain grouping only).
 - Removed the stale pre-publication wording. The README "Open items" section
   and the v1.1.0 "Pending" notes claimed the package was "not yet published
-  to npm" and that the npm name was undecided — both are now resolved.
+  to npm" and that the npm name was undecided. Both are now resolved.
 
 ### Release status
 - The package is published on the public npm registry as `ubkds`
@@ -142,7 +142,7 @@ Initial public release of the UBKDS canonical npm package.
 ### Added
 - Initial implementation of the UBKDS v1.1 canonical registry
 - Taxonomy data: 10 primary domains, 100 sub-domains, 10 functional subcodes
-- All 100 sub-domains populated with canonical 1–2 sentence definitions and 5
+- All 100 sub-domains populated with canonical 1-2 sentence definitions and 5
   representative document/artifact types each (`UBKDSSubdomain.examples`),
   sourced from the reviewed UBKDS v1.1 draft
 - Sensitivity layer: 6 canonical labels across 3 tiers, scope dimension rules
@@ -157,7 +157,7 @@ Initial public release of the UBKDS canonical npm package.
 
 ### Design notes
 - `generateRID()` reserves `DEFAULT_RID` (`'0000'`) and will never return it.
-  The default RID semantically means "no explicit named knowledge set —
+  The default RID semantically means "no explicit named knowledge set;
   artifacts share a natural relationship within their sub-domain by default."
   Callers that explicitly want the default use `DEFAULT_RID` directly.
 - `UBKDSSubdomain.definition` is typed as `string` (not nullable). All 100

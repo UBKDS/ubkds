@@ -1,4 +1,4 @@
-# tests/ — Test Suite
+# tests/: Test Suite
 
 > Mirrors `src/` structure exactly. Every source file gets a corresponding `.test.ts` file.
 
@@ -26,7 +26,7 @@ tests/
 
 - **Framework:** Vitest (`describe`, `it`, `expect`)
 - **Imports:** Import from source files directly (`../src/taxonomy/domains`), not from the barrel
-- **No mocks:** This is a pure data/validation library — everything is deterministic except RID generation (seed or test the contract, not the value)
+- **No mocks:** This is a pure data/validation library: everything is deterministic except RID generation (seed or test the contract, not the value)
 
 ## What Every Test File Must Cover
 
@@ -56,4 +56,4 @@ tests/
 
 1. Write tests immediately after implementing the corresponding source file
 2. Run `npx vitest run` to verify
-3. Aim for 100% coverage — this package is small enough that there's no excuse
+3. Aim for 100% coverage; this package is small enough that there's no excuse

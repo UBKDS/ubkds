@@ -7,32 +7,32 @@ ubkds/
 ├── CLAUDE.md                       ← START HERE. Master orchestration file.
 ├── UBKDS_NPM_PACKAGE_PROJECT_BRIEF.md  ← Canonical UBKDS data reference. Read only when verifying taxonomy data.
 ├── .context/                       ← Project-level context files (you are here)
-│   ├── PROJECT_MAP.md              ← This file — folder layout + purpose
+│   ├── PROJECT_MAP.md              ← This file: folder layout + purpose
 │   ├── BUILD_ORDER.md              ← Implementation sequence with dependencies
 │   └── CONVENTIONS.md              ← Coding standards, naming, patterns
 │
 ├── src/                            ← All source code
 │   ├── CONTEXT.md                  ← Module boundaries, export rules, barrel strategy
-│   ├── index.ts                    ← Public API barrel file — re-exports only
+│   ├── index.ts                    ← Public API barrel file: re-exports only
 │   │
-│   ├── types/                      ← LAYER 0: Foundation — no internal imports
+│   ├── types/                      ← LAYER 0: Foundation, no internal imports
 │   │   ├── CONTEXT.md              ← What types go here, naming patterns
 │   │   └── index.ts                ← All interfaces, types, enums, constants
 │   │
-│   ├── taxonomy/                   ← LAYER 1: Data + Lookups — imports from types/ only
+│   ├── taxonomy/                   ← LAYER 1: Data + Lookups, imports from types/ only
 │   │   ├── CONTEXT.md              ← Data modeling approach, lookup patterns
 │   │   ├── domains.ts              ← 10 primary domains + 100 sub-domains
 │   │   ├── functions.ts            ← 10 functional subcodes
 │   │   ├── sensitivity.ts          ← 6 sensitivity labels, 3 tiers, scope rules
 │   │   └── lifecycle.ts            ← 4 lifecycle states, transition map, versioning
 │   │
-│   ├── rid/                        ← LAYER 1: RID Engine — imports from types/ only
+│   ├── rid/                        ← LAYER 1: RID Engine, imports from types/ only
 │   │   ├── CONTEXT.md              ← RID rules, generation strategy, parsing format
 │   │   ├── generator.ts            ← Random RID generation, collision avoidance
 │   │   ├── parser.ts               ← Parse "520.2.0A01" → components
 │   │   └── composer.ts             ← Compose components → "520.2.0A01"
 │   │
-│   └── validation/                 ← LAYER 2: Validators — imports from types/, taxonomy/, rid/
+│   └── validation/                 ← LAYER 2: Validators, imports from types/, taxonomy/, rid/
 │       ├── CONTEXT.md              ← Validation patterns, return conventions
 │       ├── classification.ts       ← Domain, subdomain, function, full reference validation
 │       ├── sensitivity.ts          ← Sensitivity label + scope dimension validation

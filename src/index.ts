@@ -1,4 +1,4 @@
-// Public API barrel — re-exports only. No logic, no data, no functions.
+// Public API barrel: re-exports only. No logic, no data, no functions.
 
 // ----------------------------------------------------------------------------
 // Types & Constants

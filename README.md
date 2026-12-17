@@ -111,9 +111,9 @@ The **RID engine** (generation, parsing, composition) and **validators** for eve
 
 ## The mental model
 
-Think of UBKDS the way you think of country codes (ISO 3166), language codes (ISO 639), or currency codes (ISO 4217) — but for **business knowledge**. This package is the official, machine-readable copy of that standard, so anyone building software can install it and have the canonical taxonomy at their fingertips with full type safety.
+Think of UBKDS the way you think of country codes (ISO 3166), language codes (ISO 639), or currency codes (ISO 4217), but for **business knowledge**. This package is the official, machine-readable copy of that standard, so anyone building software can install it and have the canonical taxonomy at their fingertips with full type safety.
 
-The value isn't in the code being clever — it's mostly lookups and regexes. The value is in **one place** carrying the canonical data, **one** way to validate it, and **one** version that ships through `npm` so every consumer stays current automatically as the standard evolves (v1.1 → v1.2 → v2.0).
+The value isn't in the code being clever; it's mostly lookups and regexes. The value is in **one place** carrying the canonical data, **one** way to validate it, and **one** version that ships through `npm` so every consumer stays current automatically as the standard evolves (v1.1 → v1.2 → v2.0).
 
 ---
 
@@ -121,10 +121,10 @@ The value isn't in the code being clever — it's mostly lookups and regexes. Th
 
 By design, this is a _data + validation library_, not a runtime governance system:
 
-- **Does not track artifact inventory** — RID assignment, primary/secondary RID coordination across artifacts. That's the application layer.
-- **Does not implement role-based access control** — it defines sensitivity rules; the application enforces them.
-- **Does not resolve scope dimensions** against organization metadata (departments, roles, locations) — it validates structure; the application resolves identities.
-- **Does not drive lifecycle transitions automatically** — review cadence surfaces artifacts for review; it does not mutate state.
+- **Does not track artifact inventory**: RID assignment, primary/secondary RID coordination across artifacts. That's the application layer.
+- **Does not implement role-based access control**: it defines sensitivity rules; the application enforces them.
+- **Does not resolve scope dimensions** against organization metadata (departments, roles, locations): it validates structure; the application resolves identities.
+- **Does not drive lifecycle transitions automatically**: review cadence surfaces artifacts for review; it does not mutate state.
 
 These belong in a UBKDS-compliant application built on top of this package. See the [Future packages](#future-packages-planned) section for adjacent capabilities planned as separate packages.
 
@@ -138,7 +138,7 @@ These belong in a UBKDS-compliant application built on top of this package. See 
 
 **AI assistant grounding (RAG).** Documents in a vector store are tagged with UBKDS references. When a user asks about incident response, the retrieval layer filters chunks to `subdomain: 960` (Crisis Management) before semantic search, and the chatbot displays `getSubdomain(960)?.name` in citations. Sensitivity filtering keeps `Controlled - Confidential` chunks out of unauthorized responses.
 
-**CMS / DAM plugin.** A vendor selling a "UBKDS Classifier" plugin for Sanity, Strapi, or Contentful imports `domains`, `subdomains`, `functions` and renders cascading dropdowns. Validates on save with `isValidReference()`. The vendor's marketing page reads _"Compatible with UBKDS v1.1 (UBKDS.org)"_ — the exact attribution string the [LICENSE](./LICENSE) requires.
+**CMS / DAM plugin.** A vendor selling a "UBKDS Classifier" plugin for Sanity, Strapi, or Contentful imports `domains`, `subdomains`, `functions` and renders cascading dropdowns. Validates on save with `isValidReference()`. The vendor's marketing page reads _"Compatible with UBKDS v1.1 (UBKDS.org)"_, the exact attribution string the [LICENSE](./LICENSE) requires.
 
 ---
 
@@ -191,9 +191,9 @@ All arrays are frozen at runtime and typed as `readonly`.
 | `parseReference(ref: string)`                     | Parses `"520.2.0A01"` → `{ subdomain, function, rid }`. Throws on malformed input.                                                        |
 | `composeReference({ subdomain, function, rid })`  | Composes parts → reference string. Throws on structurally invalid parts.                                                                  |
 
-**RID scope — a named RID is global.** A named (non-default) RID is a **global identifier across the entire taxonomy**, not a per-sub-domain one. The same named RID appearing under different sub-domains or functional subcodes denotes a **single knowledge set that spans them** — for example `520.2.A1B2` and `730.4.A1B2` both belong to knowledge set `A1B2`. The RID's 36⁴ = 1,679,616-value space is therefore one global namespace, not a separate space per sub-domain.
+**RID scope: a named RID is global.** A named (non-default) RID is a **global identifier across the entire taxonomy**, not a per-sub-domain one. The same named RID appearing under different sub-domains or functional subcodes denotes a **single knowledge set that spans them**. For example, `520.2.A1B2` and `730.4.A1B2` both belong to knowledge set `A1B2`. The RID's 36⁴ = 1,679,616-value space is therefore one global namespace, not a separate space per sub-domain.
 
-**About `DEFAULT_RID` (`'0000'`):** the default RID is the single exception to the rule above. It means _"no explicit named knowledge set"_ — the ungrouped baseline. Default-RID artifacts are **not** joined into one global set; instead, artifacts that carry `0000` _and_ share a sub-domain have only an implicit natural relationship within that sub-domain (`500.2.0000` relates to other `500.*.0000` artifacts in sub-domain 500, but not to `700.*.0000`). A unique named RID is assigned only when you want to formally name a knowledge set — especially one that crosses sub-domains. `generateRID()` never returns `'0000'` — it's reserved.
+**About `DEFAULT_RID` (`'0000'`):** the default RID is the single exception to the rule above. It means _"no explicit named knowledge set"_, the ungrouped baseline. Default-RID artifacts are **not** joined into one global set; instead, artifacts that carry `0000` _and_ share a sub-domain have only an implicit natural relationship within that sub-domain (`500.2.0000` relates to other `500.*.0000` artifacts in sub-domain 500, but not to `700.*.0000`). A unique named RID is assigned only when you want to formally name a knowledge set, especially one that crosses sub-domains. `generateRID()` never returns `'0000'`; it's reserved.
 
 ### Validators
 
@@ -290,15 +290,15 @@ Each state carries its display `label` (`Draft`, `Revision - Minor`, `Revision -
 
 ## Future packages (planned)
 
-This package is intentionally narrow — canonical data and validation, nothing else. Adjacent capabilities are planned as separate packages so each can have appropriate scope, licensing, and contribution model:
+This package is intentionally narrow: canonical data and validation, nothing else. Adjacent capabilities are planned as separate packages so each can have appropriate scope, licensing, and contribution model:
 
 | Planned package           | Purpose                                                                                                                                                                                                         |
 | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `ubkds-seal`              | Official UBKDS seal visual assets (SVG, PNG, brand kit). Trademark-licensed separately from the data.                                                                                                           |
 | `ubkds-templates`         | Notation block templates and artifact header generators (HTML, Markdown, PDF metadata, slide footers). Takes a `UBKDSReference` + sensitivity + lifecycle and produces formatted output. Permissively licensed. |
-| `ubkds-templates-contrib` | Community-contributed templates curated against a quality bar. Templates are classified by their own UBKDS reference (a template for the `.5` function in a given sub-domain — eating its own dog food).        |
+| `ubkds-templates-contrib` | Community-contributed templates curated against a quality bar. Templates are classified by their own UBKDS reference (a template for the `.5` function in a given sub-domain, so it eats its own dog food).     |
 
-These will be released as the standard matures. This package will never gain UI, rendering, or visual-asset concerns — install one or more adjacent packages when you need those.
+These will be released as the standard matures. This package will never gain UI, rendering, or visual-asset concerns. Install one or more adjacent packages when you need those.
 
 ---
 
@@ -306,7 +306,7 @@ These will be released as the standard matures. This package will never gain UI,
 
 This package is licensed under **[CC-BY-ND-4.0](./LICENSE)** (Creative Commons Attribution-NoDerivatives 4.0 International).
 
-You may use it — including in commercial applications — provided you:
+You may use it, including in commercial applications, provided you:
 
 - Acknowledge UBKDS.org as the canonical source (suggested attribution: _"Compatible with UBKDS v1.1 (UBKDS.org)"_).
 - Do not redistribute modified versions of the canonical taxonomy data while claiming UBKDS compatibility or canonical status.

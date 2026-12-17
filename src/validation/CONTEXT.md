@@ -1,24 +1,24 @@
-# src/validation/ — Validation Functions
+# src/validation/: Validation Functions
 
 > **Layer 2.** May import from `types/`, `taxonomy/`, and `rid/`. This is the only module that can import across Layer 1 boundaries.
 
 ## What Lives Here
 
 ### classification.ts
-- `isValidDomain(code: unknown): boolean` — checks if code exists in `domains` array
-- `isValidSubdomain(code: unknown): boolean` — checks if code exists in `subdomains` array
-- `isValidFunction(code: unknown): boolean` — checks if code exists in `functions` array
-- `isValidReference(ref: unknown): boolean` — validates a full reference string ("520.2.0A01") structurally AND semantically (subdomain exists, function exists, RID format valid)
+- `isValidDomain(code: unknown): boolean`: checks if code exists in `domains` array
+- `isValidSubdomain(code: unknown): boolean`: checks if code exists in `subdomains` array
+- `isValidFunction(code: unknown): boolean`: checks if code exists in `functions` array
+- `isValidReference(ref: unknown): boolean`: validates a full reference string ("520.2.0A01") structurally AND semantically (subdomain exists, function exists, RID format valid)
 
 ### sensitivity.ts
-- `isValidSensitivityLabel(label: unknown): boolean` — checks if label matches one of the 6 canonical labels
-- `isValidScopeDimensions(dimensions: unknown): boolean` — validates scope dimension count (max 3) and structure
+- `isValidSensitivityLabel(label: unknown): boolean`: checks if label matches one of the 6 canonical labels
+- `isValidScopeDimensions(dimensions: unknown): boolean`: validates scope dimension count (max 3) and structure
 
 ### lifecycle.ts
-- `isValidLifecycleTransition(from: unknown, to: unknown): boolean` — checks if the transition is in the valid transitions map
+- `isValidLifecycleTransition(from: unknown, to: unknown): boolean`: checks if the transition is in the valid transitions map
 
 ### rid.ts
-- `isValidRID(rid: unknown): boolean` — checks format only (4 chars, each A-Z or 0-9)
+- `isValidRID(rid: unknown): boolean`: checks format only (4 chars, each A-Z or 0-9)
 
 ## Validation Patterns
 
@@ -31,4 +31,4 @@
 
 - No data arrays or lookup functions (those are in `taxonomy/`)
 - No RID generation, parsing, or composition (those are in `rid/`)
-- No error messages for consumers — validators only return true/false; the consuming application decides what message to show
+- No error messages for consumers: validators only return true/false; the consuming application decides what message to show

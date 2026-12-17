@@ -105,7 +105,7 @@ async function main() {
   try {
     await fs.access(CJS_DIR);
   } catch {
-    console.error(`fixup-cjs: ${CJS_DIR} not found — did build:cjs run?`);
+    console.error(`fixup-cjs: ${CJS_DIR} not found. Did build:cjs run?`);
     process.exit(1);
   }
 

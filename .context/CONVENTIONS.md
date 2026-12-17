@@ -22,24 +22,24 @@
 
 ## Function Signatures
 
-- **Lookup functions:** `getX(code) → T | undefined` — return undefined for not found, never throw
-- **Validation functions:** `isValidX(input) → boolean` — pure functions, no side effects
-- **Parse functions:** `parseReference(ref) → UBKDSReference` — throw on invalid input with descriptive message
-- **Compose functions:** `composeReference(parts) → string` — throw on invalid parts with descriptive message
-- **Generator functions:** `generateRID(existingRIDs?) → string` — accept optional exclusion set
+- **Lookup functions:** `getX(code) → T | undefined`. Return undefined for not found, never throw
+- **Validation functions:** `isValidX(input) → boolean`. Pure functions, no side effects
+- **Parse functions:** `parseReference(ref) → UBKDSReference`. Throw on invalid input with descriptive message
+- **Compose functions:** `composeReference(parts) → string`. Throw on invalid parts with descriptive message
+- **Generator functions:** `generateRID(existingRIDs?) → string`. Accept optional exclusion set
 
 ## Data Modeling
 
 - All taxonomy data stored as `as const` frozen arrays of typed objects
-- Data arrays are the single source of truth — lookup functions query them, validation functions check against them
-- No separate Maps or indexes at module level — keep it simple, the dataset is small (max 100 items)
+- Data arrays are the single source of truth: lookup functions query them, validation functions check against them
+- No separate Maps or indexes at module level. Keep it simple; the dataset is small (max 100 items)
 
 ## Error Handling
 
 - Lookup functions: return `undefined` (consumer decides how to handle missing)
 - Validation functions: return `false` (never throw)
 - Parse/compose: throw `Error` with clear message including the invalid input
-- Generator: throw only if exhaustion (all possible RIDs in exclusion set — effectively impossible)
+- Generator: throw only if exhaustion (all possible RIDs in exclusion set, which is effectively impossible)
 
 ## Testing
 

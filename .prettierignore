@@ -4,7 +4,7 @@ node_modules
 package-lock.json
 CHANGELOG.md
 
-# User-authored project documentation — don't reformat
+# User-authored project documentation: don't reformat
 CLAUDE.md
 UBKDS_NPM_PACKAGE_PROJECT_BRIEF.md
 .context/

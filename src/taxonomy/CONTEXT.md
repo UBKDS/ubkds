@@ -1,4 +1,4 @@
-# src/taxonomy/ — Canonical Data and Lookups
+# src/taxonomy/: Canonical Data and Lookups
 
 > **Layer 1.** Imports only from `types/`. Does NOT import from `rid/` or `validation/`.
 
@@ -51,7 +51,7 @@ All data in this module MUST match the canonical source exactly. When implementi
 ## Patterns
 
 - Data arrays use `as const` satisfies `readonly T[]` for type safety + const narrowing
-- Lookup functions iterate the array (dataset is small — max 100 items, no need for Maps)
+- Lookup functions iterate the array (dataset is small: max 100 items, no need for Maps)
 - Return `undefined` for not-found, never throw
 - All arrays are frozen (`Object.freeze`) at export
 

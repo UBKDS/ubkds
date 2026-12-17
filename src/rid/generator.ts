@@ -3,7 +3,7 @@ import { DEFAULT_RID, RID_CHARSET, RID_LENGTH } from '../types/index.js';
 const TOTAL_RID_SPACE = RID_CHARSET.length ** RID_LENGTH; // 36^4 = 1,679,616
 
 // DEFAULT_RID ('0000') is reserved: it represents "no explicit named knowledge
-// set — artifacts share a natural relationship within their sub-domain by
+// set; artifacts share a natural relationship within their sub-domain by
 // default." A unique RID is only generated for explicit named knowledge sets,
 // so generateRID() never returns DEFAULT_RID.
 const GENERATABLE_RID_SPACE = TOTAL_RID_SPACE - 1; // 1,679,615

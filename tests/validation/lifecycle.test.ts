@@ -9,7 +9,7 @@ const ALL_STATES: readonly LifecycleState[] = [
   'published',
 ];
 
-describe('isValidLifecycleTransition — valid transitions', () => {
+describe('isValidLifecycleTransition: valid transitions', () => {
   it.each([
     ['draft', 'published'],
     ['revision-minor', 'published'],
@@ -21,7 +21,7 @@ describe('isValidLifecycleTransition — valid transitions', () => {
   });
 });
 
-describe('isValidLifecycleTransition — invalid transitions', () => {
+describe('isValidLifecycleTransition: invalid transitions', () => {
   it.each([
     ['published', 'draft'],
     ['revision-minor', 'draft'],
@@ -41,7 +41,7 @@ describe('isValidLifecycleTransition — invalid transitions', () => {
   });
 });
 
-describe('isValidLifecycleTransition — input validation', () => {
+describe('isValidLifecycleTransition: input validation', () => {
   it.each([
     ['unknown from-state', 'archived', 'published'],
     ['unknown to-state', 'draft', 'retired'],

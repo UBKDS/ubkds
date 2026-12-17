@@ -1,4 +1,4 @@
-# src/types/ — Type Definitions and Constants
+# src/types/: Type Definitions and Constants
 
 > **Layer 0.** This module has NO internal imports. Everything else depends on it.
 
@@ -7,17 +7,17 @@
 A single `index.ts` file containing:
 
 ### Interfaces
-- `UBKDSDomain` — `{ readonly code: number; readonly name: string; readonly definition: string }`
-- `UBKDSSubdomain` — `{ readonly code: number; readonly domainCode: number; readonly name: string; readonly definition: string }`
-- `UBKDSFunction` — `{ readonly code: number; readonly name: string; readonly definition: string }`
-- `SensitivityLabel` — `{ readonly tier: SensitivityTier; readonly label: string; readonly description: string; readonly requiresScope: boolean }`
-- `LifecycleStateDefinition` — `{ readonly state: LifecycleState; readonly mutable: boolean; readonly authoritative: boolean; readonly description: string }`
-- `UBKDSReference` — `{ readonly subdomain: number; readonly function: number; readonly rid: string }`
+- `UBKDSDomain`: `{ readonly code: number; readonly name: string; readonly definition: string }`
+- `UBKDSSubdomain`: `{ readonly code: number; readonly domainCode: number; readonly name: string; readonly definition: string }`
+- `UBKDSFunction`: `{ readonly code: number; readonly name: string; readonly definition: string }`
+- `SensitivityLabel`: `{ readonly tier: SensitivityTier; readonly label: string; readonly description: string; readonly requiresScope: boolean }`
+- `LifecycleStateDefinition`: `{ readonly state: LifecycleState; readonly mutable: boolean; readonly authoritative: boolean; readonly description: string }`
+- `UBKDSReference`: `{ readonly subdomain: number; readonly function: number; readonly rid: string }`
 
 ### Type Unions (string literals, NOT enums)
-- `SensitivityTier` — `'external' | 'internal' | 'controlled'`
-- `LifecycleState` — `'draft' | 'revision-minor' | 'revision-major' | 'published'`
-- `ReviewCadence` — `6 | 12 | 24`
+- `SensitivityTier`: `'external' | 'internal' | 'controlled'`
+- `LifecycleState`: `'draft' | 'revision-minor' | 'revision-major' | 'published'`
+- `ReviewCadence`: `6 | 12 | 24`
 
 ### Constants
 - `UBKDS_VERSION = '1.2'`

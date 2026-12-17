@@ -69,10 +69,10 @@ describe('filingExamples', () => {
 
   it('uses no en or em dash', () => {
     for (const e of filingExamples) {
-      expect(`${e.item} ${e.result} ${e.why}`).not.toMatch(/[–—]/);
+      expect(`${e.item} ${e.result} ${e.why}`).not.toMatch(/[\u2013\u2014]/);
     }
     for (const r of filingRules) {
-      expect(`${r.question} ${r.rule}`).not.toMatch(/[–—]/);
+      expect(`${r.question} ${r.rule}`).not.toMatch(/[\u2013\u2014]/);
     }
   });
 });
