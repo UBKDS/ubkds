@@ -35,6 +35,12 @@ describe('lifecycleStates', () => {
     }
   });
 
+  it('draft is where every item starts in an authoritative library', () => {
+    expect(lifecycleStates.find((s) => s.state === 'draft')?.description).toContain(
+      'starts in Draft when it is created in, or moved into, an authoritative library',
+    );
+  });
+
   it('every state has a non-empty description', () => {
     for (const s of lifecycleStates) {
       expect(s.description.length).toBeGreaterThan(0);

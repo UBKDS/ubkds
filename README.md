@@ -74,6 +74,8 @@ UBKDS separates three independent planes, **Domain, Sensitivity and Lifecycle**,
 | **Sensitivity** | Access  | Who can access it?              | `sensitivityLabels`, `SENSITIVITY_RULES`, `SCOPE_LOGIC`                                                                    |
 | **Lifecycle**   | Change  | What stage is it in?            | `lifecycleStates`, `lifecycleTransitions`, `lifecycleVersioning`, `LIFECYCLE_RULES`, `REVIEW_OUTCOMES`, `stewardshipRoles` |
 
+The three layers apply only to authoritative knowledge, held in the libraries an organization designates as authoritative; working files, personal drafts, notes and email are non-authoritative by default and need none of them (`AUTHORITATIVE_SCOPE`). A knowledge item is also called a knowledge article or an artifact (`KNOWLEDGE_ITEM_DEFINITION`).
+
 The Domain plane says what an item is and what it's for: the sub-domain gives its subject, the function its purpose.
 
 Stewardship is the shared responsibility for keeping knowledge accurate and current. Every role is a steward, each with different rights (`stewardshipRoles`, `STEWARDSHIP_PRINCIPLE`): System Stewards hold override rights over every lifecycle state; the Author is the artifact's owner and publishes; Contributors edit while it is open; the View Audience reads it and flags knowledge that is out of date, wrong or missing.

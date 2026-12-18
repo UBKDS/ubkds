@@ -61,7 +61,7 @@ export {
   REVIEW_OUTCOMES,
 } from './taxonomy/lifecycle.js';
 export { stewardshipRoles, STEWARDSHIP_PRINCIPLE } from './taxonomy/stewardship.js';
-export { planes } from './taxonomy/model.js';
+export { planes, AUTHORITATIVE_SCOPE, KNOWLEDGE_ITEM_DEFINITION } from './taxonomy/model.js';
 export {
   FILING_PRINCIPLE,
   filingExamples,

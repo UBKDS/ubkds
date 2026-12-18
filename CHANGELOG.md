@@ -57,6 +57,12 @@ state and RID code is the same as 1.1.5. Definitions gained wording (below).
   reference and sensitivity label; its review cycle stops. Any state may move to
   Retired; Retired moves only back to Draft (a System Steward's restore), and a
   restored artifact published again takes the next major version.
+- **Authoritative knowledge only** (`AUTHORITATIVE_SCOPE`): the three layers apply
+  only to knowledge in an organization's designated authoritative libraries;
+  everything else is non-authoritative by default. Every item starts in Draft
+  when it is created in, or moved into, an authoritative library.
+- **Knowledge item** (`KNOWLEDGE_ITEM_DEFINITION`): also called a knowledge article
+  or an artifact; the terms are interchangeable.
 - **36 months** joins the default review intervals (`VALID_REVIEW_CADENCES`,
   `ReviewCadence`). The intervals are defaults, not a limit.
 - **No en or em dashes** in any definition. Each one is reworded with commas,

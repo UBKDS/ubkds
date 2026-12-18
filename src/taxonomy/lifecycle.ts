@@ -11,7 +11,7 @@ const _lifecycleStates = [
     mutable: true,
     authoritative: false,
     description:
-      'Editable by Authors and Contributors. Not authoritative: no published version exists yet.',
+      'Every knowledge item starts in Draft when it is created in, or moved into, an authoritative library, even if it was finished elsewhere. Editable by Authors and Contributors. Not authoritative: no published version exists yet.',
   },
   {
     state: 'revision-minor',

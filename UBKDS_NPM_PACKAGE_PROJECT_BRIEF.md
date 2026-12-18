@@ -286,6 +286,8 @@ Within one domain: an item that covers several sub-domains of the same domain, w
 
 ### 3.3 Lifecycle Layer (Layer 3)
 
+The three layers apply only to authoritative knowledge (`AUTHORITATIVE_SCOPE`). Every item starts in Draft when it is created in, or moved into, an authoritative library.
+
 **5 states:**
 
 | State | Mutable | Who Can Edit | Authoritative |

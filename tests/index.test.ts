@@ -16,6 +16,8 @@ describe('public API barrel', () => {
     expect(ubkds.planes).toHaveLength(3);
     expect(ubkds.stewardshipRoles).toHaveLength(4);
     expect(ubkds.STEWARDSHIP_PRINCIPLE).toBeTruthy();
+    expect(ubkds.AUTHORITATIVE_SCOPE).toContain('non-authoritative by default');
+    expect(ubkds.KNOWLEDGE_ITEM_DEFINITION).toContain('knowledge article or an artifact');
     expect(ubkds.lifecycleVersioning).toHaveLength(3);
     expect(ubkds.LIFECYCLE_RULES).toHaveLength(5);
     expect(ubkds.REVIEW_OUTCOMES).toHaveLength(4);
