@@ -74,11 +74,13 @@ UBKDS separates three independent planes, **Domain, Sensitivity and Lifecycle**,
 | **Sensitivity** | Access  | Who can access it?              | `sensitivityLabels`, `SENSITIVITY_RULES`, `SCOPE_LOGIC`                                                                    |
 | **Lifecycle**   | Change  | What stage is it in?            | `lifecycleStates`, `lifecycleTransitions`, `lifecycleVersioning`, `LIFECYCLE_RULES`, `REVIEW_OUTCOMES`, `stewardshipRoles` |
 
-The Domain plane says what it is and what it's for. The sub-domain says what the knowledge is about; the function says what it's for.
+The Domain plane says what an item is and what it's for: the sub-domain gives its subject, the function its purpose.
+
+Stewardship is the shared responsibility for keeping knowledge accurate and current. Every role is a steward, each with different rights (`stewardshipRoles`, `STEWARDSHIP_PRINCIPLE`): System Stewards hold override rights over every lifecycle state; the Author is the artifact's owner and publishes; Contributors edit while it is open; the View Audience reads it and flags knowledge that is out of date, wrong or missing.
 
 ## Filing an item
 
-UBKDS v1.2 carries the filing rules: five plain-language questions that give an item one reference. A knowledge manager can apply them without AI, and tools follow the same rules (`filingRules`).
+UBKDS v1.2 carries the filing rules: five plain-language questions that give an item one reference. They can be used by knowledge managers and by tools that support UBKDS (`filingRules`).
 
 1. **Does it change as one piece?** If one part can be updated without re-approving the rest, split it. Each part is its own item, and the container becomes a knowledge set. When in doubt, split.
 2. **What is it for?** Say its purpose in one sentence, from the point of view of the organization that issued it. A collection is about its purpose, not its contents.
@@ -88,7 +90,7 @@ UBKDS v1.2 carries the filing rules: five plain-language questions that give an 
 
 Anything secondary goes into a knowledge set, never a second code (`FILING_PRINCIPLE`).
 
-Each domain's first sub-domain (x00) is also that domain's general home: knowledge that spans several of its sub-domains with none leading. 000 is also the home for knowledge that spans several domains with none leading. No codes were added for this.
+Within one domain: an item that covers several sub-domains of the same domain, with none leading, goes to that domain's first sub-domain (x00). Across domains: an item that covers several domains, with none leading, goes to 000. No codes were added for this.
 
 Worked examples are in `filingExamples`:
 
@@ -101,9 +103,9 @@ filingExamples.find((e) => e.item === 'New Hire Binder')?.result;
 
 ### Items that share a reference
 
-A UBKDS reference says what an item is and what it's for. It is not an identifier. Many standalone items can share a reference, each with its own lifecycle. They are told apart by their title or by their unique ID in the system that holds them (`SHARED_REFERENCE_RULE`).
+A UBKDS reference says what an item is and what it's for, so it groups like items together. It is not unique to one item: many standalone items can share a reference, each with its own lifecycle. Each one is told apart by its title or by its unique ID in the system that holds it (`SHARED_REFERENCE_RULE`).
 
-Titles are unique within a reference (`UNIQUE_TITLE_RULE`). When a new item lands on a reference that already holds items, the steward checks whether it is a duplicate (merge or retire one), related (form a knowledge set) or independent (both stay on 0000) (`sharedReferenceChecks`).
+Titles are unique within a reference (`UNIQUE_TITLE_RULE`). When a new item lands on a reference that already holds items, the System Steward checks whether it is a duplicate (merge or retire one), related (form a knowledge set) or independent (both stay on 0000) (`sharedReferenceChecks`).
 
 The **RID engine** (generation, parsing, composition) and **validators** for every layer are also exported.
 
@@ -156,20 +158,20 @@ NNN.N.XXXX
 
 ### Taxonomy data
 
-| Export                  | Type                                                | Description                                                                 |
-| ----------------------- | --------------------------------------------------- | --------------------------------------------------------------------------- |
-| `domains`               | `readonly UBKDSDomain[]`                            | 10 primary domains (`000` to `900`)                                         |
-| `subdomains`            | `readonly UBKDSSubdomain[]`                         | 100 sub-domains, 10 per primary                                             |
-| `functions`             | `readonly UBKDSFunction[]`                          | 10 functional subcodes (`.0` to `.9`)                                       |
-| `sensitivityLabels`     | `readonly SensitivityLabel[]`                       | 6 labels across 3 tiers                                                     |
-| `lifecycleStates`       | `readonly LifecycleStateDefinition[]`               | 4 states                                                                    |
-| `lifecycleTransitions`  | `Record<LifecycleState, readonly LifecycleState[]>` | Map of valid transitions                                                    |
-| `lifecycleVersioning`   | `readonly LifecycleVersioningRule[]`                | What each publish does to the version and review cycle                      |
-| `stewardshipRoles`      | `readonly StewardshipRole[]`                        | Author, Contributor, View Audience (reference only; the app enforces roles) |
-| `planes`                | `readonly UBKDSPlane[]`                             | Domain, Sensitivity, Lifecycle, in order                                    |
-| `filingRules`           | `readonly FilingRule[]`                             | The five filing questions, in order                                         |
-| `filingExamples`        | `readonly FilingExample[]`                          | Worked examples of the filing rules                                         |
-| `sharedReferenceChecks` | `readonly SharedReferenceCheck[]`                   | The steward check when a new item lands on a reference already in use       |
+| Export                  | Type                                                | Description                                                                                 |
+| ----------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `domains`               | `readonly UBKDSDomain[]`                            | 10 primary domains (`000` to `900`)                                                         |
+| `subdomains`            | `readonly UBKDSSubdomain[]`                         | 100 sub-domains, 10 per primary                                                             |
+| `functions`             | `readonly UBKDSFunction[]`                          | 10 functional subcodes (`.0` to `.9`)                                                       |
+| `sensitivityLabels`     | `readonly SensitivityLabel[]`                       | 6 labels across 3 tiers                                                                     |
+| `lifecycleStates`       | `readonly LifecycleStateDefinition[]`               | 4 states                                                                                    |
+| `lifecycleTransitions`  | `Record<LifecycleState, readonly LifecycleState[]>` | Map of valid transitions                                                                    |
+| `lifecycleVersioning`   | `readonly LifecycleVersioningRule[]`                | What each publish does to the version and review cycle                                      |
+| `stewardshipRoles`      | `readonly StewardshipRole[]`                        | System Steward, Author, Contributor, View Audience (reference only; the app enforces roles) |
+| `planes`                | `readonly UBKDSPlane[]`                             | Domain, Sensitivity, Lifecycle, in order                                                    |
+| `filingRules`           | `readonly FilingRule[]`                             | The five filing questions, in order                                                         |
+| `filingExamples`        | `readonly FilingExample[]`                          | Worked examples of the filing rules                                                         |
+| `sharedReferenceChecks` | `readonly SharedReferenceCheck[]`                   | The steward check when a new item lands on a reference already in use                       |
 
 All arrays are frozen at runtime and typed as `readonly`.
 
@@ -226,7 +228,7 @@ All validators accept `unknown`, return `boolean`, and never throw.
 | `UBKDSPlane`               | `{ order: 1 \| 2 \| 3; name: PlaneName; governs: PlaneConcern; question: string; covers: readonly string[]; description: string }` |
 | `PlaneConcern`             | `'meaning' \| 'access' \| 'change'`                                                                                                |
 | `PlaneName`                | `'Domain' \| 'Sensitivity' \| 'Lifecycle'`                                                                                         |
-| `StewardshipRoleName`      | `'Author' \| 'Contributor' \| 'View Audience'`                                                                                     |
+| `StewardshipRoleName`      | `'System Steward' \| 'Author' \| 'Contributor' \| 'View Audience'`                                                                 |
 | `ReviewCycleEffect`        | `'starts' \| 'unchanged' \| 'resets'`                                                                                              |
 | `UBKDSReference`           | `{ subdomain: number; function: number; rid: string }`                                                                             |
 | `SensitivityTier`          | `'external' \| 'internal' \| 'controlled'`                                                                                         |

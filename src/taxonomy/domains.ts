@@ -72,7 +72,7 @@ const _subdomains = [
     domainCode: 0,
     name: 'Organizational Identity, Chartering and Authority',
     definition:
-      "Defines the foundational instruments (incorporation papers, charters, bylaws, and constitutional documents) that establish the organization's legal existence, name, and authority to operate. It is also the general home for the Core Business Foundations and Governance domain: knowledge that spans several of its sub-domains with none leading, and knowledge that spans several domains with none leading.",
+      "Defines the foundational instruments (incorporation papers, charters, bylaws, and constitutional documents) that establish the organization's legal existence, name, and authority to operate. It is also where an item goes when it covers several Core Business Foundations and Governance sub-domains, or several domains, and none of them leads.",
     examples: [
       'Articles of Incorporation',
       'Corporate Charter',
@@ -215,7 +215,7 @@ const _subdomains = [
     domainCode: 100,
     name: 'Leadership Systems, Authority and Accountability Models',
     definition:
-      'Defines how leadership roles, authority levels, and accountability chains are designed and assigned across the organization, including span-of-control and reporting relationships. It is also the general home for the Leadership, Management and Decision Systems domain: knowledge that spans several of its sub-domains with none leading.',
+      'Defines how leadership roles, authority levels, and accountability chains are designed and assigned across the organization, including span-of-control and reporting relationships. It is also where an item goes when it covers several Leadership, Management and Decision Systems sub-domains and none of them leads.',
     examples: [
       'Leadership Operating Model',
       'Span-of-Control Standards',
@@ -358,7 +358,7 @@ const _subdomains = [
     domainCode: 200,
     name: 'Workforce Strategy, Workforce Models and Headcount Planning',
     definition:
-      'Defines the long-range workforce strategy (what skills, roles, and headcount the organization needs to deliver on its plans) and the operating model for workforce composition. It is also the general home for the People, Talent and Culture Systems domain: knowledge that spans several of its sub-domains with none leading.',
+      'Defines the long-range workforce strategy (what skills, roles, and headcount the organization needs to deliver on its plans) and the operating model for workforce composition. It is also where an item goes when it covers several People, Talent and Culture Systems sub-domains and none of them leads.',
     examples: [
       'Workforce Plan',
       'Headcount Plan',
@@ -501,7 +501,7 @@ const _subdomains = [
     domainCode: 300,
     name: 'Financial Architecture, Controls and Core Finance Models',
     definition:
-      'Defines the foundational design of the finance function: chart of accounts, financial systems architecture, control environment, and operating model for finance. It is also the general home for the Finance, Accounting and Capital Strategy domain: knowledge that spans several of its sub-domains with none leading.',
+      'Defines the foundational design of the finance function: chart of accounts, financial systems architecture, control environment, and operating model for finance. It is also where an item goes when it covers several Finance, Accounting and Capital Strategy sub-domains and none of them leads.',
     examples: [
       'Chart of Accounts',
       'Finance Operating Model',
@@ -644,7 +644,7 @@ const _subdomains = [
     domainCode: 400,
     name: 'Market Strategy, Growth Models and Go-to-Market Architecture',
     definition:
-      'Defines the high-level approach to markets, customers, and growth: segmentation, positioning, target markets, and the overall go-to-market model. It is also the general home for the Sales, Marketing and Growth Strategy domain: knowledge that spans several of its sub-domains with none leading.',
+      'Defines the high-level approach to markets, customers, and growth: segmentation, positioning, target markets, and the overall go-to-market model. It is also where an item goes when it covers several Sales, Marketing and Growth Strategy sub-domains and none of them leads.',
     examples: [
       'Go-to-Market Plan',
       'Market Segmentation Model',
@@ -787,7 +787,7 @@ const _subdomains = [
     domainCode: 500,
     name: 'Core Operational Architecture and Operating Models',
     definition:
-      'Defines the high-level design of how the organization operates: its operating model, end-to-end value streams, and the architecture that underlies day-to-day execution. It is also the general home for the Operational Design, Execution and Service Architecture domain: knowledge that spans several of its sub-domains with none leading.',
+      'Defines the high-level design of how the organization operates: its operating model, end-to-end value streams, and the architecture that underlies day-to-day execution. It is also where an item goes when it covers several Operational Design, Execution and Service Architecture sub-domains and none of them leads.',
     examples: [
       'Enterprise Operating Model',
       'Value Stream Map',
@@ -930,7 +930,7 @@ const _subdomains = [
     domainCode: 600,
     name: 'Technology Strategy, Architecture and Core Platform Models',
     definition:
-      'Defines the enterprise technology strategy, target architecture, technology principles, and the core platform models that underpin all digital capabilities. It is also the general home for the Technology, Data and Automation domain: knowledge that spans several of its sub-domains with none leading.',
+      'Defines the enterprise technology strategy, target architecture, technology principles, and the core platform models that underpin all digital capabilities. It is also where an item goes when it covers several Technology, Data and Automation sub-domains and none of them leads.',
     examples: [
       'Enterprise Architecture (EA) Standard',
       'Technology Strategy',
@@ -1073,7 +1073,7 @@ const _subdomains = [
     domainCode: 700,
     name: 'Offering Strategy, Value Design, and Portfolio Intent',
     definition:
-      'Defines the strategic intent behind what the organization offers: value propositions, target outcomes, and the overall direction of the offering portfolio. It is also the general home for the Product, Program and Service Offerings domain: knowledge that spans several of its sub-domains with none leading.',
+      'Defines the strategic intent behind what the organization offers: value propositions, target outcomes, and the overall direction of the offering portfolio. It is also where an item goes when it covers several Product, Program and Service Offerings sub-domains and none of them leads.',
     examples: [
       'Offering Strategy',
       'Value Proposition Canvas',
@@ -1216,7 +1216,7 @@ const _subdomains = [
     domainCode: 800,
     name: 'Experience Strategy and Engagement Models',
     definition:
-      'Defines the overall experience strategy (what the relationship with customers, clients, or stakeholders should feel like) and the engagement models that deliver it. It is also the general home for the Customer, Client and Stakeholder Experience domain: knowledge that spans several of its sub-domains with none leading.',
+      'Defines the overall experience strategy (what the relationship with customers, clients, or stakeholders should feel like) and the engagement models that deliver it. It is also where an item goes when it covers several Customer, Client and Stakeholder Experience sub-domains and none of them leads.',
     examples: [
       'Experience Strategy',
       'Customer Journey Map',
@@ -1359,7 +1359,7 @@ const _subdomains = [
     domainCode: 900,
     name: 'Enterprise Strategy, Institutional Positioning and Long-Range Planning',
     definition:
-      'Defines the long-range enterprise strategy: multi-year direction, institutional positioning, and the planning frameworks that align the organization across time horizons. It is also the general home for the Enterprise Strategy, Risk and External Affairs domain: knowledge that spans several of its sub-domains with none leading.',
+      'Defines the long-range enterprise strategy: multi-year direction, institutional positioning, and the planning frameworks that align the organization across time horizons. It is also where an item goes when it covers several Enterprise Strategy, Risk and External Affairs sub-domains and none of them leads.',
     examples: [
       'Enterprise Strategic Plan',
       'Long-Range Plan',

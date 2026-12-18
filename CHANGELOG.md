@@ -20,10 +20,16 @@ state and RID code is the same as 1.1.5. Definitions gained wording (below).
   plain-language questions that give an item one reference, with worked
   examples. Anything secondary goes into a knowledge set, never a second code.
 - **Shared references** (`SHARED_REFERENCE_RULE`, `UNIQUE_TITLE_RULE`,
-  `sharedReferenceChecks`): a reference classifies and does not identify; items
-  that share one are told apart by title or system ID; titles are unique within
-  a reference; the steward check when a new item lands on a reference already in
-  use.
+  `sharedReferenceChecks`): a reference groups like items and is not unique to
+  one item; items that share one are told apart by title or system ID; titles are
+  unique within a reference; the System Steward's check when a new item lands on
+  a reference already in use.
+- **The System Steward role** (`stewardshipRoles`, `STEWARDSHIP_PRINCIPLE`): the
+  override holder the standard already named, now defined as a role above the
+  Author. Stewardship is the shared responsibility for keeping knowledge accurate
+  and current, and every role is a steward. The Author is the artifact's owner;
+  the View Audience flags knowledge that is out of date, wrong or missing.
+  `StewardshipRoleName` gains `'System Steward'`.
 - Types `FilingRule`, `FilingExample`, `SharedReferenceCheck`.
 
 ### Changed
@@ -32,11 +38,18 @@ state and RID code is the same as 1.1.5. Definitions gained wording (below).
   replaced by `knowledge-design-system` and `knowledge-standard`. The Dewey
   Decimal nod stays as the origin story (UBKDS.org, About).
 - `UBKDS_VERSION` is `'1.2'`.
-- **The Domain plane** asks "What is it, and what is it for?" The sub-domain
-  says what the knowledge is about; the function says what it's for.
+- **The Domain plane** asks "What is it, and what is it for?" (the sub-domain
+  gives its subject, the function its purpose).
 - **Each x00 sub-domain is its domain's general home**: its definition gains one
-  sentence, and its examples gain one domain-wide title. 000 is also the home
-  for knowledge that spans several domains.
+  sentence (an item that covers several of its sub-domains, with none leading,
+  goes there), and its examples gain one domain-wide title. 000 also takes an
+  item that covers several domains with none leading.
+- **Filing rule 1** adds: "This decides what counts as one item, not which code
+  it gets."
+- **Lifecycle rules**: "Moving through the lifecycle never changes an item's
+  classification or sensitivity" replaces "Lifecycle must never control
+  classification or sensitivity" (same rule, clearer). "System Stewards" is
+  capitalized as the role name.
 - **No en or em dashes** in any definition. Each one is reworded with commas,
   parentheses or a colon; the meaning is unchanged.
 

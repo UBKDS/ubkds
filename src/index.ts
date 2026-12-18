@@ -59,7 +59,7 @@ export {
   lifecycleVersioning,
   REVIEW_OUTCOMES,
 } from './taxonomy/lifecycle.js';
-export { stewardshipRoles } from './taxonomy/stewardship.js';
+export { stewardshipRoles, STEWARDSHIP_PRINCIPLE } from './taxonomy/stewardship.js';
 export { planes } from './taxonomy/model.js';
 export {
   FILING_PRINCIPLE,

@@ -35,7 +35,7 @@ const _lifecycleStates = [
     mutable: false,
     authoritative: true,
     description:
-      'Immutable by default; system stewards retain override. Authoritative version distributed to its sensitivity audience.',
+      'Immutable by default; System Stewards retain override. Authoritative version distributed to its sensitivity audience.',
   },
 ] as const satisfies readonly LifecycleStateDefinition[];
 
@@ -73,8 +73,8 @@ export const LIFECYCLE_RULES = Object.freeze([
   'Edit rights are never permanent.',
   'Published knowledge is immutable by default.',
   'All edits require explicit action.',
-  'System stewards always retain override rights.',
-  'Lifecycle must never control classification or sensitivity.',
+  'System Stewards always retain override rights.',
+  "Moving through the lifecycle never changes an item's classification or sensitivity.",
 ] as const);
 
 // A review surfaces an artifact for deliberate evaluation. It does not change the

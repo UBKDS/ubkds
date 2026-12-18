@@ -78,9 +78,9 @@ describe('filingExamples', () => {
 });
 
 describe('shared references', () => {
-  it('a reference classifies and does not identify', () => {
-    expect(SHARED_REFERENCE_RULE).toContain('It is not an identifier.');
-    expect(SHARED_REFERENCE_RULE).toContain('title or by their unique ID');
+  it('a reference groups like items and is not unique to one item', () => {
+    expect(SHARED_REFERENCE_RULE).toContain('It is not unique to one item');
+    expect(SHARED_REFERENCE_RULE).toContain('title or by its unique ID');
   });
 
   it('titles are unique within a reference', () => {

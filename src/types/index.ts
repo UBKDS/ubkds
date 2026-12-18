@@ -15,7 +15,7 @@ export type PlaneName = 'Domain' | 'Sensitivity' | 'Lifecycle';
 
 export type PlaneConcern = 'meaning' | 'access' | 'change';
 
-export type StewardshipRoleName = 'Author' | 'Contributor' | 'View Audience';
+export type StewardshipRoleName = 'System Steward' | 'Author' | 'Contributor' | 'View Audience';
 
 export type ReviewCycleEffect = 'starts' | 'unchanged' | 'resets';
 

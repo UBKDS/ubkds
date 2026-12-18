@@ -1,13 +1,13 @@
 import type { FilingExample, FilingRule, SharedReferenceCheck } from '../types/index.js';
 
 // The UBKDS filing rules (v1.2): five plain-language questions that give an item
-// one reference. A knowledge manager can apply them without AI; tools follow
-// the same rules so people and tools agree.
+// one reference. They can be used by knowledge managers and by tools that
+// support UBKDS.
 const _filingRules = [
   {
     step: 1,
     question: 'Does it change as one piece?',
-    rule: 'If one part can be updated without re-approving the rest, split it. Each part is its own item, and the container becomes a knowledge set. When in doubt, split.',
+    rule: 'If one part can be updated without re-approving the rest, split it. Each part is its own item, and the container becomes a knowledge set. When in doubt, split. This decides what counts as one item, not which code it gets.',
   },
   {
     step: 2,
@@ -100,16 +100,16 @@ const _filingExamples = [
 
 export const filingExamples: readonly FilingExample[] = Object.freeze(_filingExamples);
 
-// A UBKDS reference classifies; it does not identify (v1.2).
+// A UBKDS reference groups like items; it is not unique to one item (v1.2).
 export const SHARED_REFERENCE_RULE =
-  "A UBKDS reference says what an item is and what it's for. It is not an identifier. Many standalone items can share a reference, each with its own lifecycle. They are told apart by their title or by their unique ID in the system that holds them." as const;
+  "A UBKDS reference says what an item is and what it's for, so it groups like items together. It is not unique to one item: many standalone items can share a reference, each with its own lifecycle. Each one is told apart by its title or by its unique ID in the system that holds it." as const;
 
 // Titles are unique within a reference.
 export const UNIQUE_TITLE_RULE =
   'Titles are unique within a reference: no two items on the same reference have the same title.' as const;
 
-// When a new item lands on a reference that already holds items, the steward
-// checks which of these it is.
+// When a new item lands on a reference that already holds items, the System
+// Steward checks which of these it is.
 const _sharedReferenceChecks = [
   { finding: 'duplicate', action: 'Merge the two, or retire one.' },
   { finding: 'related', action: 'Form a knowledge set.' },

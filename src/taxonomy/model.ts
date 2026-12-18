@@ -10,8 +10,7 @@ const _planes = [
     governs: 'meaning',
     question: 'What is it, and what is it for?',
     covers: ['domain', 'sub-domain', 'function'],
-    description:
-      "Meaning is anchored in Domain: what it is and what it's for. The sub-domain says what the knowledge is about; the function says what it's for.",
+    description: "Meaning is anchored in Domain (what it is and what it's for).",
   },
   {
     order: 2,

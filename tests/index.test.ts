@@ -13,7 +13,8 @@ describe('public API barrel', () => {
     expect(ubkds.lifecycleStates).toHaveLength(4);
     expect(ubkds.lifecycleTransitions).toBeDefined();
     expect(ubkds.planes).toHaveLength(3);
-    expect(ubkds.stewardshipRoles).toHaveLength(3);
+    expect(ubkds.stewardshipRoles).toHaveLength(4);
+    expect(ubkds.STEWARDSHIP_PRINCIPLE).toBeTruthy();
     expect(ubkds.lifecycleVersioning).toHaveLength(3);
     expect(ubkds.LIFECYCLE_RULES).toHaveLength(5);
     expect(ubkds.REVIEW_OUTCOMES).toHaveLength(4);

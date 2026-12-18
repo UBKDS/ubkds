@@ -244,9 +244,9 @@ Example: `520.2.0A01` means:
 
 #### 3.1.5 Filing Rules (v1.2)
 
-Five plain-language questions give an item one reference. A knowledge manager can apply them without AI; tools follow the same rules. The package carries them with worked examples (`filingRules`, `filingExamples`); UBKDS.org carries the rules only.
+Five plain-language questions give an item one reference. They can be used by knowledge managers and by tools that support UBKDS. The package carries them with worked examples (`filingRules`, `filingExamples`); UBKDS.org carries the rules only.
 
-1. **Does it change as one piece?** If one part can be updated without re-approving the rest, split it. Each part is its own item, and the container becomes a knowledge set. When in doubt, split.
+1. **Does it change as one piece?** If one part can be updated without re-approving the rest, split it. Each part is its own item, and the container becomes a knowledge set. When in doubt, split. This decides what counts as one item, not which code it gets.
 2. **What is it for?** Say its purpose in one sentence, from the point of view of the organization that issued it. A collection is about its purpose, not its contents.
 3. **What is most of it about?** That's the sub-domain.
 4. **Can't pick one?** Two subjects: the one it exists for; if that doesn't settle it, the lower number. Three or more with none leading: go up. One domain goes to its first sub-domain (x00); several domains go to 000.
@@ -254,9 +254,9 @@ Five plain-language questions give an item one reference. A knowledge manager ca
 
 Anything secondary goes into a knowledge set, never a second code.
 
-Each x00 sub-domain is also its domain's general home: knowledge that spans several of its sub-domains with none leading. 000 is also the home for knowledge that spans several domains with none leading. No codes were added.
+Within one domain: an item that covers several sub-domains of the same domain, with none leading, goes to that domain's first sub-domain (x00). Across domains: an item that covers several domains, with none leading, goes to 000. No codes were added.
 
-**Shared references.** A UBKDS reference says what an item is and what it's for. It is not an identifier. Many standalone items can share a reference, each with its own lifecycle. They are told apart by their title or by their unique ID in the system that holds them. Titles are unique within a reference. When a new item lands on a reference that already holds items, the steward checks whether it is a duplicate (merge or retire one), related (form a knowledge set) or independent (both stay on 0000).
+**Shared references.** A UBKDS reference says what an item is and what it's for, so it groups like items together. It is not unique to one item: many standalone items can share a reference, each with its own lifecycle. Each one is told apart by its title or by its unique ID in the system that holds it. Titles are unique within a reference. When a new item lands on a reference that already holds items, the System Steward checks whether it is a duplicate (merge or retire one), related (form a knowledge set) or independent (both stay on 0000).
 
 ### 3.2 Sensitivity Layer (Layer 2)
 
@@ -293,7 +293,7 @@ Each x00 sub-domain is also its domain's general home: knowledge that spans seve
 | Draft | Yes | Authors and Contributors | No |
 | Revision - Minor | Yes | Authors and Contributors | No (previous Published version remains active) |
 | Revision - Major | Yes | Authors and Contributors | No (previous Published version remains active) |
-| Published | No (immutable by default) | System stewards retain override | Yes |
+| Published | No (immutable by default) | System Stewards retain override | Yes |
 
 **Valid transitions:**
 - Draft → Published (initial publication, creates v1.0)
@@ -323,13 +323,17 @@ Each x00 sub-domain is also its domain's general home: knowledge that spans seve
 - Passing review without changes = renewed at current version
 
 **Stewardship roles (for reference; the app implements these, not the package):**
-- Authors: hold publish rights, can transition Revision → Published
+Stewardship is the shared responsibility for keeping knowledge accurate and current. Every role is a steward, each with different rights.
+- System Stewards: hold override rights over every lifecycle state; may move, publish, send back or retire any artifact in their scope; run the check when a new item lands on a reference already in use (usually a knowledge manager, a department or executive lead, or a system administrator)
+- Authors: the artifact's owner, the person accountable for it; hold publish rights, can transition Revision → Published
 - Contributors: hold edit rights in Draft/Revision states, cannot publish
-- View Audience: read Published artifacts only, no lifecycle rights
+- View Audience: read Published artifacts only, no lifecycle rights; flag knowledge that is out of date, wrong or missing
 
 **Primary Artifact (optional governance model):**
 - One artifact in a RID set may be designated the Primary Artifact
-- When the Primary Artifact enters Revision or is Published, it signals the same transition for all artifacts sharing its Primary RID
+- A knowledge set has no lifecycle of its own: every artifact keeps its own state, version and Author
+- When the Primary Artifact enters Revision or is Published, the other artifacts whose Primary RID is that set are signaled to make the same move; each still moves through its own lifecycle
+- Coordinating reviews doesn't make them one item: each can still change without re-approving the others, so each keeps its own reference (filing rule 1)
 - This is optional, not default, and intended for mature knowledge sets
 
 ---

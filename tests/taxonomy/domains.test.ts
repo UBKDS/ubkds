@@ -148,13 +148,13 @@ describe('getSubdomainsForDomain', () => {
     for (const domain of domains) {
       const home = subdomains.find((s) => s.code === domain.code);
       expect(home?.definition).toContain(
-        `It is also the general home for the ${domain.name} domain: knowledge that spans several of its sub-domains with none leading`,
+        `It is also where an item goes when it covers several ${domain.name} sub-domains`,
       );
     }
-    expect(subdomains.filter((s) => s.definition.includes('general home'))).toHaveLength(10);
-    expect(getSubdomain(0)?.definition).toContain(
-      'knowledge that spans several domains with none leading',
-    );
+    expect(
+      subdomains.filter((s) => s.definition.includes('It is also where an item goes')),
+    ).toHaveLength(10);
+    expect(getSubdomain(0)?.definition).toContain('or several domains, and none of them leads');
   });
 
   it('no definition uses an en or em dash (v1.2)', () => {
