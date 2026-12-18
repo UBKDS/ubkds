@@ -7,9 +7,16 @@
 
 export type SensitivityTier = 'external' | 'internal' | 'controlled';
 
-export type LifecycleState = 'draft' | 'revision-minor' | 'revision-major' | 'published';
+export type LifecycleState =
+  | 'draft'
+  | 'revision-minor'
+  | 'revision-major'
+  | 'published'
+  | 'retired';
 
-export type ReviewCadence = 6 | 12 | 24;
+// The standard's default review intervals, in months. Defaults, not a limit:
+// an organization may add its own intervals.
+export type ReviewCadence = 6 | 12 | 24 | 36;
 
 export type PlaneName = 'Domain' | 'Sensitivity' | 'Lifecycle';
 
@@ -156,7 +163,9 @@ export const RID_LENGTH = 4 as const;
 
 export const MAX_SCOPE_DIMENSIONS = 3 as const;
 
-export const VALID_REVIEW_CADENCES = [6, 12, 24] as const;
+// The default review intervals in months. Defaults, not a limit: an
+// organization may add its own intervals.
+export const VALID_REVIEW_CADENCES = [6, 12, 24, 36] as const;
 
 // The UBKDS model statement.
 export const UBKDS_MODEL =

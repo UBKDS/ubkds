@@ -38,7 +38,7 @@ UBKDS (Universal Business Knowledge Design System) is a public standard for orga
 
 1. **Domain (Meaning):** What it is and what it's for. The sub-domain says what the knowledge is about (10 primary domains, 100 sub-domains); the function says what it's for (10 functional subcodes)
 2. **Sensitivity (Access):** Who can access it: 6 canonical labels across 3 tiers
-3. **Lifecycle (Change):** What stage it's in: 4 states governing mutability and versioning
+3. **Lifecycle (Change):** What stage it's in: 5 states governing mutability and versioning, including Retired
 
 The package exists so that developers building knowledge management tools, internal apps, or platforms don't hand-build lookup tables from the website. They install the official package, get type-safe access to the full canonical registry, and can validate UBKDS references programmatically.
 
@@ -286,7 +286,7 @@ Within one domain: an item that covers several sub-domains of the same domain, w
 
 ### 3.3 Lifecycle Layer (Layer 3)
 
-**4 states:**
+**5 states:**
 
 | State | Mutable | Who Can Edit | Authoritative |
 |-------|---------|-------------|---------------|
@@ -294,6 +294,7 @@ Within one domain: an item that covers several sub-domains of the same domain, w
 | Revision - Minor | Yes | Authors and Contributors | No (previous Published version remains active) |
 | Revision - Major | Yes | Authors and Contributors | No (previous Published version remains active) |
 | Published | No (immutable by default) | System Stewards retain override | Yes |
+| Retired | No (locked; kept, not deleted) | No one; only a System Steward may restore it, to Draft | No |
 
 **Valid transitions:**
 - Draft → Published (initial publication, creates v1.0)
@@ -301,9 +302,12 @@ Within one domain: an item that covers several sub-domains of the same domain, w
 - Published → Revision Major (substantive update or scheduled revision initiated)
 - Revision Minor → Published (publishes new minor version, e.g., v1.0 → v1.1, review cycle unchanged)
 - Revision Major → Published (publishes new major version, e.g., v1.x → v2.0, review cycle resets)
+- Any state → Retired (an Author retires a Draft or Published artifact; a System Steward may retire from any state; version unchanged, review cycle stops)
+- Retired → Draft (restore, System Steward only; published again, it takes the next major version)
 
 **Invalid transitions (the package should reject these):**
 - Published → Draft
+- Retired → anything but Draft
 - Revision Minor → Draft
 - Revision Major → Draft
 - Draft → Revision Minor
@@ -318,7 +322,7 @@ Within one domain: an item that covers several sub-domains of the same domain, w
 
 **Review cadence:**
 - Every published artifact must define a review cadence
-- Default intervals: 6, 12, or 24 months
+- Default intervals: 6, 12, 24 or 36 months. These are defaults, not a limit: an organization may add its own intervals
 - Review triggers surface artifacts for evaluation; they do NOT automatically change lifecycle state
 - Passing review without changes = renewed at current version
 
@@ -410,10 +414,10 @@ ubkds/
 - `UBKDSFunction`: `{ code: number; name: string; definition: string }`
 - `SensitivityTier`: `'external' | 'internal' | 'controlled'`
 - `SensitivityLabel`: `{ tier: SensitivityTier; label: string; description: string; requiresScope: boolean }`
-- `LifecycleState`: `'draft' | 'revision-minor' | 'revision-major' | 'published'`
+- `LifecycleState`: `'draft' | 'revision-minor' | 'revision-major' | 'published' | 'retired'`
 - `LifecycleStateDefinition`: `{ state: LifecycleState; mutable: boolean; authoritative: boolean; description: string }`
 - `UBKDSReference`: `{ subdomain: number; function: number; rid: string }`
-- `ReviewCadence`: `6 | 12 | 24` (months)
+- `ReviewCadence`: `6 | 12 | 24 | 36` (months; defaults, not a limit)
 
 **Constants:**
 - `UBKDS_VERSION`: `'1.2'`
@@ -421,7 +425,7 @@ ubkds/
 - `RID_CHARSET`: `'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'`
 - `RID_LENGTH`: `4`
 - `MAX_SCOPE_DIMENSIONS`: `3`
-- `VALID_REVIEW_CADENCES`: `[6, 12, 24]`
+- `VALID_REVIEW_CADENCES`: `[6, 12, 24, 36]` (defaults, not a limit)
 - `FILING_PRINCIPLE`, `SHARED_REFERENCE_RULE`, `UNIQUE_TITLE_RULE` (v1.2)
 
 ---

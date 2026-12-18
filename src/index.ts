@@ -57,6 +57,7 @@ export {
   lifecycleStates,
   lifecycleTransitions,
   lifecycleVersioning,
+  RETIRED_VERSIONING,
   REVIEW_OUTCOMES,
 } from './taxonomy/lifecycle.js';
 export { stewardshipRoles, STEWARDSHIP_PRINCIPLE } from './taxonomy/stewardship.js';

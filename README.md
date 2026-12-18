@@ -164,7 +164,7 @@ NNN.N.XXXX
 | `subdomains`            | `readonly UBKDSSubdomain[]`                         | 100 sub-domains, 10 per primary                                                             |
 | `functions`             | `readonly UBKDSFunction[]`                          | 10 functional subcodes (`.0` to `.9`)                                                       |
 | `sensitivityLabels`     | `readonly SensitivityLabel[]`                       | 6 labels across 3 tiers                                                                     |
-| `lifecycleStates`       | `readonly LifecycleStateDefinition[]`               | 4 states                                                                                    |
+| `lifecycleStates`       | `readonly LifecycleStateDefinition[]`               | 5 states, including Retired                                                                 |
 | `lifecycleTransitions`  | `Record<LifecycleState, readonly LifecycleState[]>` | Map of valid transitions                                                                    |
 | `lifecycleVersioning`   | `readonly LifecycleVersioningRule[]`                | What each publish does to the version and review cycle                                      |
 | `stewardshipRoles`      | `readonly StewardshipRole[]`                        | System Steward, Author, Contributor, View Audience (reference only; the app enforces roles) |
@@ -232,8 +232,8 @@ All validators accept `unknown`, return `boolean`, and never throw.
 | `ReviewCycleEffect`        | `'starts' \| 'unchanged' \| 'resets'`                                                                                              |
 | `UBKDSReference`           | `{ subdomain: number; function: number; rid: string }`                                                                             |
 | `SensitivityTier`          | `'external' \| 'internal' \| 'controlled'`                                                                                         |
-| `LifecycleState`           | `'draft' \| 'revision-minor' \| 'revision-major' \| 'published'`                                                                   |
-| `ReviewCadence`            | `6 \| 12 \| 24`                                                                                                                    |
+| `LifecycleState`           | `'draft' \| 'revision-minor' \| 'revision-major' \| 'published' \| 'retired'`                                                      |
+| `ReviewCadence`            | `6 \| 12 \| 24 \| 36` (defaults, not a limit)                                                                                      |
 | `FilingRule`               | `{ step: 1 \| 2 \| 3 \| 4 \| 5; question: string; rule: string }`                                                                  |
 | `FilingExample`            | `{ item: string; subdomain: number \| null; function: number \| null; result: string; why: string; steps: readonly number[] }`     |
 | `SharedReferenceCheck`     | `{ finding: 'duplicate' \| 'related' \| 'independent'; action: string }`                                                           |
@@ -247,7 +247,7 @@ All validators accept `unknown`, return `boolean`, and never throw.
 | `RID_CHARSET`           | `'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'`                                                                         |
 | `RID_LENGTH`            | `4`                                                                                                              |
 | `MAX_SCOPE_DIMENSIONS`  | `3`                                                                                                              |
-| `VALID_REVIEW_CADENCES` | `[6, 12, 24]` (months)                                                                                           |
+| `VALID_REVIEW_CADENCES` | `[6, 12, 24, 36]` (months; the default intervals, not a limit: an organization may add its own)                  |
 | `UBKDS_MODEL`           | `'Meaning should be stable. Access should be intentional. Change should be visible.'`                            |
 | `SCOPE_LOGIC`           | `{ withinDimension: 'OR', acrossDimensions: 'AND' }`                                                             |
 | `SENSITIVITY_RULES`     | The 5 core rules of the Sensitivity plane                                                                        |
@@ -264,16 +264,20 @@ All validators accept `unknown`, return `boolean`, and never throw.
 ```
                  ┌────────────────┐
    draft ──────▶ │   published    │ ──┬──▶ revision-minor ──┐
-                 │  (authoritative)│   │                     │
-                 └────────────────┘   └──▶ revision-major ──┘
-                         ▲                                   │
-                         └───────────────────────────────────┘
+     ▲           │  (authoritative)│   │                     │
+     │           └────────────────┘   └──▶ revision-major ──┘
+     │                   ▲                                   │
+     │                   └───────────────────────────────────┘
+     │
+     └── retired ◀── any state (retire); retired ──▶ draft (restore)
 ```
 
-Valid: `draft → published`, `published ↔ revision-minor`, `published ↔ revision-major`
+Valid: `draft → published`, `published ↔ revision-minor`, `published ↔ revision-major`, any state `→ retired`, `retired → draft`
 Invalid: every transition not shown above, including any state to itself.
 
-Each state carries its display `label` (`Draft`, `Revision - Minor`, `Revision - Major`, `Published`). `lifecycleVersioning` gives the result of each publish: Draft → Published makes v1.0 and starts the review cycle; a minor revision makes v1.x → v1.(x+1) and leaves the cycle unchanged; a major revision makes v1.x → v2.0 and resets it. A review (every 6, 12 or 24 months) surfaces an artifact for deliberate evaluation and never changes its state by itself; it ends in one of `REVIEW_OUTCOMES`.
+**Retired** is how old or outdated knowledge is archived: taken out of use on purpose, not authoritative, locked, kept rather than deleted. It keeps its last version, reference and sensitivity label, and its review cycle stops. An Author may retire a Draft or Published artifact; a System Steward may retire from any state, and only a System Steward may restore one (back to Draft; published again, it takes the next major version, `RETIRED_VERSIONING`). Deletion is not a lifecycle step: it follows the organization's records retention rules.
+
+Each state carries its display `label` (`Draft`, `Revision - Minor`, `Revision - Major`, `Published`, `Retired`). `lifecycleVersioning` gives the result of each publish: Draft → Published makes v1.0 and starts the review cycle; a minor revision makes v1.x → v1.(x+1) and leaves the cycle unchanged; a major revision makes v1.x → v2.0 and resets it. A review (by default every 6, 12, 24 or 36 months; an organization may add its own intervals) surfaces an artifact for deliberate evaluation and never changes its state by itself; it ends in one of `REVIEW_OUTCOMES`.
 
 ---
 

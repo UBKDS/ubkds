@@ -10,7 +10,8 @@ describe('public API barrel', () => {
     expect(ubkds.subdomains).toHaveLength(100);
     expect(ubkds.functions).toHaveLength(10);
     expect(ubkds.sensitivityLabels).toHaveLength(6);
-    expect(ubkds.lifecycleStates).toHaveLength(4);
+    expect(ubkds.lifecycleStates).toHaveLength(5);
+    expect(ubkds.RETIRED_VERSIONING).toBeTruthy();
     expect(ubkds.lifecycleTransitions).toBeDefined();
     expect(ubkds.planes).toHaveLength(3);
     expect(ubkds.stewardshipRoles).toHaveLength(4);
@@ -63,7 +64,7 @@ describe('public API barrel', () => {
     expect(ubkds.RID_CHARSET).toBe('ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789');
     expect(ubkds.RID_LENGTH).toBe(4);
     expect(ubkds.MAX_SCOPE_DIMENSIONS).toBe(3);
-    expect(ubkds.VALID_REVIEW_CADENCES).toEqual([6, 12, 24]);
+    expect(ubkds.VALID_REVIEW_CADENCES).toEqual([6, 12, 24, 36]);
     expect(ubkds.SCOPE_LOGIC).toEqual({ withinDimension: 'OR', acrossDimensions: 'AND' });
     expect(ubkds.UBKDS_MODEL).toMatch(/^Meaning should be stable\./);
   });

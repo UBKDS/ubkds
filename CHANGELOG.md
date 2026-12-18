@@ -50,6 +50,15 @@ state and RID code is the same as 1.1.5. Definitions gained wording (below).
   classification or sensitivity" replaces "Lifecycle must never control
   classification or sensitivity" (same rule, clearer). "System Stewards" is
   capitalized as the role name.
+- **Retired is a lifecycle state** (`lifecycleStates`, `LifecycleState`,
+  `lifecycleTransitions`, `RETIRED_VERSIONING`). The standard always ended a
+  review in "Retire"; v1.2 names the state. A retired artifact is not
+  authoritative and is locked, but kept, not deleted. It keeps its version,
+  reference and sensitivity label; its review cycle stops. Any state may move to
+  Retired; Retired moves only back to Draft (a System Steward's restore), and a
+  restored artifact published again takes the next major version.
+- **36 months** joins the default review intervals (`VALID_REVIEW_CADENCES`,
+  `ReviewCadence`). The intervals are defaults, not a limit.
 - **No en or em dashes** in any definition. Each one is reworded with commas,
   parentheses or a colon; the meaning is unchanged.
 

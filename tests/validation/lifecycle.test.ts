@@ -7,6 +7,7 @@ const ALL_STATES: readonly LifecycleState[] = [
   'revision-minor',
   'revision-major',
   'published',
+  'retired',
 ];
 
 describe('isValidLifecycleTransition: valid transitions', () => {
@@ -16,6 +17,11 @@ describe('isValidLifecycleTransition: valid transitions', () => {
     ['revision-major', 'published'],
     ['published', 'revision-minor'],
     ['published', 'revision-major'],
+    ['draft', 'retired'],
+    ['revision-minor', 'retired'],
+    ['revision-major', 'retired'],
+    ['published', 'retired'],
+    ['retired', 'draft'],
   ] as const)('accepts %s → %s', (from, to) => {
     expect(isValidLifecycleTransition(from, to)).toBe(true);
   });
@@ -30,6 +36,9 @@ describe('isValidLifecycleTransition: invalid transitions', () => {
     ['draft', 'revision-major'],
     ['revision-minor', 'revision-major'],
     ['revision-major', 'revision-minor'],
+    ['retired', 'published'],
+    ['retired', 'revision-minor'],
+    ['retired', 'revision-major'],
   ] as const)('rejects %s → %s', (from, to) => {
     expect(isValidLifecycleTransition(from, to)).toBe(false);
   });
@@ -44,7 +53,7 @@ describe('isValidLifecycleTransition: invalid transitions', () => {
 describe('isValidLifecycleTransition: input validation', () => {
   it.each([
     ['unknown from-state', 'archived', 'published'],
-    ['unknown to-state', 'draft', 'retired'],
+    ['unknown to-state', 'draft', 'archived'],
     ['both unknown', 'foo', 'bar'],
   ] as const)('rejects %s', (_label, from, to) => {
     expect(isValidLifecycleTransition(from, to)).toBe(false);

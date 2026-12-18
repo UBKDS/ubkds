@@ -6,6 +6,7 @@ const LIFECYCLE_STATES = new Set<LifecycleState>([
   'revision-minor',
   'revision-major',
   'published',
+  'retired',
 ]);
 
 function isLifecycleState(value: unknown): value is LifecycleState {

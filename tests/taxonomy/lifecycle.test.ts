@@ -3,13 +3,21 @@ import { lifecycleStates, lifecycleTransitions } from '../../src/taxonomy/lifecy
 import type { LifecycleState } from '../../src/types/index.js';
 
 describe('lifecycleStates', () => {
-  it('contains exactly 4 states', () => {
-    expect(lifecycleStates).toHaveLength(4);
+  it('contains exactly 5 states', () => {
+    expect(lifecycleStates).toHaveLength(5);
   });
 
-  it('covers draft, revision-minor, revision-major, published', () => {
+  it('covers draft, revision-minor, revision-major, published, retired', () => {
     const states = lifecycleStates.map((s) => s.state).sort();
-    expect(states).toEqual(['draft', 'published', 'revision-major', 'revision-minor']);
+    expect(states).toEqual(['draft', 'published', 'retired', 'revision-major', 'revision-minor']);
+  });
+
+  it('retired is locked and not authoritative, kept rather than deleted', () => {
+    const retired = lifecycleStates.find((s) => s.state === 'retired');
+    expect(retired?.mutable).toBe(false);
+    expect(retired?.authoritative).toBe(false);
+    expect(retired?.description).toContain('kept, not deleted');
+    expect(retired?.description).toContain('next major version');
   });
 
   it('published is the only authoritative + immutable state', () => {
@@ -39,21 +47,25 @@ describe('lifecycleStates', () => {
 });
 
 describe('lifecycleTransitions', () => {
-  it('draft transitions only to published', () => {
-    expect(lifecycleTransitions.draft).toEqual(['published']);
+  it('draft transitions to published or retired', () => {
+    expect(lifecycleTransitions.draft).toEqual(['published', 'retired']);
   });
 
-  it('revision-minor transitions only to published', () => {
-    expect(lifecycleTransitions['revision-minor']).toEqual(['published']);
+  it('revision-minor transitions to published or retired', () => {
+    expect(lifecycleTransitions['revision-minor']).toEqual(['published', 'retired']);
   });
 
-  it('revision-major transitions only to published', () => {
-    expect(lifecycleTransitions['revision-major']).toEqual(['published']);
+  it('revision-major transitions to published or retired', () => {
+    expect(lifecycleTransitions['revision-major']).toEqual(['published', 'retired']);
   });
 
-  it('published transitions to revision-minor or revision-major (and nothing else)', () => {
+  it('published transitions to revision-minor, revision-major or retired (and nothing else)', () => {
     const next = [...lifecycleTransitions.published].sort();
-    expect(next).toEqual(['revision-major', 'revision-minor']);
+    expect(next).toEqual(['retired', 'revision-major', 'revision-minor']);
+  });
+
+  it('retired transitions only back to draft (a restore)', () => {
+    expect(lifecycleTransitions.retired).toEqual(['draft']);
   });
 
   it('no state transitions to itself', () => {
@@ -62,9 +74,9 @@ describe('lifecycleTransitions', () => {
     }
   });
 
-  it('no state transitions back to draft (draft is initial-only)', () => {
-    for (const targets of Object.values(lifecycleTransitions)) {
-      expect(targets).not.toContain('draft');
+  it('only retired transitions back to draft (a restore)', () => {
+    for (const [from, targets] of Object.entries(lifecycleTransitions)) {
+      if (from !== 'retired') expect(targets).not.toContain('draft');
     }
   });
 
@@ -81,6 +93,7 @@ describe('lifecycle labels, versioning, rules and review outcomes', () => {
       'Revision - Minor',
       'Revision - Major',
       'Published',
+      'Retired',
     ]);
   });
 
